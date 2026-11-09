@@ -1,0 +1,18 @@
+wall_time,sim_time,task_id,event,state,distance,passability,predicted_cost,score,blocked_time,elapsed,note
+1794211340.52,15.00,-,run_start,-,0.000,,,,0.00,0.00,rule
+1794211340.70,15.00,C,select,pending,0.000,0.5000,6.80,-3.4000,0.00,0.00,"C:-3.40, A:-10.27, D:-11.80, B:-12.49"
+1794211340.70,15.00,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=0
+1794211366.53,38.60,C,arrive,done,0.232,,,,0.00,23.60,task completed
+1794211367.16,38.80,A,select,pending,0.232,0.5000,22.19,-11.0964,0.00,0.00,"A:-11.10, B:-14.54, D:-14.97"
+1794211367.17,38.80,A,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=0
+1794211424.85,92.00,A,suspend,deferred,4.295,,,,8.00,53.20,blocked 8.0s >= 8.0s
+1794211426.59,93.50,D,select,pending,4.300,0.5000,25.54,-12.7713,9.60,0.00,"D:-12.77, B:-17.49"
+1794211426.59,93.50,D,send_goal,active,0.000,,,,0.00,0.00,priority=1.40 attempt=0
+1794211507.66,168.10,D,arrive,done,0.221,,,,0.00,74.60,task completed
+1794211507.96,168.30,B,select,pending,0.221,0.5000,22.38,-11.1911,0.00,0.00,"B:-11.19, A:-14.50"
+1794211507.96,168.30,B,send_goal,active,0.000,,,,0.00,0.00,priority=1.20 attempt=0
+1794211581.01,232.90,B,arrive,done,0.251,,,,0.00,64.60,task completed
+1794211581.22,233.00,A,select,deferred,0.251,0.5000,42.15,-21.0736,0.00,0.00,A:-21.07
+1794211581.22,233.00,A,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=1
+1794211718.21,357.40,A,recovered,done,0.261,,,,0.00,124.40,deferred task completed
+1794211718.29,357.50,-,run_end,-,0.249,,,,0.00,0.00,"{""strategy"": ""rule"", ""switching"": ""timeout"", ""selection"": ""nearest"", ""completed"": 4, ""total"": 4, ""failed"": [], ""duration"": 342.5, ""distance"": 60.61, ""switches"": 1, ""recovered"": 1, ""blocked_events"": 1, ""log"": ""/home/fyx/\u684c\u9762/\u673a\u5668\u4eba\u5927\u4f5c\u4e1a/inspection_ws/results/raw/rule_s2/run_rule_20261109_160157.csv""}"

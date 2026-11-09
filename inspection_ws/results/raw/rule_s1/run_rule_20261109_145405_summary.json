@@ -1,0 +1,14 @@
+{
+  "strategy": "rule",
+  "switching": "timeout",
+  "selection": "nearest",
+  "completed": 4,
+  "total": 4,
+  "failed": [],
+  "duration": 238.8,
+  "distance": 42.96,
+  "switches": 0,
+  "recovered": 0,
+  "blocked_events": 0,
+  "log": "/home/fyx/\u684c\u9762/\u673a\u5668\u4eba\u5927\u4f5c\u4e1a/inspection_ws/results/raw/rule_s1/run_rule_20261109_145405.csv"
+}

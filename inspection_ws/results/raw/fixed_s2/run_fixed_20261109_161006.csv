@@ -1,0 +1,15 @@
+wall_time,sim_time,task_id,event,state,distance,passability,predicted_cost,score,blocked_time,elapsed,note
+1794211832.53,15.00,-,run_start,-,0.000,,,,0.00,0.00,fixed
+1794211832.54,15.00,A,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=0
+1794211892.40,67.80,A,retry,pending,4.307,,,,18.80,52.80,nav status 6
+1794211894.66,69.80,A,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=1
+1794211927.38,98.30,A,retry,pending,3.940,,,,16.00,28.50,nav status 6
+1794211929.77,100.30,A,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=2
+1794211956.39,121.10,A,fail,failed,4.139,,,,22.10,20.80,nav status 6
+1794211958.70,123.30,B,send_goal,active,0.000,,,,0.00,0.00,priority=1.20 attempt=0
+1794212105.12,239.60,B,arrive,done,0.217,,,,0.00,116.30,task completed
+1794212105.27,239.80,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=0
+1794212206.29,321.90,C,arrive,done,0.211,,,,0.00,82.10,task completed
+1794212206.35,322.00,D,send_goal,active,0.000,,,,0.00,0.00,priority=1.40 attempt=0
+1794212331.96,424.30,D,arrive,done,0.222,,,,0.00,102.30,task completed
+1794212332.15,424.50,-,run_end,-,0.222,,,,0.00,0.00,"{""strategy"": ""fixed"", ""switching"": ""none"", ""selection"": ""order"", ""completed"": 3, ""total"": 4, ""failed"": [""A""], ""duration"": 409.5, ""distance"": 62.33, ""switches"": 0, ""recovered"": 0, ""blocked_events"": 0, ""log"": ""/home/fyx/\u684c\u9762/\u673a\u5668\u4eba\u5927\u4f5c\u4e1a/inspection_ws/results/raw/fixed_s2/run_fixed_20261109_161006.csv""}"

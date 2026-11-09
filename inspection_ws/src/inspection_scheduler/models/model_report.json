@@ -1,0 +1,36 @@
+{
+  "samples": 120,
+  "label": "travel_time_per_meter",
+  "features": [
+    "euclid",
+    "path_len",
+    "tortuosity",
+    "min_clearance",
+    "mean_clearance",
+    "narrow_ratio",
+    "goal_clearance",
+    "turn_ratio"
+  ],
+  "cv": {
+    "ridge": {
+      "mae": 0.05012854942462297,
+      "rmse": 0.06356706399382615,
+      "r2": 0.9935242280546284,
+      "rank_accuracy": 0.9939367051168293
+    },
+    "tree": {
+      "mae": 0.26368584712833615,
+      "rmse": 0.33777226335310684,
+      "r2": 0.8171583178483377,
+      "rank_accuracy": 0.8748890860692103
+    },
+    "forest": {
+      "mae": 0.15312463451307037,
+      "rmse": 0.2179925204431986,
+      "r2": 0.9238428951659621,
+      "rank_accuracy": 0.9492753623188406
+    }
+  },
+  "selected": "ridge",
+  "source_csv": "/home/fyx/\u684c\u9762/\u673a\u5668\u4eba\u5927\u4f5c\u4e1a/inspection_ws/src/inspection_scheduler/models/proxy_dataset.csv"
+}

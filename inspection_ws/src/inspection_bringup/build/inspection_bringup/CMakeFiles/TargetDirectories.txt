@@ -1,0 +1,9 @@
+/home/fyx/桌面/机器人大作业/inspection_ws/src/inspection_bringup/build/inspection_bringup/CMakeFiles/uninstall.dir
+/home/fyx/桌面/机器人大作业/inspection_ws/src/inspection_bringup/build/inspection_bringup/CMakeFiles/inspection_bringup_uninstall.dir
+/home/fyx/桌面/机器人大作业/inspection_ws/src/inspection_bringup/build/inspection_bringup/CMakeFiles/test.dir
+/home/fyx/桌面/机器人大作业/inspection_ws/src/inspection_bringup/build/inspection_bringup/CMakeFiles/edit_cache.dir
+/home/fyx/桌面/机器人大作业/inspection_ws/src/inspection_bringup/build/inspection_bringup/CMakeFiles/rebuild_cache.dir
+/home/fyx/桌面/机器人大作业/inspection_ws/src/inspection_bringup/build/inspection_bringup/CMakeFiles/list_install_components.dir
+/home/fyx/桌面/机器人大作业/inspection_ws/src/inspection_bringup/build/inspection_bringup/CMakeFiles/install.dir
+/home/fyx/桌面/机器人大作业/inspection_ws/src/inspection_bringup/build/inspection_bringup/CMakeFiles/install/local.dir
+/home/fyx/桌面/机器人大作业/inspection_ws/src/inspection_bringup/build/inspection_bringup/CMakeFiles/install/strip.dir

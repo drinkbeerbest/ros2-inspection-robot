@@ -1,0 +1,32 @@
+tasks:
+  - id: A
+    name: east_room
+    x: 10.2
+    y: 3.0
+    yaw: 3.1416
+    priority: 1.0
+  - id: B
+    name: west_room
+    x: -10.2
+    y: -3.0
+    yaw: 0.0
+    priority: 1.2
+  - id: C
+    name: north_room
+    x: 0.0
+    y: 7.6
+    yaw: -1.5708
+    priority: 1.0
+  - id: D
+    name: south_room
+    x: 0.0
+    y: -7.6
+    yaw: 1.5708
+    priority: 1.4
+
+scheduler:
+  weights:
+    priority: 1.0
+    cost: 0.012
+    distance: 0.10
+    deferred: 0.35

@@ -1,0 +1,16 @@
+{
+  "strategy": "fixed",
+  "switching": "none",
+  "selection": "order",
+  "completed": 3,
+  "total": 4,
+  "failed": [
+    "A"
+  ],
+  "duration": 409.5,
+  "distance": 62.33,
+  "switches": 0,
+  "recovered": 0,
+  "blocked_events": 0,
+  "log": "/home/fyx/\u684c\u9762/\u673a\u5668\u4eba\u5927\u4f5c\u4e1a/inspection_ws/results/raw/fixed_s2/run_fixed_20261109_161006.csv"
+}

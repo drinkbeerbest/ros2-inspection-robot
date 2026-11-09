@@ -1,0 +1,10 @@
+std_msgs/Header header
+string task_id
+string phase
+float32 distance_to_goal
+float32 progress
+float32 front_clearance
+float32 min_clearance
+float32 blocked_time
+float32 goal_elapsed
+bool sustained_block

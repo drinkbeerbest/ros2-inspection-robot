@@ -1,0 +1,14 @@
+{
+  "strategy": "learned",
+  "switching": "adaptive",
+  "selection": "learned",
+  "completed": 4,
+  "total": 4,
+  "failed": [],
+  "duration": 240.5,
+  "distance": 43.31,
+  "switches": 0,
+  "recovered": 0,
+  "blocked_events": 0,
+  "log": "/home/fyx/\u684c\u9762/\u673a\u5668\u4eba\u5927\u4f5c\u4e1a/inspection_ws/results/raw/demo_20261109_191246/run_learned_20261109_191249.csv"
+}
