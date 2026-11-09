@@ -52,7 +52,7 @@ slam_toolbox ──/map──► map_server ──► Nav2 (AMCL/NavFn/DWB)
 
 ```bash
 mkdir -p ~/.cache/inspection_ws
-ln -sfn "/home/fyx/桌面/机器人大作业/inspection_ws/src" ~/.cache/inspection_ws/src
+ln -sfn "/home/fyx/桌面/机器人大作业/src" ~/.cache/inspection_ws/src
 cd ~/.cache/inspection_ws
 source /opt/ros/humble/setup.bash
 source ~/ros2_ws/install/setup.bash
@@ -62,20 +62,20 @@ colcon build
 一键启动（默认 `learned` 策略，打开 Gazebo 与 RViz，约 4 分钟跑完四个巡检点）：
 
 ```bash
-bash "/home/fyx/桌面/机器人大作业/inspection_ws/scripts/start_demo.sh"
+bash "/home/fyx/桌面/机器人大作业/scripts/start_demo.sh"
 ```
 
 切换策略或启用封堵场景：
 
 ```bash
-bash "/home/fyx/桌面/机器人大作业/inspection_ws/scripts/start_demo.sh" strategy:=rule
-bash "/home/fyx/桌面/机器人大作业/inspection_ws/scripts/start_demo.sh" strategy:=learned auto_block_at:=15.0 auto_clear_at:=180.0
+bash "/home/fyx/桌面/机器人大作业/scripts/start_demo.sh" strategy:=rule
+bash "/home/fyx/桌面/机器人大作业/scripts/start_demo.sh" strategy:=learned auto_block_at:=15.0 auto_clear_at:=180.0
 ```
 
 停止所有进程：
 
 ```bash
-bash "/home/fyx/桌面/机器人大作业/inspection_ws/scripts/stop_all.sh"
+bash "/home/fyx/桌面/机器人大作业/scripts/stop_all.sh"
 ```
 
 ## 实验场景
@@ -92,27 +92,26 @@ bash "/home/fyx/桌面/机器人大作业/inspection_ws/scripts/stop_all.sh"
 | S1 短时干扰 | 2/4，312.0 s，58.12 m | 4/4，238.8 s，42.96 m | 4/4，237.5 s，43.00 m |
 | S2 长时封堵 | 3/4，409.5 s，62.33 m | 4/4，342.5 s，60.61 m，1 切换/1 恢复 | 4/4，337.3 s，60.50 m，1 切换/1 恢复 |
 
-![策略对比](inspection_ws/results/figures/comparison.png)
+![策略对比](results/figures/comparison.png)
 
-![任务时间线](inspection_ws/results/figures/timeline.png)
+![任务时间线](results/figures/timeline.png)
 
 学习型通行评估在 120 条地图几何样本上做 5 折交叉验证，岭回归 MAE 0.050、RMSE 0.064、R² 0.994、排序正确率 0.994，被选为运行时模型。
 
-![模型交叉验证](inspection_ws/results/figures/model_cv.png)
+![模型交叉验证](results/figures/model_cv.png)
 
 运行界面：
 
-![RViz 运行界面](inspection_ws/results/figures/rviz_runtime.png)
+![RViz 运行界面](results/figures/rviz_runtime.png)
 
 ## 文档
 
-- [结题报告](inspection_ws/docs/结题报告.md)
-- [复现手册](inspection_ws/docs/复现手册.md)
+- [结题报告](docs/结题报告.md)
+- [复现手册](docs/复现手册.md)
 
 ## 目录结构
 
 ```text
-inspection_ws/
 ├── src/
 │   ├── inspection_interfaces/      自定义消息
 │   ├── inspection_state/           C++ 状态分析节点

@@ -1,0 +1,63 @@
+wall_time,sim_time,task_id,event,state,distance,passability,predicted_cost,score,blocked_time,elapsed,note
+1794224489.25,15.00,-,run_start,-,0.000,,,,0.00,0.00,learned
+1794224489.25,15.00,D,select,pending,0.000,0.2250,78.52,-0.3023,0.00,0.00,"D:-0.30, C:-0.70, B:-1.18, A:-1.38"
+1794224489.25,15.00,D,send_goal,active,0.000,,,,0.00,0.00,priority=1.40 attempt=0
+1794224489.26,15.00,D,rejected,pending,0.000,,,,0.00,0.00,"goal rejected, retry later"
+1794224492.75,18.00,D,select,pending,7.600,0.2250,78.52,-0.3023,0.00,0.00,"D:-0.30, C:-0.70, B:-1.18, A:-1.38"
+1794224492.76,18.00,D,send_goal,active,0.000,,,,0.00,0.00,priority=1.40 attempt=0
+1794224492.76,18.00,D,rejected,pending,0.000,,,,0.00,0.00,"goal rejected, retry later"
+1794224496.24,21.00,D,select,pending,7.600,0.2250,78.52,-0.3023,0.00,0.00,"D:-0.30, C:-0.70, B:-1.18, A:-1.38"
+1794224496.25,21.00,D,send_goal,active,0.000,,,,0.00,0.00,priority=1.40 attempt=0
+1794224496.27,21.00,D,rejected,pending,0.000,,,,0.00,0.00,"goal rejected, retry later"
+1794224499.77,24.00,D,select,pending,7.600,0.2250,78.52,-0.3023,0.00,0.00,"D:-0.30, C:-0.70, B:-1.18, A:-1.38"
+1794224499.77,24.00,D,send_goal,active,0.000,,,,0.00,0.00,priority=1.40 attempt=0
+1794224499.77,24.00,D,rejected,pending,0.000,,,,0.00,0.00,"goal rejected, retry later"
+1794224503.35,27.00,D,select,pending,7.600,0.2250,78.52,-0.3023,0.00,0.00,"D:-0.30, C:-0.70, B:-1.18, A:-1.38"
+1794224503.35,27.00,D,send_goal,active,0.000,,,,0.00,0.00,priority=1.40 attempt=0
+1794224503.37,27.00,D,rejected,pending,0.000,,,,0.00,0.00,"goal rejected, retry later"
+1794224506.76,30.00,D,select,pending,7.600,0.2250,78.52,-0.3023,0.00,0.00,"D:-0.30, C:-0.70, B:-1.18, A:-1.38"
+1794224506.77,30.00,D,send_goal,active,0.000,,,,0.00,0.00,priority=1.40 attempt=0
+1794224506.77,30.00,D,rejected,pending,0.000,,,,0.00,0.00,"goal rejected, retry later"
+1794224509.95,33.00,D,select,pending,7.600,0.2250,78.52,-0.3023,0.00,0.00,"D:-0.30, C:-0.70, B:-1.18, A:-1.38"
+1794224509.96,33.00,D,send_goal,active,0.000,,,,0.00,0.00,priority=1.40 attempt=0
+1794224509.96,33.00,D,rejected,pending,0.000,,,,0.00,0.00,"goal rejected, retry later"
+1794224513.14,36.00,D,select,pending,7.600,0.2250,78.52,-0.3023,0.00,0.00,"D:-0.30, C:-0.70, B:-1.18, A:-1.38"
+1794224513.15,36.00,D,send_goal,active,0.000,,,,0.00,0.00,priority=1.40 attempt=0
+1794224513.15,36.00,D,rejected,pending,0.000,,,,0.00,0.00,"goal rejected, retry later"
+1794224516.39,39.00,D,select,pending,7.600,0.2250,78.52,-0.3023,0.00,0.00,"D:-0.30, C:-0.70, B:-1.18, A:-1.38"
+1794224516.40,39.00,D,send_goal,active,0.000,,,,0.00,0.00,priority=1.40 attempt=0
+1794224516.40,39.00,D,retry,deferred,0.000,,,,0.00,0.00,goal rejected repeatedly
+1794224518.49,41.00,D,select,deferred,7.600,0.2250,78.52,-0.6523,0.00,0.00,"D:-0.65, C:-0.70, B:-1.18, A:-1.38"
+1794224518.49,41.00,D,send_goal,active,0.000,,,,0.00,0.00,priority=1.40 attempt=1
+1794224518.49,41.00,D,retry,deferred,0.000,,,,0.00,0.00,goal rejected repeatedly
+1794224520.58,43.00,D,select,deferred,7.600,0.2250,78.52,-0.6523,0.00,0.00,"D:-0.65, C:-0.70, B:-1.18, A:-1.38"
+1794224520.58,43.00,D,send_goal,active,0.000,,,,0.00,0.00,priority=1.40 attempt=2
+1794224520.59,43.00,D,fail,failed,0.000,,,,0.00,0.00,goal rejected repeatedly
+1794224522.71,45.00,C,select,pending,7.600,0.2250,78.55,-0.7025,0.00,0.00,"C:-0.70, B:-1.18, A:-1.38"
+1794224522.71,45.00,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=0
+1794224522.71,45.00,C,retry,deferred,0.000,,,,0.00,0.00,goal rejected repeatedly
+1794224524.81,47.00,C,select,deferred,7.600,0.2250,78.55,-1.0525,0.00,0.00,"C:-1.05, B:-1.18, A:-1.38"
+1794224524.81,47.00,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=1
+1794224524.82,47.00,C,retry,deferred,0.000,,,,0.00,0.00,goal rejected repeatedly
+1794224526.90,49.00,C,select,deferred,7.600,0.2250,78.55,-1.0525,0.00,0.00,"C:-1.05, B:-1.18, A:-1.38"
+1794224526.91,49.00,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=2
+1794224526.91,49.00,C,fail,failed,0.000,,,,0.00,0.00,goal rejected repeatedly
+1794224528.98,51.00,B,select,pending,7.600,0.2252,109.74,-1.1801,0.00,0.00,"B:-1.18, A:-1.38"
+1794224528.98,51.00,B,send_goal,active,0.000,,,,0.00,0.00,priority=1.20 attempt=0
+1794224528.99,51.00,B,retry,deferred,0.000,,,,0.00,0.00,goal rejected repeatedly
+1794224531.08,53.00,A,select,pending,10.632,0.2252,109.74,-1.3801,0.00,0.00,"A:-1.38, B:-1.53"
+1794224531.09,53.00,A,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=0
+1794224531.10,53.00,A,retry,deferred,0.000,,,,0.00,0.00,goal rejected repeatedly
+1794224533.18,55.00,B,select,deferred,10.632,0.2252,109.74,-1.5301,0.00,0.00,"B:-1.53, A:-1.73"
+1794224533.18,55.00,B,send_goal,active,0.000,,,,0.00,0.00,priority=1.20 attempt=1
+1794224533.18,55.00,B,retry,deferred,0.000,,,,0.00,0.00,goal rejected repeatedly
+1794224535.25,57.00,B,select,deferred,10.632,0.2252,109.74,-1.5301,0.00,0.00,"B:-1.53, A:-1.73"
+1794224535.25,57.00,B,send_goal,active,0.000,,,,0.00,0.00,priority=1.20 attempt=2
+1794224535.26,57.00,B,fail,failed,0.000,,,,0.00,0.00,goal rejected repeatedly
+1794224537.34,59.00,A,select,deferred,10.632,0.2252,109.74,-1.7301,0.00,0.00,A:-1.73
+1794224537.34,59.00,A,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=1
+1794224537.36,59.00,A,retry,deferred,0.000,,,,0.00,0.00,goal rejected repeatedly
+1794224539.48,61.00,A,select,deferred,10.632,0.2252,109.74,-1.7301,0.00,0.00,A:-1.73
+1794224539.49,61.00,A,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=2
+1794224539.49,61.00,A,fail,failed,0.000,,,,0.00,0.00,goal rejected repeatedly
+1794224541.57,63.00,-,run_end,-,10.632,,,,0.00,0.00,"{""strategy"": ""learned"", ""switching"": ""adaptive"", ""selection"": ""learned"", ""completed"": 0, ""total"": 4, ""failed"": [""A"", ""B"", ""C"", ""D""], ""duration"": 48.0, ""distance"": 0.0, ""switches"": 0, ""recovered"": 0, ""blocked_events"": 0, ""log"": ""/home/fyx/\u684c\u9762/\u673a\u5668\u4eba\u5927\u4f5c\u4e1a/inspection_ws/results/raw/demo_20261109_194106/run_learned_20261109_194110.csv""}"

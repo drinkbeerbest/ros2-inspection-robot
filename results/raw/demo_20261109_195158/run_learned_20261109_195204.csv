@@ -1,0 +1,4 @@
+wall_time,sim_time,task_id,event,state,distance,passability,predicted_cost,score,blocked_time,elapsed,note
+1794225147.25,15.00,-,run_start,-,0.000,,,,0.00,0.00,learned
+1794225147.72,15.00,C,select,pending,0.000,0.6667,1.70,0.6396,0.00,0.00,"C:0.64, A:-0.27, D:-0.44, B:-0.52"
+1794225147.72,15.00,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=0
