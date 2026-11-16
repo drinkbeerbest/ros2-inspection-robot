@@ -78,6 +78,12 @@ bash "/home/fyx/桌面/机器人大作业/scripts/start_demo.sh" strategy:=learn
 bash "/home/fyx/桌面/机器人大作业/scripts/stop_all.sh"
 ```
 
+自动演示封堵与恢复（加障 → 观察 120 s → 撤障 → 等待恢复，脚本实时打印调度事件）：
+
+```bash
+bash "/home/fyx/桌面/机器人大作业/scripts/demo_scenario.sh"
+```
+
 ## 实验场景
 
 | 场景 | 封堵位置 | 封堵时段（仿真时间） | 考察点 |
