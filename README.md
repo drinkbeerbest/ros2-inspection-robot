@@ -69,7 +69,7 @@ bash "/home/fyx/桌面/机器人大作业/scripts/start_demo.sh"
 
 ```bash
 bash "/home/fyx/桌面/机器人大作业/scripts/start_demo.sh" strategy:=rule
-bash "/home/fyx/桌面/机器人大作业/scripts/start_demo.sh" strategy:=learned auto_block_at:=15.0 auto_clear_at:=180.0
+bash "/home/fyx/桌面/机器人大作业/scripts/start_demo.sh" strategy:=learned auto_block_at:=15.0 auto_block_name:=door_a auto_clear_at:=180.0
 ```
 
 停止所有进程：
