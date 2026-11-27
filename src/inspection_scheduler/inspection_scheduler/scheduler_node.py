@@ -343,7 +343,8 @@ class InspectionScheduler(Node):
             detail = task.state
             if task.last_score is not None:
                 detail += f' s={task.last_score:.2f}'
-            label.text = f'{task.task_id} {detail}'
+            asset = f' {task.asset_id}' if task.asset_id else ''
+            label.text = f'{task.task_id}{asset} {detail}'
             markers.markers.append(label)
         self.marker_pub.publish(markers)
 

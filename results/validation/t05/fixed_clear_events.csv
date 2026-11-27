@@ -1,0 +1,19 @@
+wall_time,sim_time,task_id,event,state,distance,passability,predicted_cost,score,blocked_time,elapsed,note
+1795771404.01,15.00,-,run_start,-,0.000,,,,0.00,0.00,fixed
+1795771404.01,15.00,A,send_goal,active,0.000,,,,0.00,0.00,priority=2.80 attempt=0
+1795771429.64,40.40,A,at_station,checking,0.408,,,,0.00,25.40,waiting for asset NET-R01
+1795771429.79,40.50,A,inspection_verified,checking,0.408,,,,0.00,25.50,"{""task_id"": ""A"", ""station"": ""Network rack"", ""expected_asset_id"": ""NET-R01"", ""observed_asset_id"": ""NET-R01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-11-27T09:23:49+00:00"", ""sim_time"": 40.5}"
+1795771429.79,40.50,A,arrive,done,0.408,,,,0.00,25.50,task completed
+1795771430.04,40.80,B,send_goal,active,0.000,,,,0.00,0.00,priority=1.80 attempt=0
+1795771478.78,89.10,B,at_station,checking,0.306,,,,0.00,48.30,waiting for asset PWR-C01
+1795771479.02,89.30,B,inspection_verified,checking,0.306,,,,0.00,48.50,"{""task_id"": ""B"", ""station"": ""Power cabinet"", ""expected_asset_id"": ""PWR-C01"", ""observed_asset_id"": ""PWR-C01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-11-27T09:24:39+00:00"", ""sim_time"": 89.3}"
+1795771479.02,89.30,B,arrive,done,0.306,,,,0.00,48.50,task completed
+1795771479.18,89.50,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=0
+1795771502.30,112.40,C,at_station,checking,0.193,,,,0.00,22.90,waiting for asset LAB-E01
+1795771502.36,112.50,C,inspection_verified,checking,0.193,,,,0.00,23.00,"{""task_id"": ""C"", ""station"": ""Electronics lab entrance"", ""expected_asset_id"": ""LAB-E01"", ""observed_asset_id"": ""LAB-E01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-11-27T09:25:02+00:00"", ""sim_time"": 112.5}"
+1795771502.36,112.50,C,arrive,done,0.193,,,,0.00,23.00,task completed
+1795771502.63,112.80,D,send_goal,active,0.000,,,,0.00,0.00,priority=0.80 attempt=0
+1795771550.37,160.20,D,at_station,checking,0.251,,,,0.00,47.40,waiting for asset ENV-S01
+1795771550.49,160.30,D,inspection_verified,checking,0.251,,,,0.00,47.50,"{""task_id"": ""D"", ""station"": ""Corridor environment monitor"", ""expected_asset_id"": ""ENV-S01"", ""observed_asset_id"": ""ENV-S01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-11-27T09:25:50+00:00"", ""sim_time"": 160.3}"
+1795771550.49,160.30,D,arrive,done,0.251,,,,0.00,47.50,task completed
+1795771550.65,160.50,-,run_end,-,0.251,,,,0.00,0.00,"{""strategy"": ""fixed"", ""switching"": ""none"", ""selection"": ""order"", ""completed"": 4, ""total"": 4, ""failed"": [], ""duration"": 145.5, ""distance"": 25.52, ""switches"": 0, ""recovered"": 0, ""blocked_events"": 0, ""log"": ""/tmp/t05-fixed-clear/run_fixed_20261127_092307.csv"", ""inspection_checks"": [{""task_id"": ""A"", ""station"": ""Network rack"", ""expected_asset_id"": ""NET-R01"", ""observed_asset_id"": ""NET-R01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-11-27T09:23:49+00:00"", ""sim_time"": 40.5}, {""task_id"": ""B"", ""station"": ""Power cabinet"", ""expected_asset_id"": ""PWR-C01"", ""observed_asset_id"": ""PWR-C01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-11-27T09:24:39+00:00"", ""sim_time"": 89.3}, {""task_id"": ""C"", ""station"": ""Electronics lab entrance"", ""expected_asset_id"": ""LAB-E01"", ""observed_asset_id"": ""LAB-E01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-11-27T09:25:02+00:00"", ""sim_time"": 112.5}, {""task_id"": ""D"", ""station"": ""Corridor environment monitor"", ""expected_asset_id"": ""ENV-S01"", ""observed_asset_id"": ""ENV-S01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-11-27T09:25:50+00:00"", ""sim_time"": 160.3}]}"

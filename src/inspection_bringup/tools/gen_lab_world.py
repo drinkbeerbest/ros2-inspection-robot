@@ -51,10 +51,12 @@ STRUCTURE = [
     Box('power_cabinet_01', -2.60, 0.62, 0.91, 0.60, 1.77, CABINET),
     Box('power_cabinet_02', -3.59, 0.62, 0.91, 0.60, 1.77, CABINET),
     Box('power_storage', -5.32, 0.70, 0.54, 1.54, 1.06, RACK),
+    Box('environment_station', 5.80, 4.29, 0.23, 0.72, 1.48, '0.28 0.49 0.47 1'),
 ]
 
 
 class Station(NamedTuple):
+    task_id: str
     name: str
     asset: str
     x: float
@@ -65,9 +67,10 @@ class Station(NamedTuple):
 
 
 STATIONS = [
-    Station('Network rack', 'NET-R01', 3.68, 6.27, math.pi / 2, 0.93, 2.8),
-    Station('Power cabinet', 'PWR-C01', -2.60, 1.86, -math.pi / 2, 0.92, 1.8),
-    Station('Electronics lab entrance', 'LAB-E01', -4.40, 4.29, math.pi / 2, 1.012, 1.0),
+    Station('A', 'Network rack', 'NET-R01', 3.68, 6.27, math.pi / 2, 0.93, 2.8),
+    Station('B', 'Power cabinet', 'PWR-C01', -2.60, 1.86, -math.pi / 2, 0.92, 1.8),
+    Station('C', 'Electronics lab entrance', 'LAB-E01', -4.40, 4.29, math.pi / 2, 1.012, 1.0),
+    Station('D', 'Corridor environment monitor', 'ENV-S01', 4.74, 4.29, 0.0, 0.92, 0.8),
 ]
 
 
@@ -102,6 +105,13 @@ def solid(box):
                                f'0 {face:.4f} {1.02 + index * 0.095:.4f} 0 0 0', CABINET)
         contents += visual('status_light', box_shape(0.035, 0.040, 0.055),
                            f'{box.width * 0.35:.4f} {face:.4f} 1.56 0 0 0', '0.1 0.85 0.5 1')
+    elif box.name == 'environment_station':
+        face = -box.width / 2
+        contents += visual('display', box_shape(0.026, 0.45, 0.24),
+                           f'{face:.4f} 0 1.18 0 0 0', '0.08 0.17 0.20 1')
+        for index, y in enumerate((-0.12, 0.0, 0.12)):
+            contents += visual(f'indicator_{index}', box_shape(0.038, 0.063, 0.024),
+                               f'{face:.4f} {y} 1.17 0 0 0', '0.16 0.86 0.64 1')
     return model(box.name, box.x, box.y, contents)
 
 
@@ -237,7 +247,7 @@ def main():
         'free_thresh': 0.25,
     }, sort_keys=False))
     (root / 'config' / 'lab_tasks.yaml').write_text(yaml.safe_dump({'tasks': [
-        dict(id=station.asset, name=station.name, x=station.x, y=station.y,
+        dict(id=station.task_id, name=station.name, x=station.x, y=station.y,
              yaw=station.yaw, priority=station.priority, asset_id=station.asset)
         for station in STATIONS
     ]}, sort_keys=False))

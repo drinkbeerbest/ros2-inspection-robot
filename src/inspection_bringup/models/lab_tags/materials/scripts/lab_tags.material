@@ -45,3 +45,19 @@ material Lab/LAB-E01
     }
   }
 }
+
+material Lab/ENV-S01
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      texture_unit
+      {
+        texture ENV-S01.png
+        filtering none
+      }
+    }
+  }
+}

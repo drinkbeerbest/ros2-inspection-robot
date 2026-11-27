@@ -11,8 +11,8 @@ from nav2_common.launch import RewrittenYaml
 
 SCENARIOS = {
     'clear': ('', '', '0.0', '0.0'),
-    'maintenance': ('NET-R01', 'network_cart', '1.65', '58.0'),
-    'crossing': ('NET-R01', 'corridor_crossing', '1.14', '4.0'),
+    'maintenance': ('A', 'network_cart', '1.65', '58.0'),
+    'crossing': ('A', 'corridor_crossing', '1.14', '4.0'),
 }
 
 
