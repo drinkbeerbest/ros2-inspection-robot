@@ -3,6 +3,8 @@ import json
 import math
 import os
 import time
+from datetime import datetime, timezone
+from functools import partial
 
 import rclpy
 from action_msgs.msg import GoalStatus
@@ -25,6 +27,7 @@ STATE_COLORS = {
     'pending': (0.65, 0.65, 0.65),
     'active': (0.10, 0.85, 0.20),
     'blocked': (1.00, 0.45, 0.00),
+    'checking': (0.32, 0.88, 0.82),
     'deferred': (1.00, 0.85, 0.10),
     'done': (0.20, 0.50, 1.00),
     'failed': (0.90, 0.10, 0.10),
@@ -136,6 +139,26 @@ class InspectionScheduler(Node):
             PoseWithCovarianceStamped, '/amcl_pose', self.on_amcl, 10)
         self.create_subscription(Odometry, '/odom', self.on_odom, 20)
 
+        self.inspection_checks = []
+        self.check_started_ns = None
+        self.last_check_frame_ns = None
+        self.observed_asset = ''
+        self.inspection_timeout = float(self.declare_parameter('inspection_timeout', 6.0).value)
+        self.requires_inspection = any(task.asset_id for task in self.tasks)
+        if self.requires_inspection:
+            from cv_bridge import CvBridge
+            from pyzbar.pyzbar import ZBarSymbol, decode
+            from rclpy.qos import qos_profile_sensor_data
+            from sensor_msgs.msg import Image
+
+            self.bridge = CvBridge()
+            self.decode_qr = partial(decode, symbols=[ZBarSymbol.QRCODE])
+            image_topic = str(self.declare_parameter(
+                'inspection_image_topic', '/inspection/camera/image_raw').value)
+            self.create_subscription(Image, image_topic, self.on_inspection_image,
+                                     qos_profile_sensor_data)
+            self.create_subscription(String, '/inspection/scenario_event', self.on_scenario_event, 10)
+
         self.action_client = ActionClient(
             self, NavigateToPose, 'navigate_to_pose')
 
@@ -147,6 +170,7 @@ class InspectionScheduler(Node):
         self.active_task = None
         self.task_start = 0.0
         self.goal_handle = None
+        self.goal_request_id = 0
         self.goal_pending = False
         self.cancelling = False
         self.finished = False
@@ -195,6 +219,61 @@ class InspectionScheduler(Node):
             return
         self.latest_state = msg
         self.latest_state_time = self.now_seconds()
+
+    def on_inspection_image(self, message):
+        if self.check_started_ns is None:
+            return
+        stamp = message.header.stamp
+        frame_ns = stamp.sec * 1_000_000_000 + stamp.nanosec
+        if (frame_ns <= self.check_started_ns
+                or (self.last_check_frame_ns is not None
+                    and frame_ns - self.last_check_frame_ns < 300_000_000)):
+            return
+        if self.now_seconds() >= self.check_started_ns / 1e9 + self.inspection_timeout:
+            return
+        self.last_check_frame_ns = frame_ns
+
+        from cv_bridge import CvBridgeError
+
+        try:
+            image = self.bridge.imgmsg_to_cv2(message, desired_encoding='mono8')
+        except CvBridgeError as error:
+            self.get_logger().debug(f'camera frame conversion failed: {error}')
+            return
+        task = self.active_task
+        codes = [result.data.decode('utf-8', errors='replace')
+                 for result in self.decode_qr(image)]
+        if task.asset_id in codes:
+            self.observed_asset = task.asset_id
+            self.record_inspection(task, 'verified')
+            self.complete_task(task)
+        elif codes:
+            self.observed_asset = codes[0]
+
+    def on_scenario_event(self, message):
+        if self.finished:
+            return
+        try:
+            payload = json.loads(message.data)
+        except json.JSONDecodeError:
+            return
+        if isinstance(payload, dict) and payload.get('event') in ('blocked', 'cleared'):
+            self.log_event(None, f"scenario_{payload['event']}", message.data)
+
+    def record_inspection(self, task, status):
+        record = {
+            'task_id': task.task_id,
+            'station': task.name,
+            'expected_asset_id': task.asset_id,
+            'observed_asset_id': self.observed_asset or None,
+            'attempt': task.attempts + 1,
+            'status': status,
+            'recorded_at': datetime.now(timezone.utc).isoformat(timespec='seconds'),
+            'sim_time': round(self.now_seconds(), 2),
+        }
+        self.inspection_checks.append(record)
+        self.log_event(task, f'inspection_{status}', json.dumps(record))
+        self.check_started_ns = None
 
     def log_event(self, task, event, note='', score=None, passability=None,
                   predicted_cost=None):
@@ -291,6 +370,12 @@ class InspectionScheduler(Node):
             return
 
         task = self.active_task
+        if self.check_started_ns is not None:
+            if now >= self.check_started_ns / 1e9 + self.inspection_timeout:
+                status = 'wrong_tag' if self.observed_asset else 'no_tag'
+                self.record_inspection(task, status)
+                self.fail_or_retry(task, f'inspection {status}')
+            return
         elapsed = now - self.task_start
         state = self.latest_state
         fresh = state is not None and (now - self.latest_state_time) < 1.5
@@ -399,6 +484,8 @@ class InspectionScheduler(Node):
         self.task_start = self.now_seconds()
         self.cancelling = False
         self.goal_pending = True
+        self.goal_request_id += 1
+        request_id = self.goal_request_id
         self.latest_state = None
 
         message = PoseStamped()
@@ -420,19 +507,20 @@ class InspectionScheduler(Node):
         goal = NavigateToPose.Goal()
         goal.pose = message
         future = self.action_client.send_goal_async(goal)
-        future.add_done_callback(
-            lambda response, current=task: self.on_goal_response(response, current))
+        future.add_done_callback(lambda response: self.on_goal_response(response, task, request_id))
         self.log_event(task, 'send_goal',
                        f'priority={task.priority:.2f} attempt={task.attempts}')
 
-    def on_goal_response(self, future, task):
-        if task is not self.active_task:
-            return
+    def on_goal_response(self, future, task, request_id):
         try:
             handle = future.result()
         except Exception as error:
             self.get_logger().warn(f'goal response failed: {error}')
             handle = None
+        if task is not self.active_task or request_id != self.goal_request_id:
+            if handle is not None and handle.accepted:
+                handle.cancel_goal_async()
+            return
         if handle is None or not handle.accepted:
             self.reject_count += 1
             self.active_task = None
@@ -449,7 +537,7 @@ class InspectionScheduler(Node):
         self.goal_handle = handle
         self.goal_pending = False
         handle.get_result_async().add_done_callback(
-            lambda result, current=task: self.on_result(result, current))
+            lambda result: self.on_result(result, task, request_id))
 
     def suspend_task(self, task, reason):
         self.switch_count += 1
@@ -457,6 +545,7 @@ class InspectionScheduler(Node):
         if self.goal_handle is not None:
             self.goal_handle.cancel_goal_async()
         task.state = 'deferred'
+        task.was_suspended = True
         task.attempts += 1
         task.defer_until = self.now_seconds() + self.defer_cooldown
         self.log_event(task, 'suspend', reason)
@@ -483,7 +572,7 @@ class InspectionScheduler(Node):
 
     def complete_task(self, task):
         task.state = 'done'
-        if task.attempts > 0:
+        if (task.was_suspended if task.asset_id else task.attempts > 0):
             self.recovered_count += 1
             self.log_event(task, 'recovered', 'deferred task completed')
         else:
@@ -492,8 +581,8 @@ class InspectionScheduler(Node):
         self.goal_handle = None
         self.latest_state = None
 
-    def on_result(self, future, task):
-        if task is not self.active_task:
+    def on_result(self, future, task, request_id):
+        if task is not self.active_task or request_id != self.goal_request_id:
             return
         try:
             result = future.result()
@@ -501,7 +590,15 @@ class InspectionScheduler(Node):
         except Exception:
             status = GoalStatus.STATUS_ABORTED
         if status == GoalStatus.STATUS_SUCCEEDED:
-            self.complete_task(task)
+            if task.asset_id:
+                self.goal_handle = None
+                self.check_started_ns = self.get_clock().now().nanoseconds
+                self.last_check_frame_ns = None
+                self.observed_asset = ''
+                task.state = 'checking'
+                self.log_event(task, 'at_station', f'waiting for asset {task.asset_id}')
+            else:
+                self.complete_task(task)
         else:
             self.fail_or_retry(task, f'nav status {status}')
 
@@ -526,6 +623,8 @@ class InspectionScheduler(Node):
             'blocked_events': self.blocked_events,
             'log': self.log_path,
         }
+        if self.requires_inspection:
+            summary['inspection_checks'] = self.inspection_checks
         message = String()
         message.data = json.dumps(summary)
         self.summary_pub.publish(message)

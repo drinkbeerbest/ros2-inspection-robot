@@ -31,6 +31,9 @@ def generate_launch_description():
             os.path.join(bringup_dir, 'launch', 'navigation.launch.py')),
         launch_arguments={
             'map': map_file,
+            'params_file': LaunchConfiguration('params_file'),
+            'world': LaunchConfiguration('world'),
+            'lab_robot': LaunchConfiguration('lab_robot'),
             'gui': gui,
             'rviz': rviz}.items())
 
@@ -58,14 +61,14 @@ def generate_launch_description():
             'strategy': strategy,
             'switching': switching,
             'selection': selection,
-            'task_config': os.path.join(bringup_dir, 'config', 'inspection_tasks.yaml'),
+            'task_config': LaunchConfiguration('task_config'),
             'map_yaml': map_file,
             'model_path': os.path.join(scheduler_dir, 'models', 'cost_model.json'),
             'log_dir': log_dir,
             'goal_timeout': goal_timeout,
             'timeout_switch': 8.0,
             'adaptive_base': 4.0,
-            'defer_cooldown': 45.0,
+            'defer_cooldown': LaunchConfiguration('defer_cooldown'),
             'max_attempts': 2,
             'start_delay': 15.0,
             'use_sim_time': True}])
@@ -81,6 +84,8 @@ def generate_launch_description():
             'auto_block_at': auto_block_at,
             'auto_clear_at': auto_clear_at,
             'auto_clear_after': auto_clear_after,
+            'blocker_config': LaunchConfiguration('blocker_config'),
+            'auto_block_near': LaunchConfiguration('auto_block_near'),
             'use_sim_time': True}])
 
     return LaunchDescription([
@@ -90,6 +95,16 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'map',
             default_value=os.path.join(bringup_dir, 'maps', 'inspection_map.yaml')),
+        DeclareLaunchArgument(
+            'params_file',
+            default_value=os.path.join(bringup_dir, 'config', 'nav2_params.yaml')),
+        DeclareLaunchArgument(
+            'world', default_value=os.path.join(bringup_dir, 'worlds', 'inspection.world')),
+        DeclareLaunchArgument(
+            'task_config',
+            default_value=os.path.join(bringup_dir, 'config', 'inspection_tasks.yaml')),
+        DeclareLaunchArgument('lab_robot', default_value='false'),
+        DeclareLaunchArgument('defer_cooldown', default_value='45.0'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('log_dir', default_value='/tmp/inspection_logs'),
@@ -99,6 +114,8 @@ def generate_launch_description():
         DeclareLaunchArgument('auto_block_at', default_value='0.0'),
         DeclareLaunchArgument('auto_clear_at', default_value='0.0'),
         DeclareLaunchArgument('auto_clear_after', default_value='0.0'),
+        DeclareLaunchArgument('blocker_config', default_value=''),
+        DeclareLaunchArgument('auto_block_near', default_value='0.0'),
         navigation,
         state_node,
         scheduler_node,

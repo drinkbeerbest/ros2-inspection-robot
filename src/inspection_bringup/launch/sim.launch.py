@@ -1,13 +1,32 @@
 import os
+from xml.etree import ElementTree
 
 import xacro
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription
+from launch.actions import DeclareLaunchArgument, IncludeLaunchDescription, OpaqueFunction
 from launch.conditions import IfCondition
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
 from launch_ros.actions import Node
+
+
+def robot_publisher(context, model_dir):
+    path = os.path.join(model_dir, 'wpb_inspection.model')
+    description = xacro.process_file(path).toxml()
+    if IfCondition(LaunchConfiguration('lab_robot')).evaluate(context):
+        robot = ElementTree.fromstring(description)
+        body = robot.find("link[@name='body_link']")
+        body.remove(body.find('visual'))
+        additions = ElementTree.parse(os.path.join(model_dir, 'lab_robot.urdf')).getroot()
+        robot.extend(additions)
+        description = ElementTree.tostring(robot, encoding='unicode')
+    return [Node(
+        package='robot_state_publisher',
+        executable='robot_state_publisher',
+        name='robot_state_publisher',
+        output='screen',
+        parameters=[{'robot_description': description, 'use_sim_time': True}])]
 
 
 def generate_launch_description():
@@ -21,12 +40,6 @@ def generate_launch_description():
     pose_y = LaunchConfiguration('pose_y')
     pose_theta = LaunchConfiguration('pose_theta')
 
-    model_path = os.path.join(bringup_dir, 'models', 'wpb_inspection.model')
-    with open(model_path, 'r') as handle:
-        document = xacro.parse(handle.read())
-        xacro.process_doc(document)
-        robot_description = document.toxml()
-
     gzserver = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(gazebo_ros_dir, 'launch', 'gzserver.launch.py')),
@@ -36,13 +49,6 @@ def generate_launch_description():
         PythonLaunchDescriptionSource(
             os.path.join(gazebo_ros_dir, 'launch', 'gzclient.launch.py')),
         condition=IfCondition(gui))
-
-    robot_state_publisher = Node(
-        package='robot_state_publisher',
-        executable='robot_state_publisher',
-        name='robot_state_publisher',
-        output='screen',
-        parameters=[{'robot_description': robot_description, 'use_sim_time': True}])
 
     spawn_robot = Node(
         package='gazebo_ros',
@@ -69,9 +75,10 @@ def generate_launch_description():
         DeclareLaunchArgument('pose_x', default_value='0.0'),
         DeclareLaunchArgument('pose_y', default_value='4.2'),
         DeclareLaunchArgument('pose_theta', default_value='0.0'),
+        DeclareLaunchArgument('lab_robot', default_value='false'),
         gzserver,
         gzclient,
-        robot_state_publisher,
+        OpaqueFunction(function=robot_publisher, args=[os.path.join(bringup_dir, 'models')]),
         spawn_robot,
         rviz_node,
     ])

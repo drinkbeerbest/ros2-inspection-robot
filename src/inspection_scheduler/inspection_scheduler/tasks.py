@@ -10,12 +10,8 @@ class InspectionTask:
         self.yaw = float(data.get('yaw', 0.0))
         self.priority = float(data.get('priority', 1.0))
         self.name = str(data.get('name', self.task_id))
-        self.state = 'pending'
-        self.attempts = 0
-        self.blocked_total = 0.0
-        self.last_score = None
-        self.last_passability = None
-        self.defer_until = 0.0
+        self.asset_id = str(data.get('asset_id') or '').strip()
+        self.reset()
 
     @property
     def position(self):
@@ -24,6 +20,7 @@ class InspectionTask:
     def reset(self):
         self.state = 'pending'
         self.attempts = 0
+        self.was_suspended = False
         self.blocked_total = 0.0
         self.last_score = None
         self.last_passability = None

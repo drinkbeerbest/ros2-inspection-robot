@@ -1,8 +1,11 @@
 import json
+import math
+from pathlib import Path
 
 import rclpy
-from gazebo_msgs.srv import DeleteEntity, SpawnEntity
-from geometry_msgs.msg import Pose
+import yaml
+from gazebo_msgs.srv import DeleteEntity, SetEntityState, SpawnEntity
+from geometry_msgs.msg import PoseWithCovarianceStamped
 from rclpy.node import Node
 from std_msgs.msg import String
 
@@ -23,6 +26,8 @@ class ScenarioManager(Node):
         super().__init__('scenario_manager')
         self.spawn_client = self.create_client(SpawnEntity, '/spawn_entity')
         self.delete_client = self.create_client(DeleteEntity, '/delete_entity')
+        self.move_client = self.create_client(SetEntityState, '/gazebo/set_entity_state')
+        self.events = self.create_publisher(String, '/inspection/scenario_event', 10)
         self.create_subscription(String, '/inspection/scenario', self.on_command, 10)
         self.create_subscription(String, '/inspection/event', self.on_event, 10)
 
@@ -38,24 +43,49 @@ class ScenarioManager(Node):
             'auto_block_delay', 0.0).value)
         self.auto_clear_after = float(self.declare_parameter(
             'auto_clear_after', 0.0).value)
+        self.auto_block_near = float(self.declare_parameter('auto_block_near', 0.0).value)
+        blocker_config = self.declare_parameter('blocker_config', '').value
+        self.models = {}
+        if blocker_config:
+            config = Path(blocker_config)
+            self.models = yaml.safe_load(config.read_text())
+            for model in self.models.values():
+                model['sdf'] = (config.parent / model['model']).read_text()
+        self.robot_position = None
+        self.armed_at = None
+        if self.auto_block_near > 0:
+            self.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self.on_pose, 10)
         self.auto_triggered = False
         self.active_blockers = {}
-        self.clear_timer = None
+        self.in_flight = set()
+        self.move_calls = {}
         self.pending = []
         self.get_logger().info(
             f'auto_block_task={self.auto_block_task} '
             f'block={self.auto_block_name} clear_after={self.auto_clear_after}')
 
-        self.create_timer(0.5, self.process_queue)
+        self.create_timer(0.1 if self.models else 0.5, self.process_queue)
+
+    def on_pose(self, message):
+        p = message.pose.pose.position
+        self.robot_position = (p.x, p.y)
+
+    def now(self):
+        return self.get_clock().now().nanoseconds / 1e9
+
+    def emit(self, event, name):
+        message = String()
+        message.data = json.dumps({'event': event, 'name': name, 'sim_time': round(self.now(), 2)})
+        self.events.publish(message)
 
     def on_event(self, msg):
         if not self.auto_block_task or self.auto_triggered:
             return
         try:
             payload = json.loads(msg.data)
-        except Exception:
+        except json.JSONDecodeError:
             return
-        if payload.get('event') != 'send_goal':
+        if not isinstance(payload, dict) or payload.get('event') != 'send_goal':
             return
         if payload.get('task') != self.auto_block_task:
             return
@@ -63,7 +93,7 @@ class ScenarioManager(Node):
         self.get_logger().info(
             f'auto scenario: blocking {self.auto_block_name} for task '
             f'{self.auto_block_task}')
-        self.pending.append(('block', self.auto_block_name, self.auto_block_delay))
+        self.armed_at = self.now() + self.auto_block_delay
 
     def on_command(self, msg):
         command = msg.data.strip()
@@ -75,13 +105,33 @@ class ScenarioManager(Node):
             self.pending.append(('clear_all', '', 0.0))
 
     def process_queue(self):
-        now = self.get_clock().now().nanoseconds / 1e9
+        now = self.now()
         if (self.auto_block_at > 0.0 and not self.auto_triggered
                 and self.auto_block_name and now >= self.auto_block_at):
             self.auto_triggered = True
             self.get_logger().info(
                 f'absolute scenario: blocking {self.auto_block_name} at {now:.1f}s')
-            self.block(self.auto_block_name)
+            self.armed_at = now
+        if self.armed_at is not None and now >= self.armed_at:
+            if self.auto_block_near > 0:
+                model = self.models.get(self.auto_block_name)
+                legacy = BLOCKERS.get(self.auto_block_name)
+                if model is None and legacy is None:
+                    self.get_logger().warn(f'unknown blocker {self.auto_block_name}')
+                    self.armed_at = None
+                    return
+                position = model['position'] if model is not None else legacy[0]
+                nearby = (self.robot_position is not None
+                          and math.dist(self.robot_position, position[:2]) <= self.auto_block_near)
+            else:
+                nearby = True
+            if nearby and self.spawn_client.service_is_ready():
+                self.block(self.auto_block_name)
+                self.armed_at = None
+        for name, started in self.active_blockers.items():
+            model = self.models.get(name, {})
+            if 'destination' in model and name not in self.in_flight:
+                self.move(name, model, now - started)
         if not self.pending:
             return
         remaining = []
@@ -99,14 +149,34 @@ class ScenarioManager(Node):
         self.pending = remaining
 
     def block(self, name):
-        if name not in BLOCKERS:
+        if name not in self.models and name not in BLOCKERS:
             self.get_logger().warn(f'unknown blocker {name}')
             return
-        if name in self.active_blockers:
+        if name in self.active_blockers or name in self.in_flight:
             return
-        position, size = BLOCKERS[name]
         entity = f'blocker_{name}'
-        sdf = (
+        request = SpawnEntity.Request()
+        request.name = entity
+        request.initial_pose.orientation.w = 1.0
+        if name in self.models:
+            model = self.models[name]
+            request.xml = model['sdf']
+            x, y, z = model['position']
+            request.initial_pose.position.x = x
+            request.initial_pose.position.y = y
+            request.initial_pose.position.z = z
+        else:
+            request.xml = self.box_sdf(entity, *BLOCKERS[name])
+        if not self.spawn_client.wait_for_service(timeout_sec=1.0):
+            self.get_logger().warn('spawn service unavailable')
+            return
+        self.in_flight.add(name)
+        future = self.spawn_client.call_async(request)
+        future.add_done_callback(lambda result: self.on_spawn_done(name, result))
+
+    @staticmethod
+    def box_sdf(entity, position, size):
+        return (
             '<?xml version="1.0"?><sdf version="1.6"><model name="'
             f'{entity}"><static>true</static><pose>{position[0]} {position[1]} '
             f'{position[2]} 0 0 0</pose><link name="link"><collision name="c">'
@@ -116,56 +186,71 @@ class ScenarioManager(Node):
             '<script><name>Gazebo/Orange</name></script></material></visual>'
             '</link></model></sdf>'
         )
-        request = SpawnEntity.Request()
-        request.name = entity
-        request.xml = sdf
-        request.initial_pose = Pose()
-        request.initial_pose.position.x = 0.0
-        request.initial_pose.position.y = 0.0
-        request.initial_pose.position.z = 0.0
-        request.initial_pose.orientation.w = 1.0
-        request.reference_frame = ''
-        if not self.spawn_client.wait_for_service(timeout_sec=1.0):
-            self.get_logger().warn('spawn service unavailable')
-            return
-        future = self.spawn_client.call_async(request)
-        future.add_done_callback(
-            lambda result, key=name: self.on_spawn_done(key, result))
-        self.get_logger().info(f'blocking {name}')
 
     def on_spawn_done(self, name, future):
+        self.in_flight.discard(name)
         try:
             response = future.result()
+            if not response.success:
+                self.get_logger().warn(f'spawn {name}: {response.status_message}')
+                return
             self.get_logger().info(f'spawn {name}: {response.status_message}')
-            self.active_blockers[name] = True
+            now = self.now()
+            self.active_blockers[name] = now
+            self.emit('blocked', name)
             if self.auto_clear_at > 0.0:
                 self.pending.append(('clear', name, self.auto_clear_at))
             elif self.auto_clear_after > 0.0:
-                now = self.get_clock().now().nanoseconds / 1e9
                 self.pending.append(
                     ('clear', name, now + self.auto_clear_after))
         except Exception as error:
             self.get_logger().warn(f'spawn failed: {error}')
 
+    def move(self, name, model, elapsed):
+        previous = self.move_calls.get(name)
+        if (previous is not None and not previous.done()) or not self.move_client.service_is_ready():
+            return
+        fraction = min(elapsed / model['crossing_seconds'], 1.0)
+        x, y, z = (start + (end - start) * fraction
+                   for start, end in zip(model['position'], model['destination']))
+        request = SetEntityState.Request()
+        request.state.name = f'blocker_{name}'
+        request.state.reference_frame = 'world'
+        request.state.pose.orientation.w = 1.0
+        request.state.pose.position.x = x
+        request.state.pose.position.y = y
+        request.state.pose.position.z = z
+        self.move_calls[name] = self.move_client.call_async(request)
+
     def clear(self, name):
+        if name in self.in_flight or name not in self.active_blockers:
+            return
         entity = f'blocker_{name}'
         request = DeleteEntity.Request()
         request.name = entity
         if not self.delete_client.wait_for_service(timeout_sec=1.0):
             self.get_logger().warn('delete service unavailable')
             return
+        self.in_flight.add(name)
         future = self.delete_client.call_async(request)
         future.add_done_callback(
             lambda result, key=name: self.on_delete_done(key, result))
         self.get_logger().info(f'clearing {name}')
 
     def on_delete_done(self, name, future):
+        self.in_flight.discard(name)
         try:
             response = future.result()
+            if not response.success:
+                self.get_logger().warn(f'delete {name}: {response.status_message}')
+                return
             self.get_logger().info(f'delete {name}: {response.status_message}')
         except Exception as error:
             self.get_logger().warn(f'delete failed: {error}')
+            return
         self.active_blockers.pop(name, None)
+        self.move_calls.pop(name, None)
+        self.emit('cleared', name)
 
 
 def main():

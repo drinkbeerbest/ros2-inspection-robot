@@ -1,0 +1,8 @@
+network_cart:
+  position: [3.675, 5.40, 0.0]
+  model: ../models/network_cart.sdf
+corridor_crossing:
+  position: [2.10, 3.35, 0.0]
+  model: ../models/corridor_crossing.sdf
+  destination: [2.10, 5.05, 0.0]
+  crossing_seconds: 3.5

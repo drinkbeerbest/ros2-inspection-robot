@@ -1,0 +1,47 @@
+material Lab/NET-R01
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      texture_unit
+      {
+        texture NET-R01.png
+        filtering none
+      }
+    }
+  }
+}
+
+material Lab/PWR-C01
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      texture_unit
+      {
+        texture PWR-C01.png
+        filtering none
+      }
+    }
+  }
+}
+
+material Lab/LAB-E01
+{
+  technique
+  {
+    pass
+    {
+      lighting off
+      texture_unit
+      {
+        texture LAB-E01.png
+        filtering none
+      }
+    }
+  }
+}

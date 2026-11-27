@@ -21,7 +21,9 @@ def generate_launch_description():
     sim = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(bringup_dir, 'launch', 'sim.launch.py')),
-        launch_arguments={'gui': gui, 'show_rviz': 'false'}.items())
+        launch_arguments={'gui': gui, 'show_rviz': 'false',
+                          'world': LaunchConfiguration('world'),
+                          'lab_robot': LaunchConfiguration('lab_robot')}.items())
 
     localization = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -53,6 +55,9 @@ def generate_launch_description():
         DeclareLaunchArgument(
             'params_file',
             default_value=os.path.join(bringup_dir, 'config', 'nav2_params.yaml')),
+        DeclareLaunchArgument(
+            'world', default_value=os.path.join(bringup_dir, 'worlds', 'inspection.world')),
+        DeclareLaunchArgument('lab_robot', default_value='false'),
         DeclareLaunchArgument('use_sim_time', default_value='true'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='true'),
