@@ -1,136 +1,106 @@
-# 基于 ROS2 的动态环境感知与智能自适应调度的室内巡检机器人系统
+# 基于 ROS2 的动态环境感知与智能自适应调度的实验楼巡检机器人系统
 
-在 Gazebo 仿真楼宇中完成多点巡检的 ROS2 机器人系统：自主建图、定位、导航，并在通道被动态障碍占用时调整任务顺序——短时干扰继续等待，持续受阻则暂缓当前目标、转去其他巡检点，等障碍解除后再返回完成。
+面向高校实验楼与设备机房等动态室内场景的 ROS2 自主巡检机器人系统：集成 **SLAM 在线建图、Nav2 自主定位与导航、C++ 任务级受阻状态感知、Python 学习型自适应任务调度** 以及 **前置相机设备二维码视觉核验闭环**。面对走廊行人短时穿行时保持等待不误切换；面对维修推车长时封堵机房门洞时主动暂缓当前目标、先完成其他站点，待通道恢复后自动重访并标记 `recovered`。
 
-实验楼演示设有 A–D 四个扫码站点，分别是网络机柜、配电柜、实验室入口和走廊环境监测终端。机器人到站后用相机识别对应设备的二维码，检查结果与任务切换写入同一次运行记录。启动方式和验收流程见[实验楼设备巡检](docs/实验楼设备巡检.md)。
+## 核心功能与亮点
 
-## 功能特性
+- **真实感实验楼多房间仿真**：包含网络机房、配电间、电子实验室、设备维修间与公共走廊，内置设备模型、站位标识与四个资产二维码（`NET-R01`、`PWR-C01`、`LAB-E01`、`ENV-S01`）。详细验收说明见 [实验楼设备巡检](docs/实验楼设备巡检.md)。
+- **视觉核验巡检闭环**：自定义轻量化机器人外壳与前置高位单目相机（`/inspection/camera/image_raw`），到站后 6 秒内通过 `cv_bridge + pyzbar` 实时解码比对设备资产号，匹配即记为 `verified`，未识码或错码自动触发重试并写入结构化台账。
+- **C++/Python 异构解耦架构**：
+  - `task_state_node`（C++17）：10 Hz 融合激光雷达前向扇区净空与 4 s 位移进度窗口，采用迟滞累加/衰减滤波识别短时干扰与持续受阻；
+  - `scheduler_node`（Python 3）：维护任务队列、执行多策略评分与自适应阈值切换、完成视觉扫码验收、发布 RViz 可视化标记与事件日志。
+- **基于真实导航采样的学习型通行代价预测**：在第二版实验楼仿真中实采 Nav2 真实通行耗时（20 条有效轨迹），提取 8 维栅格地图几何特征，经 5 折交叉验证比较岭回归、回归树与随机森林，**非线性回归树以 MAE 0.888、RMSE 1.178、排序正确率 0.717 胜出**，融合任务优先级与暂缓惩罚实现智能调度。
+- **完整建图与导航链路**：支持 `slam_toolbox` 在线异步建图（已适配第二版实验楼）、`map_server` 地图加载与 Nav2（AMCL + NavFn + DWB）自主导航。
 
-- **完整导航链路**：SLAM Toolbox 建图、AMCL 定位、NavFn 全局规划、DWB 局部控制
-- **任务级状态感知**：C++ 节点融合激光雷达、里程计与目标位姿，输出距离、进度、前方净空、受阻时长与持续受阻标志
-- **三种调度策略**：
-  - `fixed`：固定顺序，不切换任务
-  - `rule`：就近选择，持续受阻超过 8 s 暂缓
-  - `learned`：地图几何特征预测通行代价，结合优先级、距离与暂缓惩罚评分，阈值随优先级与重试次数自适应
-- **暂缓与恢复**：被暂缓任务进入冷却队列，障碍解除后可重新派发并标记 `recovered`
-- **动态障碍场景**：通过 Gazebo 服务在门洞动态放置/移除障碍箱，支持按任务触发或按绝对仿真时刻触发
-- **可复现实验**：决策日志 CSV、汇总 JSON、策略对比图、任务时间线图、模型交叉验证图
-
-## 系统结构
+## 系统架构
 
 ```text
-Gazebo (/scan, /odom, /cmd_vel)
+Gazebo (/scan, /odom, /cmd_vel, /inspection/camera/image_raw)
         │
         ▼
-slam_toolbox ──/map──► map_server ──► Nav2 (AMCL/NavFn/DWB)
-        ▲                                   ▲
-        │                                   │ NavigateToPose
-        │                                   │
+slam_toolbox ──/map──► map_server ──► Nav2 (AMCL / NavFn / DWB)
+        ▲                                      ▲
+        │                                      │ NavigateToPose
+        │                                      │
   task_state_node (C++) ──/inspection/task_state──► scheduler_node (Python)
-        ▲                                   │
-        └──/inspection/current_task(_id)────┘
-                                            │
-                     scenario_manager ◄─────┴──/inspection/event
+        ▲                                      │     (ML调度 + QR核验)
+        └──/inspection/current_task(_id)───────┘
+                                               │
+                        scenario_manager ◄─────┴──/inspection/event
 ```
 
-| 包 | 说明 |
-| --- | --- |
-| `inspection_interfaces` | 自定义消息 `TaskState`、`TaskEvaluation` |
-| `inspection_state` | C++ 任务状态分析节点 |
-| `inspection_scheduler` | Python 调度、场景控制、学习模型与实验工具 |
-| `inspection_bringup` | 仿真世界、机器人模型、地图、Nav2 配置与 launch |
+| 功能包 | 语言 | 说明 |
+| --- | --- | --- |
+| `inspection_interfaces` | ROS2 IDL | 自定义消息 `TaskState`、`TaskEvaluation` |
+| `inspection_state` | C++17 | 任务级受阻状态感知与障碍位置估计节点 |
+| `inspection_scheduler` | Python 3 | 多策略调度、二维码核验、动态障碍管理、真实数据采样与模型训练 |
+| `inspection_bringup` | Launch / URDF / SDF | 实验楼仿真世界、轻量化机器人与相机模型、地图、Nav2/SLAM/RViz 配置 |
 
 ## 环境依赖
 
-- Ubuntu 22.04
-- ROS2 Humble
-- Gazebo Classic 11
-- Python 3.10（numpy、scipy、Pillow、PyYAML、matplotlib）
-- `wpr_simulation2`（机器人模型来源，需位于 `~/ros2_ws/src/wpr_simulation2`）
+- Ubuntu 22.04 LTS + ROS2 Humble + Gazebo Classic 11
+- ROS2 依赖：`ros-humble-gazebo-ros-pkgs`、`ros-humble-navigation2`、`ros-humble-nav2-bringup`、`ros-humble-slam-toolbox`、`ros-humble-xacro`、`ros-humble-robot-state-publisher`、`ros-humble-cv-bridge`
+- Python 依赖：`python3-pyzbar`、`python3-numpy`、`python3-scipy`、`python3-pil`、`python3-yaml`、`python3-matplotlib`（无头批跑建议安装 `xvfb`）
+- 底盘网格资源：`wpr_simulation2`（位于 `~/ros2_ws/src/wpr_simulation2` 并已完成编译）
 
 ## 快速开始
 
-源码位于中文路径，`rosidl` 生成会失败，因此通过 ASCII 符号链接构建：
+在仓库根目录（英文路径下）编译：
 
 ```bash
-mkdir -p ~/.cache/inspection_ws
-ln -sfn "/home/fyx/桌面/机器人大作业/src" ~/.cache/inspection_ws/src
-cd ~/.cache/inspection_ws
 source /opt/ros/humble/setup.bash
 source ~/ros2_ws/install/setup.bash
-colcon build
+colcon build --base-paths src --symlink-install
+source install/setup.bash
 ```
 
-一键启动（默认 `learned` 策略，打开 Gazebo 与 RViz，约 4 分钟跑完四个巡检点）：
+一键启动第二版实验楼演示（默认 `maintenance` 维修封堵场景 + `learned` 学习自适应策略，打开 Gazebo 与含相机画面的 RViz）：
 
 ```bash
-bash "/home/fyx/桌面/机器人大作业/scripts/start_demo.sh"
+bash scripts/start_demo.sh
 ```
 
-切换策略或启用封堵场景：
+切换场景或策略：
 
 ```bash
-bash "/home/fyx/桌面/机器人大作业/scripts/start_demo.sh" strategy:=rule
-bash "/home/fyx/桌面/机器人大作业/scripts/start_demo.sh" strategy:=learned auto_block_at:=15.0 auto_block_name:=door_a auto_clear_at:=180.0
+bash scripts/start_demo.sh scenario:=clear strategy:=fixed
+bash scripts/start_demo.sh scenario:=crossing strategy:=learned
+bash scripts/start_demo.sh scenario:=maintenance strategy:=rule
 ```
 
-停止所有进程：
+启动第二版实验楼在线 SLAM 建图：
 
 ```bash
-bash "/home/fyx/桌面/机器人大作业/scripts/stop_all.sh"
+ros2 launch inspection_bringup slam.launch.py
 ```
 
-自动演示封堵与恢复（加障 → 观察 120 s → 撤障 → 等待恢复，脚本实时打印调度事件）：
+停止所有仿真与导航进程：
 
 ```bash
-bash "/home/fyx/桌面/机器人大作业/scripts/demo_scenario.sh"
+bash scripts/stop_all.sh
 ```
 
-## 实验场景
+## 实验楼多策略对比结果（真实模型实测）
 
-| 场景 | 封堵位置 | 封堵时段（仿真时间） | 考察点 |
-| --- | --- | --- | --- |
-| S1 短时干扰 | 西房间门洞 `door_b` | 任务 B 开始后 45 s 内 | 短时占用是否值得等待 |
-| S2 长时封堵 | 东房间门洞 `door_a` | 15 s 至 180 s | 持续受阻能否切换并恢复 |
+| 场景 | 策略 | 核验完成 | 总耗时 (s) | 行驶里程 (m) | 切换 / 恢复 | 关键表现 |
+| --- | --- | --- | --- | --- | --- | --- |
+| `crossing`（行人短时横穿 4 s） | `fixed` | 4/4 | 155.0 | 27.27 | 0 / 0 | 固定顺序完成，A 于 45.8 s 核验 |
+| `crossing`（行人短时横穿 4 s） | `rule` | 4/4 | 114.3 | 18.84 | 0 / 0 | 纯就近最快，但高优先级机房 A 拖至 112.3 s 才完成 |
+| `crossing`（行人短时横穿 4 s） | `learned` | **4/4** | **149.5** | **25.84** | **0 / 0** | 0 误切换，高优先级机房 A 最快（41.4 s）核验完成 |
+| `maintenance`（推车封堵机房 58 s） | `fixed` | 4/4 | 205.8 | 26.60 | 0 / 0 | 门外死等重试 3 次，耗时最长 |
+| `maintenance`（推车封堵机房 58 s） | `rule` | 2/4 | 245.3 | 17.74 | 5 / 0 | 遇封堵后在 A/D 间震荡切换 5 次，A、D 均失败 |
+| `maintenance`（推车封堵机房 58 s） | `learned` | **4/4** | **159.5** | **25.10** | **1 / 1** | 1 次暂缓→先完成 B/C→解封后恢复 A→D，耗时比 `fixed` 降 **22.5%** |
 
-## 实验结果
+![实验楼地图与扫码站点](results/figures/map_points.png)
 
-| 场景 | fixed | rule | learned |
-| --- | --- | --- | --- |
-| S1 短时干扰 | 2/4，312.0 s，58.12 m | 4/4，238.8 s，42.96 m | 4/4，237.5 s，43.00 m |
-| S2 长时封堵 | 3/4，409.5 s，62.33 m | 4/4，342.5 s，60.61 m，1 切换/1 恢复 | 4/4，337.3 s，60.50 m，1 切换/1 恢复 |
+![多策略实验对比](results/figures/comparison.png)
 
-![策略对比](results/figures/comparison.png)
+![学习策略任务时间线](results/figures/timeline.png)
 
-![任务时间线](results/figures/timeline.png)
+![真实导航样本 5 折交叉验证](results/figures/model_cv.png)
 
-学习型通行评估在 120 条地图几何样本上做 5 折交叉验证，岭回归 MAE 0.050、RMSE 0.064、R² 0.994、排序正确率 0.994，被选为运行时模型。
-
-![模型交叉验证](results/figures/model_cv.png)
-
-运行界面：
-
-![RViz 运行界面](results/figures/rviz_runtime.png)
-
-## 文档
+## 文档索引
 
 - [结题报告](docs/结题报告.md)
 - [复现手册](docs/复现手册.md)
-
-## 目录结构
-
-```text
-├── src/
-│   ├── inspection_interfaces/      自定义消息
-│   ├── inspection_state/           C++ 状态分析节点
-│   ├── inspection_scheduler/       Python 调度、场景控制、学习与实验工具
-│   └── inspection_bringup/         仿真场景、地图、Nav2 配置与 launch
-├── scripts/                        构建、采集、实验与一键启动脚本
-├── results/                        实验日志、数据集、图表
-└── docs/                           报告与复现手册
-```
-
-## 说明
-
-- 学习模型当前使用由地图几何生成的代理标签训练（真实导航采样在 4 核虚拟机上稳定性不足），预测值反映几何通行难度；补采真实样本后可重新训练。
-- 仓库不包含开题报告等课程材料。
+- [实验楼设备巡检验收说明](docs/实验楼设备巡检.md)

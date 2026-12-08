@@ -1,0 +1,39 @@
+{
+  "strategy": "rule",
+  "switching": "timeout",
+  "selection": "nearest",
+  "completed": 2,
+  "total": 4,
+  "failed": [
+    "A",
+    "D"
+  ],
+  "duration": 245.3,
+  "distance": 17.74,
+  "switches": 5,
+  "recovered": 0,
+  "blocked_events": 5,
+  "log": "/home/chenjiaxin/ros2-inspection-robot/results/lab_experiments/rule_maintenance/run_rule_20261205_025337.csv",
+  "inspection_checks": [
+    {
+      "task_id": "B",
+      "station": "Power cabinet",
+      "expected_asset_id": "PWR-C01",
+      "observed_asset_id": "PWR-C01",
+      "attempt": 1,
+      "status": "verified",
+      "recorded_at": "2026-12-04T18:54:20+00:00",
+      "sim_time": 38.2
+    },
+    {
+      "task_id": "C",
+      "station": "Electronics lab entrance",
+      "expected_asset_id": "LAB-E01",
+      "observed_asset_id": "LAB-E01",
+      "attempt": 1,
+      "status": "verified",
+      "recorded_at": "2026-12-04T18:54:42+00:00",
+      "sim_time": 59.6
+    }
+  ]
+}

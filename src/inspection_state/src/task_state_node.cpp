@@ -200,7 +200,12 @@ private:
     state.progress = static_cast<float>(
       std::clamp(1.0 - distance / std::max(initial_distance_, 0.01), 0.0, 1.0));
 
-    const double dt = 1.0 / publish_rate_;
+    const auto current_time = now();
+    double dt = 1.0 / publish_rate_;
+    if (last_timer_time_.nanoseconds() > 0) {
+      dt = std::clamp((current_time - last_timer_time_).seconds(), 0.0, 0.5);
+    }
+    last_timer_time_ = current_time;
     if (distance < arrive_radius_) {
       blocked_time_ = 0.0;
       distance_history_.clear();
@@ -300,6 +305,7 @@ private:
   double blocked_time_{0.0};
   rclcpp::Time goal_start_{0, 0, RCL_ROS_TIME};
   rclcpp::Time last_valid_time_{0, 0, RCL_ROS_TIME};
+  rclcpp::Time last_timer_time_{0, 0, RCL_ROS_TIME};
   std::deque<std::pair<rclcpp::Time, double>> distance_history_;
 };
 

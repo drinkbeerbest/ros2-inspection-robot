@@ -31,8 +31,17 @@ class DatasetCollector(Node):
         self.seed = int(self.declare_parameter('seed', 11).value)
         self.task_config = self.declare_parameter('task_config', '').value
 
+        self.min_goal_clearance = float(self.declare_parameter(
+            'min_goal_clearance', 0.65).value)
+        self.min_goal_distance = float(self.declare_parameter(
+            'min_goal_distance', 1.8).value)
+        self.max_goal_distance = float(self.declare_parameter(
+            'max_goal_distance', 10.0).value)
+
         self.random = random.Random(self.seed)
         self.geometry = MapGeometry(self.map_yaml)
+        free_rows, free_cols = (self.geometry.passable & (self.geometry.clearance >= self.min_goal_clearance)).nonzero()
+        self.sample_cells = list(zip(free_rows.tolist(), free_cols.tolist()))
         self.anchors = []
         if self.task_config and os.path.exists(self.task_config):
             tasks, _ = load_task_config(self.task_config)
@@ -100,18 +109,20 @@ class DatasetCollector(Node):
         return self.get_clock().now().nanoseconds / 1e9
 
     def random_goal(self):
+        if self.anchors and self.random.random() < 0.30:
+            candidates = list(self.anchors)
+            self.random.shuffle(candidates)
+            for x, y in candidates:
+                if self.pose is None or math.hypot(x - self.pose[0], y - self.pose[1]) >= self.min_goal_distance:
+                    return (x, y)
+        if not self.sample_cells:
+            return None
         for _ in range(200):
-            x = self.random.uniform(-11.0, 11.0)
-            y = self.random.uniform(-8.0, 8.0)
-            row, col = self.geometry.to_pixel(x, y)
-            if not self.geometry.inside(row, col):
-                continue
-            if not self.geometry.passable[row, col]:
-                continue
-            if self.geometry.clearance[row, col] < 0.95:
-                continue
+            row, col = self.random.choice(self.sample_cells)
+            x, y = self.geometry.to_world(row, col)
             if self.pose is not None:
-                if math.hypot(x - self.pose[0], y - self.pose[1]) < 1.8:
+                dist = math.hypot(x - self.pose[0], y - self.pose[1])
+                if dist < self.min_goal_distance or dist > self.max_goal_distance:
                     continue
             return (x, y)
         return None
@@ -281,11 +292,19 @@ class DatasetCollector(Node):
 
         if self.state == 'running':
             if self.now() - self.goal_time > self.timeout:
+                if self.goal_handle is not None:
+                    self.goal_handle.cancel_goal_async()
+                    self.goal_handle = None
                 self.record(self.timeout, 'timeout')
                 self.state = 'failed'
             return
 
-        if self.state in ('done', 'failed'):
+        if self.state == 'done':
+            self.remove_blocker()
+            self.state = 'reset' if self.reset_enabled else 'waiting'
+            return
+
+        if self.state == 'failed':
             self.remove_blocker()
             self.state = 'reset'
             return
@@ -296,20 +315,24 @@ class DatasetCollector(Node):
             f'finished {len(self.rows)} samples, rejected {self.rejected}, '
             f'saved to {self.output_csv}')
         self.timer.cancel()
+        self.finished = True
 
 
 def main():
     rclpy.init()
     node = DatasetCollector()
+    node.finished = False
     executor = rclpy.executors.SingleThreadedExecutor()
     executor.add_node(node)
     try:
-        executor.spin()
+        while rclpy.ok() and not node.finished:
+            executor.spin_once(timeout_sec=0.2)
     except KeyboardInterrupt:
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        if rclpy.ok():
+            rclpy.shutdown()
 
 
 if __name__ == '__main__':

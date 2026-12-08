@@ -21,9 +21,9 @@ def start_inspection(context, bringup):
     parameters = RewrittenYaml(
         source_file=os.path.join(bringup, 'config', 'nav2_params.yaml'),
         param_rewrites={
-            'controller_server.ros__parameters.general_goal_checker.xy_goal_tolerance': '0.20',
-            'controller_server.ros__parameters.general_goal_checker.yaw_goal_tolerance': '0.18',
-            'controller_server.ros__parameters.FollowPath.xy_goal_tolerance': '0.20',
+            'controller_server.ros__parameters.general_goal_checker.xy_goal_tolerance': '0.25',
+            'controller_server.ros__parameters.general_goal_checker.yaw_goal_tolerance': '0.22',
+            'controller_server.ros__parameters.FollowPath.xy_goal_tolerance': '0.25',
         },
         convert_types=True)
 
@@ -37,6 +37,8 @@ def start_inspection(context, bringup):
             'params_file': parameters,
             'lab_robot': 'true',
             'strategy': LaunchConfiguration('strategy'),
+            'switching': LaunchConfiguration('switching'),
+            'selection': LaunchConfiguration('selection'),
             'gui': LaunchConfiguration('gui'),
             'rviz': LaunchConfiguration('rviz'),
             'log_dir': LaunchConfiguration('log_dir'),
@@ -53,6 +55,8 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('scenario', default_value='maintenance', choices=list(SCENARIOS)),
         DeclareLaunchArgument('strategy', default_value='learned', choices=['fixed', 'rule', 'learned']),
+        DeclareLaunchArgument('switching', default_value=''),
+        DeclareLaunchArgument('selection', default_value=''),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('log_dir', default_value='/tmp/lab_inspection'),

@@ -1,0 +1,23 @@
+wall_time,sim_time,task_id,event,state,distance,passability,predicted_cost,score,blocked_time,elapsed,note
+1796410197.73,15.00,-,run_start,-,0.000,,,,0.00,0.00,learned
+1796410197.76,15.00,A,select,pending,0.000,0.0953,45.95,1.8264,0.00,0.00,"A:1.83, B:1.15, C:0.14, D:0.05"
+1796410197.76,15.00,A,send_goal,active,0.000,,,,0.00,0.00,priority=2.80 attempt=0
+1796410223.38,40.20,A,at_station,checking,0.298,,,,0.00,25.20,waiting for asset NET-R01
+1796410224.61,41.40,A,inspection_verified,checking,0.298,,,,0.00,26.40,"{""task_id"": ""A"", ""station"": ""Network rack"", ""expected_asset_id"": ""NET-R01"", ""observed_asset_id"": ""NET-R01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-04T18:50:24+00:00"", ""sim_time"": 41.4}"
+1796410224.61,41.40,A,arrive,done,0.298,,,,0.00,26.40,task completed
+1796410224.73,41.50,B,select,pending,0.298,0.1565,46.04,0.5030,0.00,0.00,"B:0.50, D:0.43, C:-0.39"
+1796410224.73,41.50,B,send_goal,active,0.000,,,,0.00,0.00,priority=1.80 attempt=0
+1796410276.37,92.20,B,at_station,checking,0.306,,,,0.00,50.70,waiting for asset PWR-C01
+1796410276.52,92.40,B,inspection_verified,checking,0.061,,,,0.00,50.90,"{""task_id"": ""B"", ""station"": ""Power cabinet"", ""expected_asset_id"": ""PWR-C01"", ""observed_asset_id"": ""PWR-C01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-04T18:51:16+00:00"", ""sim_time"": 92.4}"
+1796410276.53,92.40,B,arrive,done,0.061,,,,0.00,50.90,task completed
+1796410276.62,92.50,C,select,pending,0.000,0.1131,23.22,0.4451,0.00,0.00,"C:0.45, D:-0.52"
+1796410276.62,92.50,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=0
+1796410299.05,114.50,C,at_station,checking,0.210,,,,0.00,22.00,waiting for asset LAB-E01
+1796410299.90,115.40,C,inspection_verified,checking,0.210,,,,0.00,22.90,"{""task_id"": ""C"", ""station"": ""Electronics lab entrance"", ""expected_asset_id"": ""LAB-E01"", ""observed_asset_id"": ""LAB-E01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-04T18:51:39+00:00"", ""sim_time"": 115.4}"
+1796410299.90,115.40,C,arrive,done,0.210,,,,0.00,22.90,task completed
+1796410299.99,115.50,D,select,pending,0.210,0.1565,48.08,-0.6706,0.00,0.00,D:-0.67
+1796410299.99,115.50,D,send_goal,active,0.000,,,,0.00,0.00,priority=0.80 attempt=0
+1796410347.51,162.20,D,at_station,checking,0.411,,,,0.00,46.70,waiting for asset ENV-S01
+1796410349.70,164.40,D,inspection_verified,checking,0.259,,,,0.00,48.90,"{""task_id"": ""D"", ""station"": ""Corridor environment monitor"", ""expected_asset_id"": ""ENV-S01"", ""observed_asset_id"": ""ENV-S01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-04T18:52:29+00:00"", ""sim_time"": 164.4}"
+1796410349.70,164.40,D,arrive,done,0.259,,,,0.00,48.90,task completed
+1796410349.79,164.50,-,run_end,-,0.259,,,,0.00,0.00,"{""strategy"": ""learned"", ""switching"": ""adaptive"", ""selection"": ""learned"", ""completed"": 4, ""total"": 4, ""failed"": [], ""duration"": 149.5, ""distance"": 25.84, ""switches"": 0, ""recovered"": 0, ""blocked_events"": 0, ""log"": ""/home/chenjiaxin/ros2-inspection-robot/results/lab_experiments/learned_crossing/run_learned_20261205_024934.csv"", ""inspection_checks"": [{""task_id"": ""A"", ""station"": ""Network rack"", ""expected_asset_id"": ""NET-R01"", ""observed_asset_id"": ""NET-R01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-04T18:50:24+00:00"", ""sim_time"": 41.4}, {""task_id"": ""B"", ""station"": ""Power cabinet"", ""expected_asset_id"": ""PWR-C01"", ""observed_asset_id"": ""PWR-C01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-04T18:51:16+00:00"", ""sim_time"": 92.4}, {""task_id"": ""C"", ""station"": ""Electronics lab entrance"", ""expected_asset_id"": ""LAB-E01"", ""observed_asset_id"": ""LAB-E01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-04T18:51:39+00:00"", ""sim_time"": 115.4}, {""task_id"": ""D"", ""station"": ""Corridor environment monitor"", ""expected_asset_id"": ""ENV-S01"", ""observed_asset_id"": ""ENV-S01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-04T18:52:29+00:00"", ""sim_time"": 164.4}]}"

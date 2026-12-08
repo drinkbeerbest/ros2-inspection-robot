@@ -1,0 +1,30 @@
+{
+  "strategy": "learned",
+  "switching": "adaptive",
+  "selection": "nearest",
+  "completed": 1,
+  "total": 4,
+  "failed": [
+    "A",
+    "C",
+    "D"
+  ],
+  "duration": 162.0,
+  "distance": 4.5,
+  "switches": 9,
+  "recovered": 0,
+  "blocked_events": 9,
+  "log": "/home/chenjiaxin/ros2-inspection-robot/results/lab_experiments/ablation_maintenance/run_learned_20261208_155737.csv",
+  "inspection_checks": [
+    {
+      "task_id": "B",
+      "station": "Power cabinet",
+      "expected_asset_id": "PWR-C01",
+      "observed_asset_id": "PWR-C01",
+      "attempt": 1,
+      "status": "verified",
+      "recorded_at": "2026-12-08T07:58:20+00:00",
+      "sim_time": 38.9
+    }
+  ]
+}

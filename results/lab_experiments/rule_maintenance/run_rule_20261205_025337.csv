@@ -1,0 +1,35 @@
+wall_time,sim_time,task_id,event,state,distance,passability,predicted_cost,score,blocked_time,elapsed,note
+1796410437.18,15.00,-,run_start,-,0.000,,,,0.00,0.00,rule
+1796410437.21,15.00,B,select,pending,0.000,0.5000,7.00,-3.4979,0.00,0.00,"B:-3.50, A:-4.22, C:-4.40, D:-4.74"
+1796410437.21,15.00,B,send_goal,active,0.000,,,,0.00,0.00,priority=1.80 attempt=0
+1796410460.74,38.20,B,at_station,checking,0.402,,,,0.00,23.20,waiting for asset PWR-C01
+1796410460.78,38.20,B,inspection_verified,checking,0.402,,,,0.00,23.20,"{""task_id"": ""B"", ""station"": ""Power cabinet"", ""expected_asset_id"": ""PWR-C01"", ""observed_asset_id"": ""PWR-C01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-04T18:54:20+00:00"", ""sim_time"": 38.2}"
+1796410460.78,38.20,B,arrive,done,0.402,,,,0.00,23.20,task completed
+1796410460.89,38.30,C,select,pending,0.402,0.5000,5.38,-2.6920,0.00,0.00,"C:-2.69, A:-7.48, D:-7.65"
+1796410460.89,38.30,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=0
+1796410482.21,59.30,C,at_station,checking,0.214,,,,0.00,21.00,waiting for asset LAB-E01
+1796410482.47,59.60,C,inspection_verified,checking,0.214,,,,0.00,21.30,"{""task_id"": ""C"", ""station"": ""Electronics lab entrance"", ""expected_asset_id"": ""LAB-E01"", ""observed_asset_id"": ""LAB-E01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-04T18:54:42+00:00"", ""sim_time"": 59.6}"
+1796410482.48,59.60,C,arrive,done,0.214,,,,0.00,21.30,task completed
+1796410482.67,59.80,A,select,pending,0.214,0.5000,16.27,-8.1367,0.00,0.00,"A:-8.14, D:-8.94"
+1796410482.67,59.80,A,send_goal,active,0.000,,,,0.00,0.00,priority=2.80 attempt=0
+1796410519.04,95.60,-,scenario_blocked,-,2.220,,,,0.00,35.80,"{""event"": ""blocked"", ""name"": ""network_cart"", ""sim_time"": 95.6}"
+1796410532.32,108.80,A,suspend,deferred,1.977,,,,8.20,49.00,blocked 8.2s >= 8.0s
+1796410533.84,110.30,D,select,pending,1.983,0.5000,3.68,-1.8411,9.70,0.00,D:-1.84
+1796410533.84,110.30,D,send_goal,active,0.000,,,,0.00,0.00,priority=0.80 attempt=0
+1796410553.14,129.30,D,suspend,deferred,0.696,,,,8.00,19.00,blocked 8.0s >= 8.0s
+1796410577.97,153.80,A,select,deferred,0.696,0.5000,3.18,-1.5910,22.90,0.00,A:-1.59
+1796410577.97,153.80,A,send_goal,active,0.000,,,,0.00,0.00,priority=2.80 attempt=1
+1796410578.02,153.80,-,scenario_cleared,-,1.591,,,,0.10,0.00,"{""event"": ""cleared"", ""name"": ""network_cart"", ""sim_time"": 153.8}"
+1796410598.75,174.30,A,retry,deferred,1.591,,,,2.20,20.50,nav status 6
+1796410600.76,176.30,D,select,deferred,1.591,0.5000,1.39,-0.6962,4.20,0.00,"D:-0.70, A:-1.59"
+1796410600.77,176.30,D,send_goal,active,0.000,,,,0.00,0.00,priority=0.80 attempt=1
+1796410617.44,192.80,D,suspend,deferred,0.631,,,,8.20,16.50,blocked 8.2s >= 8.0s
+1796410618.95,194.30,A,select,deferred,0.631,0.5000,3.25,-1.6267,9.70,0.00,A:-1.63
+1796410618.96,194.30,A,send_goal,active,0.000,,,,0.00,0.00,priority=2.80 attempt=2
+1796410635.59,210.80,A,suspend,deferred,1.920,,,,8.20,16.50,blocked 8.2s >= 8.0s
+1796410635.59,210.80,A,fail,failed,1.920,,,,8.20,16.50,suspended too many times
+1796410662.80,237.80,D,select,deferred,1.920,0.5000,0.66,-0.3288,35.50,0.00,D:-0.33
+1796410662.80,237.80,D,send_goal,active,0.000,,,,0.00,0.00,priority=0.80 attempt=2
+1796410683.99,258.80,D,suspend,deferred,3.013,,,,8.20,21.00,blocked 8.2s >= 8.0s
+1796410683.99,258.80,D,fail,failed,3.013,,,,8.20,21.00,suspended too many times
+1796410685.50,260.30,-,run_end,-,0.470,,,,8.30,0.00,"{""strategy"": ""rule"", ""switching"": ""timeout"", ""selection"": ""nearest"", ""completed"": 2, ""total"": 4, ""failed"": [""A"", ""D""], ""duration"": 245.3, ""distance"": 17.74, ""switches"": 5, ""recovered"": 0, ""blocked_events"": 5, ""log"": ""/home/chenjiaxin/ros2-inspection-robot/results/lab_experiments/rule_maintenance/run_rule_20261205_025337.csv"", ""inspection_checks"": [{""task_id"": ""B"", ""station"": ""Power cabinet"", ""expected_asset_id"": ""PWR-C01"", ""observed_asset_id"": ""PWR-C01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-04T18:54:20+00:00"", ""sim_time"": 38.2}, {""task_id"": ""C"", ""station"": ""Electronics lab entrance"", ""expected_asset_id"": ""LAB-E01"", ""observed_asset_id"": ""LAB-E01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-04T18:54:42+00:00"", ""sim_time"": 59.6}]}"

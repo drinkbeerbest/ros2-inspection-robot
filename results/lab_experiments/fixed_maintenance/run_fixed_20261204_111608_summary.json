@@ -1,0 +1,56 @@
+{
+  "strategy": "fixed",
+  "switching": "none",
+  "selection": "order",
+  "completed": 4,
+  "total": 4,
+  "failed": [],
+  "duration": 205.8,
+  "distance": 26.6,
+  "switches": 0,
+  "recovered": 0,
+  "blocked_events": 0,
+  "log": "/home/chenjiaxin/ros2-inspection-robot/results/lab_experiments/fixed_maintenance/run_fixed_20261204_111608.csv",
+  "inspection_checks": [
+    {
+      "task_id": "A",
+      "station": "Network rack",
+      "expected_asset_id": "NET-R01",
+      "observed_asset_id": "NET-R01",
+      "attempt": 3,
+      "status": "verified",
+      "recorded_at": "2026-12-04T03:17:54+00:00",
+      "sim_time": 100.0
+    },
+    {
+      "task_id": "B",
+      "station": "Power cabinet",
+      "expected_asset_id": "PWR-C01",
+      "observed_asset_id": "PWR-C01",
+      "attempt": 1,
+      "status": "verified",
+      "recorded_at": "2026-12-04T03:18:45+00:00",
+      "sim_time": 149.8
+    },
+    {
+      "task_id": "C",
+      "station": "Electronics lab entrance",
+      "expected_asset_id": "LAB-E01",
+      "observed_asset_id": "LAB-E01",
+      "attempt": 1,
+      "status": "verified",
+      "recorded_at": "2026-12-04T03:19:07+00:00",
+      "sim_time": 171.8
+    },
+    {
+      "task_id": "D",
+      "station": "Corridor environment monitor",
+      "expected_asset_id": "ENV-S01",
+      "observed_asset_id": "ENV-S01",
+      "attempt": 1,
+      "status": "verified",
+      "recorded_at": "2026-12-04T03:19:58+00:00",
+      "sim_time": 220.6
+    }
+  ]
+}

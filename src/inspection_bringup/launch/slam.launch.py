@@ -13,13 +13,18 @@ def generate_launch_description():
 
     use_sim_time = LaunchConfiguration('use_sim_time')
     gui = LaunchConfiguration('gui')
+    rviz = LaunchConfiguration('rviz')
+    world = LaunchConfiguration('world')
+    lab_robot = LaunchConfiguration('lab_robot')
 
     sim = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
             os.path.join(bringup_dir, 'launch', 'sim.launch.py')),
         launch_arguments={
+            'world': world,
+            'lab_robot': lab_robot,
             'gui': gui,
-            'show_rviz': 'false'}.items())
+            'show_rviz': rviz}.items())
 
     slam = Node(
         package='slam_toolbox',
@@ -33,6 +38,11 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('use_sim_time', default_value='true'),
         DeclareLaunchArgument('gui', default_value='true'),
+        DeclareLaunchArgument('rviz', default_value='true'),
+        DeclareLaunchArgument(
+            'world',
+            default_value=os.path.join(bringup_dir, 'worlds', 'lab_inspection.world')),
+        DeclareLaunchArgument('lab_robot', default_value='true'),
         sim,
         slam,
     ])

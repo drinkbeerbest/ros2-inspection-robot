@@ -27,7 +27,21 @@ TASK_POINTS = {
 }
 
 
-def plot_map(map_yaml, output):
+def load_task_points(task_yaml):
+    if not task_yaml or not os.path.exists(task_yaml):
+        return TASK_POINTS
+    with open(task_yaml, 'r') as handle:
+        data = yaml.safe_load(handle)
+    points = {}
+    for item in data.get('tasks', []):
+        label = item['id']
+        if item.get('asset_id'):
+            label = f"{item['id']} ({item['asset_id']})"
+        points[label] = (float(item['x']), float(item['y']), item['id'])
+    return points
+
+
+def plot_map(map_yaml, output, task_yaml=''):
     with open(map_yaml, 'r') as handle:
         meta = yaml.safe_load(handle)
     image_path = meta['image']
@@ -42,17 +56,19 @@ def plot_map(map_yaml, output):
     figure, axis = plt.subplots(figsize=(9, 6.5))
     axis.imshow(image, cmap='gray', origin='upper', extent=extent,
                 vmin=0, vmax=255, alpha=0.85)
-    for task, point in TASK_POINTS.items():
-        axis.plot(point[0], point[1], 'o', markersize=11,
-                  color=TASK_COLORS[task], markeredgecolor='black')
-        axis.text(point[0] + 0.3, point[1] + 0.3, task, fontsize=12,
+    points = load_task_points(task_yaml)
+    for label, point in points.items():
+        task_key = point[2] if len(point) > 2 else label
+        axis.plot(point[0], point[1], 'o', markersize=10,
+                  color=TASK_COLORS.get(task_key, '#4c72b0'), markeredgecolor='black')
+        axis.text(point[0] + 0.18, point[1] + 0.18, label, fontsize=10,
                   fontweight='bold')
-    axis.plot(0.0, 4.2, 's', markersize=10, color='#2ca02c',
+    axis.plot(0.0, 4.2, 's', markersize=9, color='#2ca02c',
               markeredgecolor='black')
-    axis.text(0.3, 3.6, 'start', fontsize=10)
+    axis.text(0.18, 3.85, 'Start', fontsize=10, fontweight='bold')
     axis.set_xlabel('x (m)')
     axis.set_ylabel('y (m)')
-    axis.set_title('SLAM map and inspection points')
+    axis.set_title('Lab map and QR inspection stations')
     axis.set_aspect('equal')
     figure.tight_layout()
     figure.savefig(output, dpi=160)
@@ -115,13 +131,14 @@ def plot_model(report_path, output):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--map', default='')
+    parser.add_argument('--tasks', default='')
     parser.add_argument('--csv', default='')
     parser.add_argument('--report', default='')
     parser.add_argument('--out-dir', default='.')
     args = parser.parse_args()
     os.makedirs(args.out_dir, exist_ok=True)
     if args.map:
-        plot_map(args.map, os.path.join(args.out_dir, 'map_points.png'))
+        plot_map(args.map, os.path.join(args.out_dir, 'map_points.png'), args.tasks)
     if args.csv:
         plot_timeline(args.csv, os.path.join(args.out_dir, 'timeline.png'))
     if args.report:

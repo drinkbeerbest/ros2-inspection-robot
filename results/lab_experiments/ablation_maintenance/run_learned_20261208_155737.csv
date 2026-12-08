@@ -1,0 +1,38 @@
+wall_time,sim_time,task_id,event,state,distance,passability,predicted_cost,score,blocked_time,elapsed,note
+1796716676.32,15.00,-,run_start,-,0.000,,,,0.00,0.00,learned
+1796716676.34,15.00,B,select,pending,0.000,0.5000,7.00,-3.4979,0.00,0.00,"B:-3.50, A:-4.22, C:-4.40, D:-4.74"
+1796716676.34,15.00,B,send_goal,active,0.000,,,,0.00,0.00,priority=1.80 attempt=0
+1796716699.68,38.20,B,at_station,checking,0.493,,,,0.00,23.20,waiting for asset PWR-C01
+1796716700.39,38.90,B,inspection_verified,checking,0.211,,,,0.00,23.90,"{""task_id"": ""B"", ""station"": ""Power cabinet"", ""expected_asset_id"": ""PWR-C01"", ""observed_asset_id"": ""PWR-C01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-08T07:58:20+00:00"", ""sim_time"": 38.9}"
+1796716700.39,38.90,B,arrive,done,0.211,,,,0.00,23.90,task completed
+1796716700.48,39.00,C,select,pending,0.000,0.5000,5.74,-2.8679,0.00,0.00,"C:-2.87, A:-7.54, D:-7.65"
+1796716700.48,39.00,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=0
+1796716705.97,44.50,C,suspend,deferred,2.874,,,,5.40,5.50,blocked 5.4s >= 5.4s
+1796716707.53,46.00,A,select,pending,2.838,0.5000,15.20,-7.6001,6.90,0.00,"A:-7.60, D:-7.71"
+1796716707.53,46.00,A,send_goal,active,0.000,,,,0.00,0.00,priority=2.80 attempt=0
+1796716730.91,69.30,A,suspend,deferred,7.804,,,,8.10,23.30,blocked 8.1s >= 7.9s
+1796716732.45,70.80,D,select,pending,7.804,0.5000,15.62,-7.8084,9.60,0.00,D:-7.81
+1796716732.45,70.80,D,send_goal,active,0.000,,,,0.00,0.00,priority=0.80 attempt=0
+1796716737.67,76.00,D,suspend,deferred,7.802,,,,5.20,5.20,blocked 5.2s >= 5.1s
+1796716751.28,89.50,C,select,deferred,7.706,0.5000,6.15,-3.0765,18.70,0.00,C:-3.08
+1796716751.28,89.50,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=1
+1796716755.30,93.50,C,suspend,deferred,3.217,,,,4.00,4.00,blocked 4.0s >= 3.5s
+1796716776.52,114.30,A,select,deferred,3.076,0.5000,15.32,-7.6623,24.80,0.00,A:-7.66
+1796716776.52,114.30,A,send_goal,active,0.000,,,,0.00,0.00,priority=2.80 attempt=1
+1796716782.05,119.80,A,suspend,deferred,7.802,,,,5.40,5.50,blocked 5.4s >= 5.1s
+1796716783.59,121.30,D,select,deferred,7.662,0.5000,15.63,-7.8145,6.90,0.00,D:-7.81
+1796716783.59,121.30,D,send_goal,active,0.000,,,,0.00,0.00,priority=0.80 attempt=1
+1796716787.81,125.50,D,suspend,deferred,7.790,,,,4.10,4.20,blocked 4.1s >= 3.3s
+1796716800.90,138.50,C,select,deferred,7.706,0.5000,6.15,-3.0767,17.10,0.00,C:-3.08
+1796716800.90,138.50,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=2
+1796716804.93,142.50,C,suspend,deferred,3.168,,,,4.00,4.00,blocked 4.0s >= 3.5s
+1796716804.93,142.50,C,fail,failed,3.168,,,,4.00,4.00,suspended too many times
+1796716827.37,164.80,A,select,deferred,3.077,0.5000,15.32,-7.6621,26.30,0.00,A:-7.66
+1796716827.37,164.80,A,send_goal,active,0.000,,,,0.00,0.00,priority=2.80 attempt=2
+1796716832.60,170.00,A,suspend,deferred,7.771,,,,5.20,5.20,blocked 5.2s >= 5.1s
+1796716832.60,170.00,A,fail,failed,7.771,,,,5.20,5.20,suspended too many times
+1796716834.13,171.50,D,select,deferred,7.662,0.5000,15.57,-7.7832,6.70,0.00,D:-7.78
+1796716834.13,171.50,D,send_goal,active,0.000,,,,0.00,0.00,priority=0.80 attempt=2
+1796716838.14,175.50,D,suspend,deferred,7.706,,,,4.00,4.00,blocked 4.0s >= 3.3s
+1796716838.14,175.50,D,fail,failed,7.706,,,,4.00,4.00,suspended too many times
+1796716839.65,177.00,-,run_end,-,7.706,,,,5.50,0.00,"{""strategy"": ""learned"", ""switching"": ""adaptive"", ""selection"": ""nearest"", ""completed"": 1, ""total"": 4, ""failed"": [""A"", ""C"", ""D""], ""duration"": 162.0, ""distance"": 4.5, ""switches"": 9, ""recovered"": 0, ""blocked_events"": 9, ""log"": ""/home/chenjiaxin/ros2-inspection-robot/results/lab_experiments/ablation_maintenance/run_learned_20261208_155737.csv"", ""inspection_checks"": [{""task_id"": ""B"", ""station"": ""Power cabinet"", ""expected_asset_id"": ""PWR-C01"", ""observed_asset_id"": ""PWR-C01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-08T07:58:20+00:00"", ""sim_time"": 38.9}]}"

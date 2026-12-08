@@ -1,0 +1,56 @@
+{
+  "strategy": "learned",
+  "switching": "adaptive",
+  "selection": "learned",
+  "completed": 4,
+  "total": 4,
+  "failed": [],
+  "duration": 149.5,
+  "distance": 25.84,
+  "switches": 0,
+  "recovered": 0,
+  "blocked_events": 0,
+  "log": "/home/chenjiaxin/ros2-inspection-robot/results/lab_experiments/learned_crossing/run_learned_20261205_024934.csv",
+  "inspection_checks": [
+    {
+      "task_id": "A",
+      "station": "Network rack",
+      "expected_asset_id": "NET-R01",
+      "observed_asset_id": "NET-R01",
+      "attempt": 1,
+      "status": "verified",
+      "recorded_at": "2026-12-04T18:50:24+00:00",
+      "sim_time": 41.4
+    },
+    {
+      "task_id": "B",
+      "station": "Power cabinet",
+      "expected_asset_id": "PWR-C01",
+      "observed_asset_id": "PWR-C01",
+      "attempt": 1,
+      "status": "verified",
+      "recorded_at": "2026-12-04T18:51:16+00:00",
+      "sim_time": 92.4
+    },
+    {
+      "task_id": "C",
+      "station": "Electronics lab entrance",
+      "expected_asset_id": "LAB-E01",
+      "observed_asset_id": "LAB-E01",
+      "attempt": 1,
+      "status": "verified",
+      "recorded_at": "2026-12-04T18:51:39+00:00",
+      "sim_time": 115.4
+    },
+    {
+      "task_id": "D",
+      "station": "Corridor environment monitor",
+      "expected_asset_id": "ENV-S01",
+      "observed_asset_id": "ENV-S01",
+      "attempt": 1,
+      "status": "verified",
+      "recorded_at": "2026-12-04T18:52:29+00:00",
+      "sim_time": 164.4
+    }
+  ]
+}

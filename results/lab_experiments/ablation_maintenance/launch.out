@@ -1,0 +1,894 @@
+[INFO] [launch]: All log files can be found below /home/chenjiaxin/.cache/ros_log/2026-12-08-15-57-32-711187-chenjiaxin-virtual-machine-2919
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [2920]
+[INFO] [robot_state_publisher-2]: process started with pid [2922]
+[INFO] [spawn_entity.py-3]: process started with pid [2924]
+[INFO] [map_server-4]: process started with pid [2926]
+[INFO] [amcl-5]: process started with pid [2928]
+[INFO] [lifecycle_manager-6]: process started with pid [2930]
+[INFO] [controller_server-7]: process started with pid [2932]
+[INFO] [smoother_server-8]: process started with pid [2934]
+[INFO] [planner_server-9]: process started with pid [2936]
+[INFO] [behavior_server-10]: process started with pid [2938]
+[INFO] [bt_navigator-11]: process started with pid [2940]
+[INFO] [waypoint_follower-12]: process started with pid [2942]
+[INFO] [velocity_smoother-13]: process started with pid [2944]
+[INFO] [lifecycle_manager-14]: process started with pid [2946]
+[INFO] [task_state_node-15]: process started with pid [2948]
+[INFO] [scheduler_node-16]: process started with pid [2950]
+[INFO] [scenario_manager-17]: process started with pid [2952]
+[controller_server-7] [INFO] [1796716655.033962422] [controller_server]: 
+[controller_server-7] 	controller_server lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-6] [INFO] [1796716655.043088481] [lifecycle_manager_localization]: Creating
+[waypoint_follower-12] [INFO] [1796716655.077584309] [waypoint_follower]: 
+[waypoint_follower-12] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-12] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1796716655.087839599] [amcl]: 
+[amcl-5] 	amcl lifecycle node launched. 
+[amcl-5] 	Waiting on external lifecycle transitions to activate
+[amcl-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-12] [INFO] [1796716655.096744690] [waypoint_follower]: Creating
+[controller_server-7] [INFO] [1796716655.097200967] [controller_server]: Creating controller server
+[amcl-5] [INFO] [1796716655.098436432] [amcl]: Creating
+[lifecycle_manager-6] [INFO] [1796716655.126051655] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[lifecycle_manager-14] [INFO] [1796716655.133995406] [lifecycle_manager_navigation]: Creating
+[bt_navigator-11] [INFO] [1796716655.142957736] [bt_navigator]: 
+[bt_navigator-11] 	bt_navigator lifecycle node launched. 
+[bt_navigator-11] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1796716655.143150900] [bt_navigator]: Creating
+[behavior_server-10] [INFO] [1796716655.147951239] [behavior_server]: 
+[behavior_server-10] 	behavior_server lifecycle node launched. 
+[behavior_server-10] 	Waiting on external lifecycle transitions to activate
+[behavior_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796716655.171999134] [planner_server]: 
+[planner_server-9] 	planner_server lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[velocity_smoother-13] [INFO] [1796716655.173990464] [velocity_smoother]: 
+[velocity_smoother-13] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-13] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796716655.179346953] [smoother_server]: 
+[smoother_server-8] 	smoother_server lifecycle node launched. 
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796716655.181410054] [smoother_server]: Creating smoother server
+[lifecycle_manager-6] [INFO] [1796716655.183439920] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-6] [INFO] [1796716655.183549226] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[planner_server-9] [INFO] [1796716655.193542275] [planner_server]: Creating
+[lifecycle_manager-14] [INFO] [1796716655.194151967] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[map_server-4] [INFO] [1796716655.217690056] [map_server]: 
+[map_server-4] 	map_server lifecycle node launched. 
+[map_server-4] 	Waiting on external lifecycle transitions to activate
+[map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1796716655.217953709] [map_server]: Creating
+[map_server-4] [INFO] [1796716655.225625206] [map_server]: Configuring
+[map_server-4] [INFO] [1796716655.225730673] [map_io]: Loading yaml file: /home/chenjiaxin/ros2-inspection-robot/install/inspection_bringup/share/inspection_bringup/maps/lab_inspection.yaml
+[map_server-4] [INFO] [1796716655.230024331] [map_io]: resolution: 0.05
+[map_server-4] [INFO] [1796716655.230048385] [map_io]: origin[0]: -6.3
+[map_server-4] [INFO] [1796716655.230051863] [map_io]: origin[1]: -1.3
+[map_server-4] [INFO] [1796716655.230054609] [map_io]: origin[2]: 0
+[map_server-4] [INFO] [1796716655.230057526] [map_io]: free_thresh: 0.25
+[map_server-4] [INFO] [1796716655.230060192] [map_io]: occupied_thresh: 0.65
+[map_server-4] [INFO] [1796716655.230064321] [map_io]: mode: trinary
+[map_server-4] [INFO] [1796716655.230068300] [map_io]: negate: 0
+[map_server-4] [INFO] [1796716655.258253082] [map_io]: Loading image_file: /home/chenjiaxin/ros2-inspection-robot/install/inspection_bringup/share/inspection_bringup/maps/lab_inspection.pgm
+[robot_state_publisher-2] [INFO] [1796716655.268645319] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1796716655.268874645] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1796716655.268883625] [robot_state_publisher]: got segment base_top_link
+[robot_state_publisher-2] [INFO] [1796716655.268887503] [robot_state_publisher]: got segment body_back_link
+[robot_state_publisher-2] [INFO] [1796716655.268890911] [robot_state_publisher]: got segment body_link
+[robot_state_publisher-2] [INFO] [1796716655.268894379] [robot_state_publisher]: got segment front_link
+[robot_state_publisher-2] [INFO] [1796716655.268897476] [robot_state_publisher]: got segment head_link
+[robot_state_publisher-2] [INFO] [1796716655.268900252] [robot_state_publisher]: got segment inspection_camera_link
+[robot_state_publisher-2] [INFO] [1796716655.268903439] [robot_state_publisher]: got segment inspection_camera_optical_frame
+[robot_state_publisher-2] [INFO] [1796716655.268906356] [robot_state_publisher]: got segment kinect2_camera_frame
+[robot_state_publisher-2] [INFO] [1796716655.268909302] [robot_state_publisher]: got segment kinect2_dock
+[robot_state_publisher-2] [INFO] [1796716655.268912269] [robot_state_publisher]: got segment kinect2_front_frame
+[robot_state_publisher-2] [INFO] [1796716655.268915055] [robot_state_publisher]: got segment kinect2_head_frame
+[robot_state_publisher-2] [INFO] [1796716655.268917802] [robot_state_publisher]: got segment kinect2_ir_optical_frame
+[robot_state_publisher-2] [INFO] [1796716655.268920698] [robot_state_publisher]: got segment kinect2_rgb_optical_frame
+[robot_state_publisher-2] [INFO] [1796716655.268923464] [robot_state_publisher]: got segment lab_shell
+[robot_state_publisher-2] [INFO] [1796716655.268926261] [robot_state_publisher]: got segment laser_link
+[map_server-4] [INFO] [1796716655.274888864] [map_io]: Read map /home/chenjiaxin/ros2-inspection-robot/install/inspection_bringup/share/inspection_bringup/maps/lab_inspection.pgm: 252 X 192 map @ 0.05 m/cell
+[lifecycle_manager-14] [INFO] [1796716655.333276265] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-14] [INFO] [1796716655.333392307] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[controller_server-7] [INFO] [1796716655.346179531] [local_costmap.local_costmap]: 
+[controller_server-7] 	local_costmap lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-6] [INFO] [1796716655.350219600] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-5] [INFO] [1796716655.350653296] [amcl]: Configuring
+[amcl-5] [INFO] [1796716655.351126771] [amcl]: initTransforms
+[controller_server-7] [INFO] [1796716655.359377220] [local_costmap.local_costmap]: Creating Costmap
+[planner_server-9] [INFO] [1796716655.359674488] [global_costmap.global_costmap]: 
+[planner_server-9] 	global_costmap lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796716655.360516683] [global_costmap.global_costmap]: Creating Costmap
+[controller_server-7] [INFO] [1796716655.365487144] [controller_server]: Configuring controller interface
+[controller_server-7] [INFO] [1796716655.365606532] [controller_server]: getting goal checker plugins..
+[controller_server-7] [INFO] [1796716655.365640970] [controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-7] [INFO] [1796716655.365660504] [local_costmap.local_costmap]: Configuring
+[controller_server-7] [INFO] [1796716655.384527244] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[amcl-5] [INFO] [1796716655.434239170] [amcl]: initPubSub
+[controller_server-7] [INFO] [1796716655.435142372] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[amcl-5] [INFO] [1796716655.457569338] [amcl]: Subscribed to map topic.
+[lifecycle_manager-6] [INFO] [1796716655.474136670] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-4] [INFO] [1796716655.474366126] [map_server]: Activating
+[map_server-4] [INFO] [1796716655.475604993] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-5] [INFO] [1796716655.477218954] [amcl]: Received a 252 X 192 map @ 0.050 m/pix
+[controller_server-7] [INFO] [1796716655.481306103] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-7] [INFO] [1796716655.481823848] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-7] [INFO] [1796716655.488998782] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[controller_server-7] [INFO] [1796716655.527691972] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-7] [INFO] [1796716655.534451076] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-7] [INFO] [1796716655.535005474] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-7] [INFO] [1796716655.556063313] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-7] [INFO] [1796716655.559288358] [controller_server]: Setting transform_tolerance to 0.200000
+[lifecycle_manager-6] [INFO] [1796716655.593635240] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796716655.593858393] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-5] [INFO] [1796716655.594610284] [amcl]: Activating
+[amcl-5] [INFO] [1796716655.594656468] [amcl]: initialPoseReceived
+[amcl-5] [INFO] [1796716655.594732659] [amcl]: Setting pose (0.000000): 0.000 4.200 0.000
+[amcl-5] [INFO] [1796716655.595130805] [amcl]: Creating bond (amcl) to lifecycle manager.
+[controller_server-7] [INFO] [1796716655.601092737] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-7] [INFO] [1796716655.601760188] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796716655.601861245] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-7] [INFO] [1796716655.605243814] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796716655.608060611] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-7] [INFO] [1796716655.608241488] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796716655.608354802] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-7] [INFO] [1796716655.609094777] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796716655.611889414] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-7] [INFO] [1796716655.614851446] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796716655.615146089] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-7] [INFO] [1796716655.615656127] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796716655.615825738] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-7] [INFO] [1796716655.616351541] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796716655.616375826] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-14] [INFO] [1796716655.647087196] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796716655.647571149] [smoother_server]: Configuring smoother server
+[smoother_server-8] [INFO] [1796716655.686317098] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-8] [INFO] [1796716655.689792375] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[lifecycle_manager-6] [INFO] [1796716655.708007049] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-6] [INFO] [1796716655.708077457] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-6] [INFO] [1796716655.708087770] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[lifecycle_manager-14] [INFO] [1796716655.713083068] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-9] [INFO] [1796716655.713458282] [planner_server]: Configuring
+[planner_server-9] [INFO] [1796716655.713499795] [global_costmap.global_costmap]: Configuring
+[planner_server-9] [INFO] [1796716655.732043740] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-9] [INFO] [1796716655.738518765] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-9] [INFO] [1796716655.742645458] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-9] [INFO] [1796716655.742912488] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796716655.745956676] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-9] [INFO] [1796716655.759628181] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796716655.759701095] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-9] [INFO] [1796716655.766415559] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-9] [INFO] [1796716655.803949240] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 252 X 192 at 0.050000 m/pix
+[planner_server-9] [INFO] [1796716655.807347946] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-9] [INFO] [1796716655.807389780] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796716655.808041536] [planner_server]: Planner Server has GridBased  planners available.
+[lifecycle_manager-14] [INFO] [1796716655.844032748] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796716655.845910261] [behavior_server]: Configuring
+[behavior_server-10] [INFO] [1796716655.881854498] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-10] [INFO] [1796716655.885489955] [behavior_server]: Configuring spin
+[behavior_server-10] [INFO] [1796716655.909948394] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-10] [INFO] [1796716655.915038424] [behavior_server]: Configuring backup
+[behavior_server-10] [INFO] [1796716655.930854092] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-10] [INFO] [1796716655.934901697] [behavior_server]: Configuring drive_on_heading
+[behavior_server-10] [INFO] [1796716655.948602877] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-10] [INFO] [1796716655.954895532] [behavior_server]: Configuring assisted_teleop
+[behavior_server-10] [INFO] [1796716655.978015691] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-10] [INFO] [1796716655.982376891] [behavior_server]: Configuring wait
+[lifecycle_manager-14] [INFO] [1796716655.997995455] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796716655.999103288] [bt_navigator]: Configuring
+[spawn_entity.py-3] [INFO] [1796716656.397843204] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1796716656.398271568] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1796716656.407054364] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1796716656.423670872] [spawn_entity]: Waiting for service /spawn_entity, timeout = 120
+[spawn_entity.py-3] [INFO] [1796716656.424078900] [spawn_entity]: Waiting for service /spawn_entity
+[lifecycle_manager-14] [INFO] [1796716656.524032284] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[scenario_manager-17] [INFO] [1796716656.524058342] [scenario_manager]: auto_block_task=A block=network_cart clear_after=58.0
+[waypoint_follower-12] [INFO] [1796716656.524265438] [waypoint_follower]: Configuring
+[waypoint_follower-12] [INFO] [1796716656.565675836] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-14] [INFO] [1796716656.569096274] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796716656.569774176] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-14] [INFO] [1796716656.581862616] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-7] [INFO] [1796716656.582265904] [controller_server]: Activating
+[controller_server-7] [INFO] [1796716656.582361439] [local_costmap.local_costmap]: Activating
+[controller_server-7] [INFO] [1796716656.582377505] [local_costmap.local_costmap]: Checking transform
+[controller_server-7] [INFO] [1796716656.582399935] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] Gazebo multi-robot simulator, version 11.10.2
+[gzserver-1] Copyright (C) 2012 Open Source Robotics Foundation.
+[gzserver-1] Released under the Apache 2 License.
+[gzserver-1] http://gazebosim.org
+[gzserver-1] 
+[controller_server-7] [INFO] [1796716657.082663710] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [1;33m[Wrn] [gazebo_ros_init.cpp:178] [0m[1;33m
+[gzserver-1] #     # ####### ####### ###  #####  #######
+[gzserver-1] ##    # #     #    #     #  #     # #
+[gzserver-1] # #   # #     #    #     #  #       #
+[gzserver-1] #  #  # #     #    #     #  #       #####
+[gzserver-1] #   # # #     #    #     #  #       #
+[gzserver-1] #    ## #     #    #     #  #     # #
+[gzserver-1] #     # #######    #    ###  #####  #######
+[gzserver-1] 
+[gzserver-1] This version of Gazebo, now called Gazebo classic, reaches end-of-life
+[gzserver-1] in January 2025. Users are highly encouraged to migrate to the new Gazebo
+[gzserver-1] using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration?utm_source=gazebo_ros_pkgs&utm_medium=cli)
+[gzserver-1] 
+[gzserver-1] [0m[1;33m
+[controller_server-7] [INFO] [1796716657.582493140] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796716658.082730202] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[scheduler_node-16] [INFO] [1796716658.531604942] [inspection_scheduler]: strategy=learned switching=adaptive selection=nearest log=/home/chenjiaxin/ros2-inspection-robot/results/lab_experiments/ablation_maintenance/run_learned_20261208_155737.csv
+[controller_server-7] [INFO] [1796716658.582675647] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796716659.082836090] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796716659.695897240] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[INFO] [1796716659.925234179] [gazebo.scenario_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1796716659.927030818] [gazebo.scenario_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1796716659.949620398] [spawn_entity]: Calling service /spawn_entity
+[controller_server-7] [INFO] [1796716660.082722115] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [INFO] [1796716660.325847084] [wpb_imu]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[controller_server-7] [INFO] [1796716660.582832212] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [1;32m[Msg] [0m[1;32mWaiting for master.[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mConnected to gazebo master @ [0m[1;32mhttp://127.0.0.1:11345[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mPublicized address: [0m[1;32m192.168.79.131[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mLoading world file [[0m[1;32m/home/chenjiaxin/ros2-inspection-robot/install/inspection_bringup/share/inspection_bringup/worlds/lab_inspection.world[0m[1;32m][0m[1;32m
+[gzserver-1] [1;33m[Wrn] [Event.cc:61] [0m[1;33mWarning: Deleting a connection right after creation. [0m[1;33mMake sure to save the ConnectionPtr from a Connect call
+[controller_server-7] [INFO] [1796716661.082594112] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [0m[INFO] [1796716661.164416047] [inspection.inspection_camera_ros]: Publishing camera info to [/inspection/camera/camera_info]
+[spawn_entity.py-3] [INFO] [1796716661.172616715] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [wpb_home]
+[gzserver-1] [INFO] [1796716661.324317236] [base_controller]: Subscribed to [/cmd_vel]
+[gzserver-1] [INFO] [1796716661.328302285] [base_controller]: Advertise odometry on [/odom]
+[gzserver-1] [INFO] [1796716661.336972181] [base_controller]: Publishing odom transforms between [odom] and [base_footprint]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 2924]
+[amcl-5] [INFO] [1796716661.443738860] [amcl]: createLaserObject
+[controller_server-7] [INFO] [1796716661.583033460] [local_costmap.local_costmap]: start
+[controller_server-7] [INFO] [1796716661.787294395] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796716661.899620184] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796716661.899684820] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796716661.900717920] [smoother_server]: Activating
+[smoother_server-8] [INFO] [1796716661.900800657] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796716662.012536787] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796716662.012627612] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-9] [INFO] [1796716662.013046938] [planner_server]: Activating
+[planner_server-9] [INFO] [1796716662.013092110] [global_costmap.global_costmap]: Activating
+[planner_server-9] [INFO] [1796716662.013103085] [global_costmap.global_costmap]: Checking transform
+[planner_server-9] [INFO] [1796716662.013208042] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 0.820000 but the earliest data is at time 1.270000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] [INFO] [1796716662.513668831] [global_costmap.global_costmap]: start
+[planner_server-9] [INFO] [1796716663.565663772] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796716663.568085699] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796716663.676625128] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796716663.676686827] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796716663.677359179] [behavior_server]: Activating
+[behavior_server-10] [INFO] [1796716663.677392865] [behavior_server]: Activating spin
+[behavior_server-10] [INFO] [1796716663.677406646] [behavior_server]: Activating backup
+[behavior_server-10] [INFO] [1796716663.677417200] [behavior_server]: Activating drive_on_heading
+[behavior_server-10] [INFO] [1796716663.677426841] [behavior_server]: Activating assisted_teleop
+[behavior_server-10] [INFO] [1796716663.677436082] [behavior_server]: Activating wait
+[behavior_server-10] [INFO] [1796716663.677449182] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796716663.785631548] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796716663.785746087] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796716663.787134396] [bt_navigator]: Activating
+[bt_navigator-11] [INFO] [1796716663.923913890] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796716664.036065658] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-14] [INFO] [1796716664.036127307] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796716664.037230665] [waypoint_follower]: Activating
+[waypoint_follower-12] [INFO] [1796716664.037280196] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796716664.150499593] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-14] [INFO] [1796716664.150601644] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796716664.151355496] [velocity_smoother]: Activating
+[velocity_smoother-13] [INFO] [1796716664.151519407] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796716664.266754250] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-14] [INFO] [1796716664.266823867] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-14] [INFO] [1796716664.266834481] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[gzserver-1] [1;33m[Wrn] [Publisher.cc:135] [0m[1;33mQueue limit reached for topic [0m[1;33m/gazebo/lab_inspection/pose/local/info[0m[1;33m, deleting message. [0m[1;33mThis warning is printed only once.[0m[1;33m
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[1;33m[Wrn] [Publisher.cc:135] [0m[1;33mQueue limit reached for topic [0m[1;33m/gazebo/lab_inspection/physics/contacts[0m[1;33m, deleting message. [0m[1;33mThis warning is printed only once.[0m[1;33m
+[scheduler_node-16] [INFO] [1796716676.320348318] [inspection_scheduler]: [run_start] - learned
+[scheduler_node-16] [INFO] [1796716676.338852900] [inspection_scheduler]: [select] B B:-3.50, A:-4.22, C:-4.40, D:-4.74
+[scheduler_node-16] [INFO] [1796716676.341264045] [inspection_scheduler]: [send_goal] B priority=1.80 attempt=0
+[bt_navigator-11] [INFO] [1796716676.341362639] [bt_navigator]: Begin navigating from current location (0.00, 4.20) to (-2.60, 1.86)
+[controller_server-7] [INFO] [1796716676.382520195] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716676.382579459] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-7] [INFO] [1796716677.483506039] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716678.582936010] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716679.583098260] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716680.685624973] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716681.683046015] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716682.783812259] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716683.783130626] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716684.883325986] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716685.883242317] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716686.983124676] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716687.983442369] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716689.083050250] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716690.082985348] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716691.182872236] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716692.283312864] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716693.283596608] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716694.382870820] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716695.382895579] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716696.483237713] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716697.483037190] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796716698.583393058] [controller_server]: Passing new path to controller.
+[controller_server-7] [WARN] [1796716698.583811691] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [INFO] [1796716699.583419003] [controller_server]: Passing new path to controller.
+[controller_server-7] [WARN] [1796716699.584772488] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [INFO] [1796716699.584923802] [controller_server]: Reached the goal!
+[bt_navigator-11] [INFO] [1796716699.682570575] [bt_navigator]: Goal succeeded
+[scheduler_node-16] [INFO] [1796716699.683721123] [inspection_scheduler]: [at_station] B waiting for asset PWR-C01
+[scheduler_node-16] [INFO] [1796716700.389280362] [inspection_scheduler]: [inspection_verified] B {"task_id": "B", "station": "Power cabinet", "expected_asset_id": "PWR-C01", "observed_asset_id": "PWR-C01", "attempt": 1, "status": "verified", "recorded_at": "2026-12-08T07:58:20+00:00", "sim_time": 38.9}
+[scheduler_node-16] [INFO] [1796716700.389785822] [inspection_scheduler]: [arrive] B task completed
+[scheduler_node-16] [INFO] [1796716700.480285263] [inspection_scheduler]: [select] C C:-2.87, A:-7.54, D:-7.65
+[scheduler_node-16] [INFO] [1796716700.481277863] [inspection_scheduler]: [send_goal] C priority=1.00 attempt=0
+[bt_navigator-11] [INFO] [1796716700.481749386] [bt_navigator]: Begin navigating from current location (-2.59, 2.09) to (-4.40, 4.29)
+[controller_server-7] [INFO] [1796716700.522873110] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716700.523108947] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716700.623459149] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716700.723910052] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716700.823286659] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716700.924004528] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716700.924339310] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716700.924461859] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716700.962972255] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716700.964282979] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716700.985252308] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716701.064861869] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716701.164805152] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716701.265088539] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716701.364613670] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716701.364667633] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716701.364778034] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716701.402850142] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796716701.403615284] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-7] [INFO] [1796716701.563532663] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716701.584164851] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716701.664162590] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716701.764106594] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716701.864398110] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716701.964098059] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716701.964264618] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716701.964441230] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716702.002877998] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716702.004317746] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716702.195126115] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716702.195915652] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716702.196014307] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716702.205073231] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716702.304898216] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716702.404837990] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716702.404908020] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716702.405008498] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716702.444122599] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796716702.444541011] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-10] [INFO] [1796716704.945126466] [behavior_server]: spin completed successfully
+[controller_server-7] [INFO] [1796716705.042732139] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716705.042894930] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716705.143155493] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716705.243359597] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716705.343097218] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716705.443301914] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716705.443446894] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716705.443541038] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716705.482152632] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716705.483291526] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716705.583796344] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716705.583963034] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716705.584002835] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716705.683829609] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716705.783768956] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716705.883877968] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716705.883954111] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716705.884051292] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716705.923564149] [behavior_server]: Running wait
+[scheduler_node-16] [INFO] [1796716705.975781709] [inspection_scheduler]: [suspend] C blocked 5.4s >= 5.4s
+[bt_navigator-11] [ERROR] [1796716706.023333708] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for wait in node halt!
+[bt_navigator-11] [INFO] [1796716706.023536350] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716706.023708692] [bt_navigator]: Goal canceled
+[behavior_server-10] [INFO] [1796716706.023815531] [behavior_server]: Canceling wait
+[behavior_server-10] [INFO] [1796716706.023896185] [behavior_server]: [wait] [ActionServer] Client requested to cancel the goal. Cancelling.
+[scheduler_node-16] [INFO] [1796716707.528877723] [inspection_scheduler]: [select] A A:-7.60, D:-7.71
+[bt_navigator-11] [INFO] [1796716707.530377961] [bt_navigator]: Begin navigating from current location (-2.63, 2.03) to (3.68, 6.27)
+[scheduler_node-16] [INFO] [1796716707.530754705] [inspection_scheduler]: [send_goal] A priority=2.80 attempt=0
+[scenario_manager-17] [INFO] [1796716707.531224819] [scenario_manager]: auto scenario: blocking network_cart for task A
+[controller_server-7] [INFO] [1796716707.551438924] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716707.551616609] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716707.651786188] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716707.751857574] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716707.851740090] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716707.951738309] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716707.951818391] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716707.951915412] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716707.991552269] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716707.992947376] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716708.193612538] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716708.193799013] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716708.193838232] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716708.294562697] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716708.395096537] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716708.395176860] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716708.395264029] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716708.431042103] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796716708.432127425] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-7] [INFO] [1796716708.551615294] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716708.592107336] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716708.652186018] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716708.752650210] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716708.851961646] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716708.952223376] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716708.952278963] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716708.952335281] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716708.990967336] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716708.991955277] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716709.192545179] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716709.192793164] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716709.192895367] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716709.293263991] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716709.394057874] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716709.394109081] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716709.394194054] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716709.431349384] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796716709.431523771] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-10] [INFO] [1796716711.831893936] [behavior_server]: spin completed successfully
+[controller_server-7] [INFO] [1796716711.931499901] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716711.931764915] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716712.032059987] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716712.132447101] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716712.232260618] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716712.332177732] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716712.332279203] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716712.332429546] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716712.371392425] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716712.372840014] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716712.393433523] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716712.473373611] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716712.573335136] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716712.673242216] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716712.773380423] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716712.773461889] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716712.773561305] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716712.811459835] [behavior_server]: Running wait
+[behavior_server-10] [INFO] [1796716717.811770543] [behavior_server]: wait completed successfully
+[controller_server-7] [INFO] [1796716717.911527458] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716717.911691193] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716718.011892955] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716718.112760354] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716718.212559333] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716718.311914366] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716718.311989280] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716718.312078435] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716718.351114628] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716718.351943246] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716718.392524126] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716718.452698065] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716718.552502621] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716718.652365776] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716718.752302294] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716718.752358399] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716718.752466812] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716718.791321078] [behavior_server]: Running backup
+[behavior_server-10] [INFO] [1796716718.791467827] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[behavior_server-10] [INFO] [1796716725.891906214] [behavior_server]: backup completed successfully
+[controller_server-7] [INFO] [1796716725.991180701] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716725.991341293] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716726.091534280] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716726.191617841] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716726.291859875] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716726.391535436] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716726.391586703] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716726.391685019] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716726.431150445] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716726.432816139] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716726.593438699] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716726.593615631] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716726.593647479] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716726.633559926] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716726.733174659] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716726.833578236] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716726.833680591] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716726.833876182] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716726.870938679] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796716726.871750922] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796716727.523330897] [planner_server]: Planner loop missed its desired rate of 10.0000 Hz. Current loop rate is 1.4286 Hz
+[controller_server-7] [INFO] [1796716727.551750082] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716727.551906085] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716727.652066894] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716727.752235883] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716727.852372321] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716727.952203831] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716727.952273452] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716727.952364644] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716727.991351538] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716727.993785016] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716728.194209068] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716728.194416003] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716728.194448256] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716728.294923535] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716728.395523253] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716728.395576587] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716728.395620550] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716728.432192082] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796716728.432313901] [behavior_server]: Turning 1.57 for spin behavior.
+[scheduler_node-16] [INFO] [1796716730.913949607] [inspection_scheduler]: [suspend] A blocked 8.1s >= 7.9s
+[behavior_server-10] [INFO] [1796716730.932502089] [behavior_server]: Canceling spin
+[behavior_server-10] [INFO] [1796716730.932637565] [behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716730.933350464] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716730.933508014] [bt_navigator]: Goal canceled
+[scheduler_node-16] [INFO] [1796716732.447402274] [inspection_scheduler]: [select] D D:-7.81
+[scheduler_node-16] [INFO] [1796716732.448642742] [inspection_scheduler]: [send_goal] D priority=0.80 attempt=0
+[bt_navigator-11] [INFO] [1796716732.449973937] [bt_navigator]: Begin navigating from current location (-2.61, 1.65) to (4.74, 4.29)
+[controller_server-7] [INFO] [1796716732.491191626] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716732.491402118] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716732.591835346] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716732.691552640] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716732.792120923] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716732.891823058] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716732.891904872] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716732.891992968] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716732.931077361] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716732.932351943] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716732.993180114] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716733.032715781] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716733.133240771] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716733.233061700] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716733.332858220] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716733.332996838] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716733.333209362] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716733.370947042] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796716733.372197876] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-7] [INFO] [1796716733.551213107] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716733.551437045] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716733.651978354] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716733.752104988] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716733.851496787] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716733.952421889] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716733.952473547] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716733.952607274] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716733.990784477] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716733.992211482] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716734.192542265] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716734.192732971] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716734.192765934] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716734.293501546] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716734.394299134] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716734.394395532] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716734.394481626] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716734.430853538] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796716734.430980329] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-10] [INFO] [1796716736.631320988] [behavior_server]: spin completed successfully
+[controller_server-7] [INFO] [1796716736.711322172] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716736.711832763] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716736.811977996] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716736.912351832] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716737.012233888] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716737.112144517] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716737.112200567] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716737.113182383] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716737.150838381] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716737.152371503] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716737.192871153] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716737.253020521] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716737.353564872] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716737.453305622] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716737.552932627] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716737.552996282] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716737.553063468] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716737.591013214] [behavior_server]: Running wait
+[scheduler_node-16] [INFO] [1796716737.666973123] [inspection_scheduler]: [suspend] D blocked 5.2s >= 5.1s
+[behavior_server-10] [INFO] [1796716737.692362046] [behavior_server]: Canceling wait
+[behavior_server-10] [INFO] [1796716737.692616733] [behavior_server]: [wait] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716737.693148998] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716737.693453421] [bt_navigator]: Goal canceled
+[scheduler_node-16] [INFO] [1796716751.284295007] [inspection_scheduler]: [select] C C:-3.08
+[scheduler_node-16] [INFO] [1796716751.285209873] [inspection_scheduler]: [send_goal] C priority=1.00 attempt=1
+[bt_navigator-11] [INFO] [1796716751.285724550] [bt_navigator]: Begin navigating from current location (-2.60, 1.65) to (-4.40, 4.29)
+[controller_server-7] [INFO] [1796716751.327140671] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716751.327826194] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716751.428420348] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716751.528292663] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716751.628365357] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716751.727950555] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716751.728015332] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716751.728132674] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716751.766472844] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716751.767649101] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716751.788280608] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716751.868634499] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716751.968245985] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716752.068428441] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716752.167946140] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716752.168016395] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716752.168110515] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716752.206841517] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796716752.207752395] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796716752.520104486] [planner_server]: Planner loop missed its desired rate of 10.0000 Hz. Current loop rate is 3.3333 Hz
+[controller_server-7] [INFO] [1796716752.546699754] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716752.546877032] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716752.647198616] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716752.747409402] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716752.847123710] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716752.947002934] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716752.947091408] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716752.947198011] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716752.986772560] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716752.987629000] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716753.188063809] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716753.188239200] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716753.188268902] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716753.288609082] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716753.389387099] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716753.389484045] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716753.389588608] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716753.427055348] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796716753.427505569] [behavior_server]: Turning 1.57 for spin behavior.
+[scheduler_node-16] [INFO] [1796716755.304088903] [inspection_scheduler]: [suspend] C blocked 4.0s >= 3.5s
+[behavior_server-10] [INFO] [1796716755.328191513] [behavior_server]: Canceling spin
+[behavior_server-10] [INFO] [1796716755.328792098] [behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716755.329249420] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716755.329428474] [bt_navigator]: Goal canceled
+[scheduler_node-16] [INFO] [1796716776.516919008] [inspection_scheduler]: [select] A A:-7.66
+[bt_navigator-11] [INFO] [1796716776.519113148] [bt_navigator]: Begin navigating from current location (-2.58, 1.64) to (3.68, 6.27)
+[scheduler_node-16] [INFO] [1796716776.520851185] [inspection_scheduler]: [send_goal] A priority=2.80 attempt=1
+[controller_server-7] [INFO] [1796716776.560900361] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716776.561099814] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716776.661340794] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716776.761323140] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716776.861322242] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716776.963117749] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716776.963181596] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716776.963297342] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716776.999754058] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716777.000637794] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716777.191126904] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716777.191364970] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716777.191401636] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716777.201016646] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716777.301255594] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716777.401134038] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716777.401198166] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716777.401295355] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716777.440178375] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796716777.440740899] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-7] [INFO] [1796716777.562223868] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716777.593233451] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716777.662871092] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716777.763351186] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716777.862765040] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716777.963117012] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716777.963241202] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716777.963446177] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716778.000640985] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716778.001550235] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716778.191919112] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716778.192405014] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716778.192770109] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716778.203363379] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716778.302328377] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716778.402311400] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716778.402385614] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716778.402478698] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716778.440083394] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796716778.440230461] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-10] [INFO] [1796716780.741060797] [behavior_server]: spin completed successfully
+[controller_server-7] [INFO] [1796716780.840837599] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716780.841012273] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716780.942172818] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716781.041335883] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716781.141303271] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716781.242027436] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716781.341175359] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716781.341252952] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716781.341343865] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716781.380943065] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716781.384210954] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716781.384577153] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716781.484919535] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716781.584979229] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716781.685008465] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716781.784875701] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716781.784926832] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716781.784970571] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716781.820487529] [behavior_server]: Running wait
+[scheduler_node-16] [INFO] [1796716782.053137440] [inspection_scheduler]: [suspend] A blocked 5.4s >= 5.1s
+[bt_navigator-11] [ERROR] [1796716782.101276804] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for wait in node halt!
+[bt_navigator-11] [INFO] [1796716782.101628624] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716782.101906927] [bt_navigator]: Goal canceled
+[behavior_server-10] [INFO] [1796716782.121405145] [behavior_server]: Canceling wait
+[behavior_server-10] [INFO] [1796716782.121610502] [behavior_server]: [wait] [ActionServer] Client requested to cancel the goal. Cancelling.
+[scheduler_node-16] [INFO] [1796716783.587744364] [inspection_scheduler]: [select] D D:-7.81
+[bt_navigator-11] [INFO] [1796716783.589303253] [bt_navigator]: Begin navigating from current location (-2.62, 1.67) to (4.74, 4.29)
+[scheduler_node-16] [INFO] [1796716783.589314000] [inspection_scheduler]: [send_goal] D priority=0.80 attempt=1
+[controller_server-7] [INFO] [1796716783.630197084] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716783.630432191] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716783.730841910] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716783.830802590] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716783.930713669] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716784.030785406] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716784.030883544] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716784.031201076] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716784.070043370] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716784.070923079] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716784.191258274] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716784.191389095] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716784.191411922] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716784.271682192] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716784.372092773] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716784.471386793] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716784.471465230] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716784.471613219] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716784.510841526] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796716784.512100987] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[controller_server-7] [INFO] [1796716784.551104932] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716784.591529068] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716784.651653567] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716784.751546913] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716784.851562578] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716784.952109609] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716784.952233069] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716784.952381658] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716784.990360070] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716784.991626792] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716785.192273632] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716785.192436797] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716785.192465063] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716785.292670481] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716785.393303358] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716785.393385451] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716785.393473103] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716785.430722366] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796716785.430838264] [behavior_server]: Turning 1.57 for spin behavior.
+[scheduler_node-16] [INFO] [1796716787.806406502] [inspection_scheduler]: [suspend] D blocked 4.1s >= 3.3s
+[behavior_server-10] [INFO] [1796716787.831215121] [behavior_server]: Canceling spin
+[behavior_server-10] [INFO] [1796716787.831369535] [behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716787.831839696] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716787.832009214] [bt_navigator]: Goal canceled
+[scheduler_node-16] [INFO] [1796716800.901680236] [inspection_scheduler]: [select] C C:-3.08
+[bt_navigator-11] [INFO] [1796716800.902682627] [bt_navigator]: Begin navigating from current location (-2.61, 1.67) to (-4.40, 4.29)
+[scheduler_node-16] [INFO] [1796716800.903471197] [inspection_scheduler]: [send_goal] C priority=1.00 attempt=2
+[controller_server-7] [INFO] [1796716800.944713829] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716800.945038623] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716801.045627289] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716801.145378241] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716801.245947579] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716801.345547358] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716801.345632316] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716801.345811538] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716801.383226802] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716801.384579148] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716801.585118561] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716801.585635582] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716801.585671064] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716801.686149380] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716801.787275492] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716801.787335376] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716801.787403275] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716801.823914212] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796716801.825372214] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796716802.519349388] [planner_server]: Planner loop missed its desired rate of 10.0000 Hz. Current loop rate is 1.4286 Hz
+[controller_server-7] [INFO] [1796716802.546962138] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716802.547288459] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716802.647583994] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716802.747807219] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716802.847895558] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716802.947405967] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716802.947506493] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716802.947688641] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716802.983355199] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716802.984978417] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716802.985367377] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716803.085728253] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716803.186370515] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716803.285928942] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716803.385520965] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716803.385613898] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716803.385724101] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716803.423469863] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796716803.423586217] [behavior_server]: Turning 1.57 for spin behavior.
+[scheduler_node-16] [INFO] [1796716804.927990459] [inspection_scheduler]: [suspend] C blocked 4.0s >= 3.5s
+[scheduler_node-16] [INFO] [1796716804.928465595] [inspection_scheduler]: [fail] C suspended too many times
+[bt_navigator-11] [ERROR] [1796716804.983911671] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for spin in node halt!
+[bt_navigator-11] [INFO] [1796716804.984132851] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716804.984578945] [bt_navigator]: Goal canceled
+[behavior_server-10] [INFO] [1796716805.023718379] [behavior_server]: Canceling spin
+[behavior_server-10] [INFO] [1796716805.023852836] [behavior_server]: [spin] [ActionServer] Client requested to cancel the goal. Cancelling.
+[scheduler_node-16] [INFO] [1796716827.370063847] [inspection_scheduler]: [select] A A:-7.66
+[scheduler_node-16] [INFO] [1796716827.370997690] [inspection_scheduler]: [send_goal] A priority=2.80 attempt=2
+[bt_navigator-11] [INFO] [1796716827.371108148] [bt_navigator]: Begin navigating from current location (-2.61, 1.69) to (3.68, 6.27)
+[controller_server-7] [INFO] [1796716827.411877233] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716827.412073596] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716827.513162152] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716827.612384112] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716827.712384290] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716827.812584586] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716827.812662860] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716827.812782551] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716827.852008480] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716827.854231992] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716827.985094947] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716827.985578138] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716827.985610528] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716828.054647041] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716828.154695867] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716828.254639553] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716828.254734218] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716828.255018573] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716828.293433701] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796716828.294130298] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796716828.526789643] [planner_server]: Planner loop missed its desired rate of 10.0000 Hz. Current loop rate is 5.0000 Hz
+[controller_server-7] [INFO] [1796716828.553923426] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716828.554423039] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716828.654485712] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716828.754745387] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716828.854852210] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716828.954905851] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716828.955104568] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716828.955188984] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716828.991969225] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716828.993084877] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716829.193483329] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716829.193871858] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716829.193909197] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716829.294531325] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716829.395206401] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716829.395388378] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716829.395785422] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716829.431915094] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796716829.432067556] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-10] [INFO] [1796716831.632829821] [behavior_server]: spin completed successfully
+[controller_server-7] [INFO] [1796716831.732451246] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716831.732804030] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716831.833818368] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716831.933081719] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716832.033711056] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716832.132907259] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716832.132985053] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716832.133068759] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716832.171506443] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716832.172471224] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716832.193442234] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716832.273276645] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716832.373097078] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716832.473455880] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716832.573346002] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716832.573425981] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716832.573593803] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[scheduler_node-16] [INFO] [1796716832.600716265] [inspection_scheduler]: [suspend] A blocked 5.2s >= 5.1s
+[scheduler_node-16] [INFO] [1796716832.601258702] [inspection_scheduler]: [fail] A suspended too many times
+[bt_navigator-11] [INFO] [1796716832.611355751] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716832.612164643] [bt_navigator]: Goal canceled
+[scheduler_node-16] [INFO] [1796716834.127946603] [inspection_scheduler]: [select] D D:-7.78
+[scheduler_node-16] [INFO] [1796716834.128769475] [inspection_scheduler]: [send_goal] D priority=0.80 attempt=2
+[bt_navigator-11] [INFO] [1796716834.130010735] [bt_navigator]: Begin navigating from current location (-2.59, 1.69) to (4.74, 4.29)
+[controller_server-7] [INFO] [1796716834.171006259] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716834.171186775] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716834.271348420] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716834.371479728] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716834.472080020] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716834.571604890] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716834.571713031] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716834.571797859] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796716834.612106034] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[controller_server-7] [INFO] [1796716834.615264332] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796716834.785742395] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716834.785907582] [controller_server]: Control loop missed its desired rate of 10.0000Hz
+[controller_server-7] [WARN] [1796716834.785938520] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716834.817531219] [controller_server]: Resulting plan has 0 poses in it.
+[controller_server-7] [WARN] [1796716834.916305943] [controller_server]: Received plan with zero length
+[controller_server-7] [WARN] [1796716835.016285769] [controller_server]: Received plan with zero length
+[controller_server-7] [ERROR] [1796716835.016343787] [controller_server]: Controller patience exceeded
+[controller_server-7] [WARN] [1796716835.016469281] [controller_server]: [follow_path] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796716835.052181855] [behavior_server]: Running wait
+[scheduler_node-16] [INFO] [1796716838.136625335] [inspection_scheduler]: [suspend] D blocked 4.0s >= 3.3s
+[scheduler_node-16] [INFO] [1796716838.137045300] [inspection_scheduler]: [fail] D suspended too many times
+[behavior_server-10] [INFO] [1796716838.152780327] [behavior_server]: Canceling wait
+[behavior_server-10] [INFO] [1796716838.152955715] [behavior_server]: [wait] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716838.153456060] [bt_navigator]: [navigate_to_pose] [ActionServer] Client requested to cancel the goal. Cancelling.
+[bt_navigator-11] [INFO] [1796716838.153940666] [bt_navigator]: Goal canceled
+[scheduler_node-16] [INFO] [1796716839.650014887] [inspection_scheduler]: [run_end] - {"strategy": "learned", "switching": "adaptive", "selection": "nearest", "completed": 1, "total": 4, "failed": ["A", "C", "D"], "duration": 162.0, "distance": 4.5, "switches": 9, "recovered": 0, "blocked_events": 9, "log": "/home/chenjiaxin/ros2-inspection-robot/results/lab_experiments/ablation_maintenance/run_learned_20261208_155737.csv", "inspection_checks": [{"task_id": "B", "station": "Power cabinet", "expected_asset_id": "PWR-C01", "observed_asset_id": "PWR-C01", "attempt": 1, "status": "verified", "recorded_at": "2026-12-08T07:58:20+00:00", "sim_time": 38.9}]}
+[scheduler_node-16] [INFO] [1796716839.650383817] [inspection_scheduler]: run finished: {'strategy': 'learned', 'switching': 'adaptive', 'selection': 'nearest', 'completed': 1, 'total': 4, 'failed': ['A', 'C', 'D'], 'duration': 162.0, 'distance': 4.5, 'switches': 9, 'recovered': 0, 'blocked_events': 9, 'log': '/home/chenjiaxin/ros2-inspection-robot/results/lab_experiments/ablation_maintenance/run_learned_20261208_155737.csv', 'inspection_checks': [{'task_id': 'B', 'station': 'Power cabinet', 'expected_asset_id': 'PWR-C01', 'observed_asset_id': 'PWR-C01', 'attempt': 1, 'status': 'verified', 'recorded_at': '2026-12-08T07:58:20+00:00', 'sim_time': 38.9}]}
+Killed

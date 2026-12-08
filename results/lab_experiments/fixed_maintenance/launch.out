@@ -1,0 +1,622 @@
+[INFO] [launch]: All log files can be found below /home/chenjiaxin/.cache/ros_log/2026-12-04-11-16-01-697481-chenjiaxin-virtual-machine-70429
+[INFO] [launch]: Default logging verbosity is set to INFO
+[INFO] [gzserver-1]: process started with pid [70430]
+[INFO] [robot_state_publisher-2]: process started with pid [70432]
+[INFO] [spawn_entity.py-3]: process started with pid [70434]
+[INFO] [map_server-4]: process started with pid [70436]
+[INFO] [amcl-5]: process started with pid [70438]
+[INFO] [lifecycle_manager-6]: process started with pid [70440]
+[INFO] [controller_server-7]: process started with pid [70444]
+[INFO] [smoother_server-8]: process started with pid [70446]
+[INFO] [planner_server-9]: process started with pid [70450]
+[INFO] [behavior_server-10]: process started with pid [70457]
+[INFO] [bt_navigator-11]: process started with pid [70459]
+[INFO] [waypoint_follower-12]: process started with pid [70462]
+[INFO] [velocity_smoother-13]: process started with pid [70464]
+[INFO] [lifecycle_manager-14]: process started with pid [70466]
+[INFO] [task_state_node-15]: process started with pid [70468]
+[INFO] [scheduler_node-16]: process started with pid [70470]
+[INFO] [scenario_manager-17]: process started with pid [70472]
+[robot_state_publisher-2] [INFO] [1796354165.323869903] [robot_state_publisher]: got segment base_footprint
+[robot_state_publisher-2] [INFO] [1796354165.324036891] [robot_state_publisher]: got segment base_link
+[robot_state_publisher-2] [INFO] [1796354165.324046881] [robot_state_publisher]: got segment base_top_link
+[robot_state_publisher-2] [INFO] [1796354165.324053796] [robot_state_publisher]: got segment body_back_link
+[robot_state_publisher-2] [INFO] [1796354165.324060259] [robot_state_publisher]: got segment body_link
+[robot_state_publisher-2] [INFO] [1796354165.324066021] [robot_state_publisher]: got segment front_link
+[robot_state_publisher-2] [INFO] [1796354165.324071733] [robot_state_publisher]: got segment head_link
+[robot_state_publisher-2] [INFO] [1796354165.324077194] [robot_state_publisher]: got segment inspection_camera_link
+[robot_state_publisher-2] [INFO] [1796354165.324083327] [robot_state_publisher]: got segment inspection_camera_optical_frame
+[robot_state_publisher-2] [INFO] [1796354165.324089390] [robot_state_publisher]: got segment kinect2_camera_frame
+[robot_state_publisher-2] [INFO] [1796354165.324095182] [robot_state_publisher]: got segment kinect2_dock
+[robot_state_publisher-2] [INFO] [1796354165.324100723] [robot_state_publisher]: got segment kinect2_front_frame
+[robot_state_publisher-2] [INFO] [1796354165.324106245] [robot_state_publisher]: got segment kinect2_head_frame
+[robot_state_publisher-2] [INFO] [1796354165.324111586] [robot_state_publisher]: got segment kinect2_ir_optical_frame
+[robot_state_publisher-2] [INFO] [1796354165.324117809] [robot_state_publisher]: got segment kinect2_rgb_optical_frame
+[robot_state_publisher-2] [INFO] [1796354165.324123461] [robot_state_publisher]: got segment lab_shell
+[robot_state_publisher-2] [INFO] [1796354165.324129032] [robot_state_publisher]: got segment laser_link
+[behavior_server-10] [INFO] [1796354165.916301336] [behavior_server]: 
+[behavior_server-10] 	behavior_server lifecycle node launched. 
+[behavior_server-10] 	Waiting on external lifecycle transitions to activate
+[behavior_server-10] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-6] [INFO] [1796354166.047097559] [lifecycle_manager_localization]: Creating
+[lifecycle_manager-14] [INFO] [1796354166.067527162] [lifecycle_manager_navigation]: Creating
+[amcl-5] [INFO] [1796354166.129224600] [amcl]: 
+[amcl-5] 	amcl lifecycle node launched. 
+[amcl-5] 	Waiting on external lifecycle transitions to activate
+[amcl-5] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[amcl-5] [INFO] [1796354166.130069825] [amcl]: Creating
+[bt_navigator-11] [INFO] [1796354166.132406937] [bt_navigator]: 
+[bt_navigator-11] 	bt_navigator lifecycle node launched. 
+[bt_navigator-11] 	Waiting on external lifecycle transitions to activate
+[bt_navigator-11] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[bt_navigator-11] [INFO] [1796354166.132635642] [bt_navigator]: Creating
+[map_server-4] [INFO] [1796354166.138178359] [map_server]: 
+[map_server-4] 	map_server lifecycle node launched. 
+[map_server-4] 	Waiting on external lifecycle transitions to activate
+[map_server-4] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[map_server-4] [INFO] [1796354166.138450304] [map_server]: Creating
+[planner_server-9] [INFO] [1796354166.144529034] [planner_server]: 
+[planner_server-9] 	planner_server lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-6] [INFO] [1796354166.165232906] [lifecycle_manager_localization]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[planner_server-9] [INFO] [1796354166.163316628] [planner_server]: Creating
+[lifecycle_manager-14] [INFO] [1796354166.192576513] [lifecycle_manager_navigation]: [34m[1mCreating and initializing lifecycle service clients[0m[0m
+[velocity_smoother-13] [INFO] [1796354166.203743827] [velocity_smoother]: 
+[velocity_smoother-13] 	velocity_smoother lifecycle node launched. 
+[velocity_smoother-13] 	Waiting on external lifecycle transitions to activate
+[velocity_smoother-13] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-12] [INFO] [1796354166.249488757] [waypoint_follower]: 
+[waypoint_follower-12] 	waypoint_follower lifecycle node launched. 
+[waypoint_follower-12] 	Waiting on external lifecycle transitions to activate
+[waypoint_follower-12] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[waypoint_follower-12] [INFO] [1796354166.250441150] [waypoint_follower]: Creating
+[smoother_server-8] [INFO] [1796354166.260963811] [smoother_server]: 
+[smoother_server-8] 	smoother_server lifecycle node launched. 
+[smoother_server-8] 	Waiting on external lifecycle transitions to activate
+[smoother_server-8] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[smoother_server-8] [INFO] [1796354166.268122873] [smoother_server]: Creating smoother server
+[controller_server-7] [INFO] [1796354166.302453742] [controller_server]: 
+[controller_server-7] 	controller_server lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[lifecycle_manager-6] [INFO] [1796354166.323649520] [lifecycle_manager_localization]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-6] [INFO] [1796354166.324552224] [lifecycle_manager_localization]: [34m[1mConfiguring map_server[0m[0m
+[map_server-4] [INFO] [1796354166.344029881] [map_server]: Configuring
+[map_server-4] [INFO] [1796354166.344134398] [map_io]: Loading yaml file: /home/chenjiaxin/ros2-inspection-robot/install/inspection_bringup/share/inspection_bringup/maps/lab_inspection.yaml
+[map_server-4] [INFO] [1796354166.344419690] [map_io]: resolution: 0.05
+[map_server-4] [INFO] [1796354166.344429571] [map_io]: origin[0]: -6.3
+[map_server-4] [INFO] [1796354166.344435082] [map_io]: origin[1]: -1.3
+[map_server-4] [INFO] [1796354166.344440103] [map_io]: origin[2]: 0
+[map_server-4] [INFO] [1796354166.344445494] [map_io]: free_thresh: 0.25
+[map_server-4] [INFO] [1796354166.344450865] [map_io]: occupied_thresh: 0.65
+[map_server-4] [INFO] [1796354166.344456787] [map_io]: mode: trinary
+[map_server-4] [INFO] [1796354166.344463511] [map_io]: negate: 0
+[map_server-4] [INFO] [1796354166.344745757] [map_io]: Loading image_file: /home/chenjiaxin/ros2-inspection-robot/install/inspection_bringup/share/inspection_bringup/maps/lab_inspection.pgm
+[controller_server-7] [INFO] [1796354166.356654721] [controller_server]: Creating controller server
+[map_server-4] [INFO] [1796354166.391183154] [map_io]: Read map /home/chenjiaxin/ros2-inspection-robot/install/inspection_bringup/share/inspection_bringup/maps/lab_inspection.pgm: 252 X 192 map @ 0.05 m/cell
+[lifecycle_manager-6] [INFO] [1796354166.511714326] [lifecycle_manager_localization]: [34m[1mConfiguring amcl[0m[0m
+[amcl-5] [INFO] [1796354166.514891692] [amcl]: Configuring
+[amcl-5] [INFO] [1796354166.515045601] [amcl]: initTransforms
+[gzserver-1] Gazebo multi-robot simulator, version 11.10.2
+[gzserver-1] Copyright (C) 2012 Open Source Robotics Foundation.
+[gzserver-1] Released under the Apache 2 License.
+[gzserver-1] http://gazebosim.org
+[gzserver-1] 
+[lifecycle_manager-14] [INFO] [1796354166.615849186] [lifecycle_manager_navigation]: [34m[1mStarting managed nodes bringup...[0m[0m
+[lifecycle_manager-14] [INFO] [1796354166.615935846] [lifecycle_manager_navigation]: [34m[1mConfiguring controller_server[0m[0m
+[planner_server-9] [INFO] [1796354166.655556871] [global_costmap.global_costmap]: 
+[planner_server-9] 	global_costmap lifecycle node launched. 
+[planner_server-9] 	Waiting on external lifecycle transitions to activate
+[planner_server-9] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[planner_server-9] [INFO] [1796354166.658255284] [global_costmap.global_costmap]: Creating Costmap
+[amcl-5] [INFO] [1796354166.671846470] [amcl]: initPubSub
+[amcl-5] [INFO] [1796354166.733056236] [amcl]: Subscribed to map topic.
+[controller_server-7] [INFO] [1796354166.753426035] [local_costmap.local_costmap]: 
+[controller_server-7] 	local_costmap lifecycle node launched. 
+[controller_server-7] 	Waiting on external lifecycle transitions to activate
+[controller_server-7] 	See https://design.ros2.org/articles/node_lifecycle.html for more information.
+[controller_server-7] [INFO] [1796354166.754889504] [local_costmap.local_costmap]: Creating Costmap
+[controller_server-7] [INFO] [1796354166.785658943] [controller_server]: Configuring controller interface
+[controller_server-7] [INFO] [1796354166.786011174] [controller_server]: getting goal checker plugins..
+[controller_server-7] [INFO] [1796354166.786081450] [controller_server]: Controller frequency set to 10.0000Hz
+[controller_server-7] [INFO] [1796354166.786123537] [local_costmap.local_costmap]: Configuring
+[lifecycle_manager-6] [INFO] [1796354166.803795136] [lifecycle_manager_localization]: [34m[1mActivating map_server[0m[0m
+[map_server-4] [INFO] [1796354166.806048544] [map_server]: Activating
+[map_server-4] [INFO] [1796354166.806354940] [map_server]: Creating bond (map_server) to lifecycle manager.
+[amcl-5] [INFO] [1796354166.809250762] [amcl]: Received a 252 X 192 map @ 0.050 m/pix
+[controller_server-7] [INFO] [1796354166.934417707] [local_costmap.local_costmap]: Using plugin "voxel_layer"
+[lifecycle_manager-6] [INFO] [1796354166.938545817] [lifecycle_manager_localization]: Server map_server connected with bond.
+[lifecycle_manager-6] [INFO] [1796354166.938685958] [lifecycle_manager_localization]: [34m[1mActivating amcl[0m[0m
+[amcl-5] [INFO] [1796354166.943045064] [amcl]: Activating
+[amcl-5] [INFO] [1796354166.943104307] [amcl]: initialPoseReceived
+[amcl-5] [INFO] [1796354166.944554077] [amcl]: Setting pose (0.000000): 0.000 4.200 0.000
+[amcl-5] [INFO] [1796354166.945820446] [amcl]: Creating bond (amcl) to lifecycle manager.
+[controller_server-7] [INFO] [1796354166.958172654] [local_costmap.local_costmap]: Subscribed to Topics: scan
+[controller_server-7] [INFO] [1796354167.071994297] [local_costmap.local_costmap]: Initialized plugin "voxel_layer"
+[controller_server-7] [INFO] [1796354167.072096729] [local_costmap.local_costmap]: Using plugin "inflation_layer"
+[controller_server-7] [INFO] [1796354167.083428150] [local_costmap.local_costmap]: Initialized plugin "inflation_layer"
+[lifecycle_manager-6] [INFO] [1796354167.128654575] [lifecycle_manager_localization]: Server amcl connected with bond.
+[lifecycle_manager-6] [INFO] [1796354167.128742928] [lifecycle_manager_localization]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-6] [INFO] [1796354167.128757398] [lifecycle_manager_localization]: [34m[1mCreating bond timer...[0m[0m
+[gzserver-1] [1;33m[Wrn] [gazebo_ros_init.cpp:178] [0m[1;33m
+[gzserver-1] #     # ####### ####### ###  #####  #######
+[gzserver-1] ##    # #     #    #     #  #     # #
+[gzserver-1] # #   # #     #    #     #  #       #
+[gzserver-1] #  #  # #     #    #     #  #       #####
+[gzserver-1] #   # # #     #    #     #  #       #
+[gzserver-1] #    ## #     #    #     #  #     # #
+[gzserver-1] #     # #######    #    ###  #####  #######
+[gzserver-1] 
+[gzserver-1] This version of Gazebo, now called Gazebo classic, reaches end-of-life
+[gzserver-1] in January 2025. Users are highly encouraged to migrate to the new Gazebo
+[gzserver-1] using our migration guides (https://gazebosim.org/docs/latest/gazebo_classic_migration?utm_source=gazebo_ros_pkgs&utm_medium=cli)
+[gzserver-1] 
+[gzserver-1] [0m[1;33m
+[controller_server-7] [INFO] [1796354167.194431749] [controller_server]: Created progress_checker : progress_checker of type nav2_controller::SimpleProgressChecker
+[controller_server-7] [INFO] [1796354167.205300144] [controller_server]: Created goal checker : general_goal_checker of type nav2_controller::SimpleGoalChecker
+[controller_server-7] [INFO] [1796354167.220557251] [controller_server]: Controller Server has general_goal_checker  goal checkers available.
+[controller_server-7] [INFO] [1796354167.227825964] [controller_server]: Created controller : FollowPath of type dwb_core::DWBLocalPlanner
+[controller_server-7] [INFO] [1796354167.250691076] [controller_server]: Setting transform_tolerance to 0.200000
+[controller_server-7] [INFO] [1796354167.554495428] [controller_server]: Using critic "RotateToGoal" (dwb_critics::RotateToGoalCritic)
+[controller_server-7] [INFO] [1796354167.554870676] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796354167.554944198] [controller_server]: Using critic "Oscillation" (dwb_critics::OscillationCritic)
+[controller_server-7] [INFO] [1796354167.563605226] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796354167.566045956] [controller_server]: Using critic "BaseObstacle" (dwb_critics::BaseObstacleCritic)
+[controller_server-7] [INFO] [1796354167.569635388] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796354167.571460664] [controller_server]: Using critic "GoalAlign" (dwb_critics::GoalAlignCritic)
+[controller_server-7] [INFO] [1796354167.578049031] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796354167.581597042] [controller_server]: Using critic "PathAlign" (dwb_critics::PathAlignCritic)
+[controller_server-7] [INFO] [1796354167.583975429] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796354167.584194653] [controller_server]: Using critic "PathDist" (dwb_critics::PathDistCritic)
+[controller_server-7] [INFO] [1796354167.584744001] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796354167.584898401] [controller_server]: Using critic "GoalDist" (dwb_critics::GoalDistCritic)
+[controller_server-7] [INFO] [1796354167.585237664] [controller_server]: Critic plugin initialized
+[controller_server-7] [INFO] [1796354167.585266133] [controller_server]: Controller Server has FollowPath  controllers available.
+[lifecycle_manager-14] [INFO] [1796354167.672772016] [lifecycle_manager_navigation]: [34m[1mConfiguring smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796354167.676508060] [smoother_server]: Configuring smoother server
+[smoother_server-8] [INFO] [1796354167.756562491] [smoother_server]: Created smoother : simple_smoother of type nav2_smoother::SimpleSmoother
+[smoother_server-8] [INFO] [1796354167.765538215] [smoother_server]: Smoother Server has simple_smoother  smoothers available.
+[spawn_entity.py-3] [INFO] [1796354167.801802586] [spawn_entity]: Spawn Entity started
+[spawn_entity.py-3] [INFO] [1796354167.804828956] [spawn_entity]: Loading entity published on topic robot_description
+[spawn_entity.py-3] [INFO] [1796354167.822839370] [spawn_entity]: Waiting for entity xml on robot_description
+[spawn_entity.py-3] [INFO] [1796354167.838823799] [spawn_entity]: Waiting for service /spawn_entity, timeout = 120
+[spawn_entity.py-3] [INFO] [1796354167.839861218] [spawn_entity]: Waiting for service /spawn_entity
+[lifecycle_manager-14] [INFO] [1796354167.841610636] [lifecycle_manager_navigation]: [34m[1mConfiguring planner_server[0m[0m
+[planner_server-9] [INFO] [1796354167.843377847] [planner_server]: Configuring
+[planner_server-9] [INFO] [1796354167.843430577] [global_costmap.global_costmap]: Configuring
+[planner_server-9] [INFO] [1796354167.897928915] [global_costmap.global_costmap]: Using plugin "static_layer"
+[planner_server-9] [INFO] [1796354167.905870908] [global_costmap.global_costmap]: Subscribing to the map topic (/map) with transient local durability
+[planner_server-9] [INFO] [1796354167.914370075] [global_costmap.global_costmap]: Initialized plugin "static_layer"
+[planner_server-9] [INFO] [1796354167.914490504] [global_costmap.global_costmap]: Using plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796354167.916968608] [global_costmap.global_costmap]: Subscribed to Topics: scan
+[planner_server-9] [INFO] [1796354167.930253920] [global_costmap.global_costmap]: Initialized plugin "obstacle_layer"
+[planner_server-9] [INFO] [1796354167.930359098] [global_costmap.global_costmap]: Using plugin "inflation_layer"
+[planner_server-9] [INFO] [1796354167.936459365] [global_costmap.global_costmap]: Initialized plugin "inflation_layer"
+[planner_server-9] [INFO] [1796354167.988605764] [planner_server]: Created global planner plugin GridBased of type nav2_navfn_planner/NavfnPlanner
+[planner_server-9] [INFO] [1796354167.988707685] [planner_server]: Configuring plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796354167.989298509] [planner_server]: Planner Server has GridBased  planners available.
+[planner_server-9] [INFO] [1796354167.990956804] [global_costmap.global_costmap]: StaticLayer: Resizing costmap to 252 X 192 at 0.050000 m/pix
+[scenario_manager-17] [INFO] [1796354168.026043658] [scenario_manager]: auto_block_task=A block=network_cart clear_after=58.0
+[lifecycle_manager-14] [INFO] [1796354168.065972853] [lifecycle_manager_navigation]: [34m[1mConfiguring behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796354168.066977481] [behavior_server]: Configuring
+[behavior_server-10] [INFO] [1796354168.114615531] [behavior_server]: Creating behavior plugin spin of type nav2_behaviors/Spin
+[behavior_server-10] [INFO] [1796354168.121448386] [behavior_server]: Configuring spin
+[behavior_server-10] [INFO] [1796354168.173059621] [behavior_server]: Creating behavior plugin backup of type nav2_behaviors/BackUp
+[behavior_server-10] [INFO] [1796354168.175293589] [behavior_server]: Configuring backup
+[behavior_server-10] [INFO] [1796354168.564035037] [behavior_server]: Creating behavior plugin drive_on_heading of type nav2_behaviors/DriveOnHeading
+[behavior_server-10] [INFO] [1796354168.572136595] [behavior_server]: Configuring drive_on_heading
+[behavior_server-10] [INFO] [1796354168.613196878] [behavior_server]: Creating behavior plugin assisted_teleop of type nav2_behaviors/AssistedTeleop
+[behavior_server-10] [INFO] [1796354168.615510982] [behavior_server]: Configuring assisted_teleop
+[behavior_server-10] [INFO] [1796354168.713596779] [behavior_server]: Creating behavior plugin wait of type nav2_behaviors/Wait
+[behavior_server-10] [INFO] [1796354168.725051714] [behavior_server]: Configuring wait
+[lifecycle_manager-14] [INFO] [1796354168.866150736] [lifecycle_manager_navigation]: [34m[1mConfiguring bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796354168.866894013] [bt_navigator]: Configuring
+[lifecycle_manager-14] [INFO] [1796354169.428180088] [lifecycle_manager_navigation]: [34m[1mConfiguring waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796354169.429135919] [waypoint_follower]: Configuring
+[waypoint_follower-12] [INFO] [1796354169.499092495] [waypoint_follower]: Created waypoint_task_executor : wait_at_waypoint of type nav2_waypoint_follower::WaitAtWaypoint
+[lifecycle_manager-14] [INFO] [1796354169.504000791] [lifecycle_manager_navigation]: [34m[1mConfiguring velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796354169.504666375] [velocity_smoother]: Configuring velocity smoother
+[lifecycle_manager-14] [INFO] [1796354169.525269506] [lifecycle_manager_navigation]: [34m[1mActivating controller_server[0m[0m
+[controller_server-7] [INFO] [1796354169.525870206] [controller_server]: Activating
+[controller_server-7] [INFO] [1796354169.525929338] [local_costmap.local_costmap]: Activating
+[controller_server-7] [INFO] [1796354169.525945611] [local_costmap.local_costmap]: Checking transform
+[controller_server-7] [INFO] [1796354169.525975292] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[scheduler_node-16] [INFO] [1796354169.794592082] [inspection_scheduler]: strategy=fixed switching=none selection=order log=/home/chenjiaxin/ros2-inspection-robot/results/lab_experiments/fixed_maintenance/run_fixed_20261204_111608.csv
+[controller_server-7] [INFO] [1796354170.026427100] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [0m[1;33m[0m[1;33m[0m[INFO] [1796354170.091181520] [gazebo.scenario_state]: Publishing states of gazebo models at [/gazebo/model_states]
+[gzserver-1] [INFO] [1796354170.095259286] [gazebo.scenario_state]: Publishing states of gazebo links at [/gazebo/link_states]
+[spawn_entity.py-3] [INFO] [1796354170.130872284] [spawn_entity]: Calling service /spawn_entity
+[gzserver-1] [INFO] [1796354170.503185354] [wpb_imu]: <initial_orientation_as_reference> is unset, using default value of false to comply with REP 145 (world as orientation reference)
+[controller_server-7] [INFO] [1796354170.526917139] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[controller_server-7] [INFO] [1796354171.026412047] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[gzserver-1] [1;32m[Msg] [0m[1;32mWaiting for master.[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mConnected to gazebo master @ [0m[1;32mhttp://127.0.0.1:11345[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mPublicized address: [0m[1;32m192.168.79.131[0m[1;32m
+[gzserver-1] [0m[1;32m[0m[1;32m[0m[1;32m[Msg] [0m[1;32mLoading world file [[0m[1;32m/home/chenjiaxin/ros2-inspection-robot/install/inspection_bringup/share/inspection_bringup/worlds/lab_inspection.world[0m[1;32m][0m[1;32m
+[gzserver-1] [1;33m[Wrn] [Event.cc:61] [0m[1;33mWarning: Deleting a connection right after creation. [0m[1;33mMake sure to save the ConnectionPtr from a Connect call
+[gzserver-1] [0m[INFO] [1796354171.194592073] [inspection.inspection_camera_ros]: Publishing camera info to [/inspection/camera/camera_info]
+[spawn_entity.py-3] [INFO] [1796354171.215375755] [spawn_entity]: Spawn status: SpawnEntity: Successfully spawned entity [wpb_home]
+[gzserver-1] [INFO] [1796354171.489338438] [base_controller]: Subscribed to [/cmd_vel]
+[gzserver-1] [INFO] [1796354171.501600711] [base_controller]: Advertise odometry on [/odom]
+[INFO] [spawn_entity.py-3]: process has finished cleanly [pid 70434]
+[gzserver-1] [INFO] [1796354171.515929839] [base_controller]: Publishing odom transforms between [odom] and [base_footprint]
+[controller_server-7] [INFO] [1796354171.526391468] [local_costmap.local_costmap]: Timed out waiting for transform from base_link to odom to become available, tf error: Invalid frame ID "odom" passed to canTransform argument target_frame - frame does not exist
+[amcl-5] [INFO] [1796354171.622354620] [amcl]: createLaserObject
+[controller_server-7] [INFO] [1796354172.026602966] [local_costmap.local_costmap]: start
+[controller_server-7] [INFO] [1796354172.231156170] [controller_server]: Creating bond (controller_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796354172.348993326] [lifecycle_manager_navigation]: Server controller_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796354172.349075765] [lifecycle_manager_navigation]: [34m[1mActivating smoother_server[0m[0m
+[smoother_server-8] [INFO] [1796354172.350467009] [smoother_server]: Activating
+[smoother_server-8] [INFO] [1796354172.350527994] [smoother_server]: Creating bond (smoother_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796354172.467758826] [lifecycle_manager_navigation]: Server smoother_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796354172.467884884] [lifecycle_manager_navigation]: [34m[1mActivating planner_server[0m[0m
+[planner_server-9] [INFO] [1796354172.468621866] [planner_server]: Activating
+[planner_server-9] [INFO] [1796354172.468683553] [global_costmap.global_costmap]: Activating
+[planner_server-9] [INFO] [1796354172.468701440] [global_costmap.global_costmap]: Checking transform
+[planner_server-9] [INFO] [1796354172.468778939] [global_costmap.global_costmap]: Timed out waiting for transform from base_link to map to become available, tf error: Lookup would require extrapolation into the past.  Requested time 1.064000 but the earliest data is at time 1.264000, when looking up transform from frame [base_link] to frame [map]
+[planner_server-9] [INFO] [1796354172.969559702] [global_costmap.global_costmap]: start
+[planner_server-9] [INFO] [1796354174.025586912] [planner_server]: Activating plugin GridBased of type NavfnPlanner
+[planner_server-9] [INFO] [1796354174.037111533] [planner_server]: Creating bond (planner_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796354174.148576223] [lifecycle_manager_navigation]: Server planner_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796354174.148743464] [lifecycle_manager_navigation]: [34m[1mActivating behavior_server[0m[0m
+[behavior_server-10] [INFO] [1796354174.149461345] [behavior_server]: Activating
+[behavior_server-10] [INFO] [1796354174.149508993] [behavior_server]: Activating spin
+[behavior_server-10] [INFO] [1796354174.149526118] [behavior_server]: Activating backup
+[behavior_server-10] [INFO] [1796354174.149537391] [behavior_server]: Activating drive_on_heading
+[behavior_server-10] [INFO] [1796354174.149550237] [behavior_server]: Activating assisted_teleop
+[behavior_server-10] [INFO] [1796354174.149561670] [behavior_server]: Activating wait
+[behavior_server-10] [INFO] [1796354174.149578415] [behavior_server]: Creating bond (behavior_server) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796354174.263399060] [lifecycle_manager_navigation]: Server behavior_server connected with bond.
+[lifecycle_manager-14] [INFO] [1796354174.263472130] [lifecycle_manager_navigation]: [34m[1mActivating bt_navigator[0m[0m
+[bt_navigator-11] [INFO] [1796354174.264436776] [bt_navigator]: Activating
+[bt_navigator-11] [INFO] [1796354174.640208253] [bt_navigator]: Creating bond (bt_navigator) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796354174.763244515] [lifecycle_manager_navigation]: Server bt_navigator connected with bond.
+[lifecycle_manager-14] [INFO] [1796354174.763384000] [lifecycle_manager_navigation]: [34m[1mActivating waypoint_follower[0m[0m
+[waypoint_follower-12] [INFO] [1796354174.764262249] [waypoint_follower]: Activating
+[waypoint_follower-12] [INFO] [1796354174.764316780] [waypoint_follower]: Creating bond (waypoint_follower) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796354174.885643372] [lifecycle_manager_navigation]: Server waypoint_follower connected with bond.
+[lifecycle_manager-14] [INFO] [1796354174.885776043] [lifecycle_manager_navigation]: [34m[1mActivating velocity_smoother[0m[0m
+[velocity_smoother-13] [INFO] [1796354174.888211491] [velocity_smoother]: Activating
+[velocity_smoother-13] [INFO] [1796354174.888348180] [velocity_smoother]: Creating bond (velocity_smoother) to lifecycle manager.
+[lifecycle_manager-14] [INFO] [1796354175.006898708] [lifecycle_manager_navigation]: Server velocity_smoother connected with bond.
+[lifecycle_manager-14] [INFO] [1796354175.007022150] [lifecycle_manager_navigation]: [34m[1mManaged nodes are active[0m[0m
+[lifecycle_manager-14] [INFO] [1796354175.007037621] [lifecycle_manager_navigation]: [34m[1mCreating bond timer...[0m[0m
+[scheduler_node-16] [INFO] [1796354186.726206292] [inspection_scheduler]: fixed order baseline started
+[scheduler_node-16] [INFO] [1796354186.727865414] [inspection_scheduler]: [run_start] - fixed
+[scheduler_node-16] [INFO] [1796354186.731169121] [inspection_scheduler]: [send_goal] A priority=2.80 attempt=0
+[bt_navigator-11] [INFO] [1796354186.731639296] [bt_navigator]: Begin navigating from current location (-0.00, 4.20) to (3.68, 6.27)
+[scenario_manager-17] [INFO] [1796354186.732659211] [scenario_manager]: auto scenario: blocking network_cart for task A
+[controller_server-7] [INFO] [1796354186.776209621] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [WARN] [1796354186.776852893] [controller_server]: No goal checker was specified in parameter 'current_goal_checker'. Server will use only plugin loaded general_goal_checker . This warning will appear once.
+[controller_server-7] [INFO] [1796354187.877543165] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354188.877962771] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354189.977615389] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354190.977559374] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354192.077512466] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354193.078759013] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354194.177456971] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354195.277757475] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354196.277561549] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354197.278007923] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354198.378090605] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354199.377662188] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354200.477840820] [controller_server]: Passing new path to controller.
+[scenario_manager-17] [INFO] [1796354201.055976514] [scenario_manager]: spawn network_cart: SpawnEntity: Successfully spawned entity [blocker_network_cart]
+[scheduler_node-16] [INFO] [1796354201.058935166] [inspection_scheduler]: [scenario_blocked] - {"event": "blocked", "name": "network_cart", "sim_time": 28.9}
+[controller_server-7] [INFO] [1796354201.477786126] [controller_server]: Passing new path to controller.
+[planner_server-9] [WARN] [1796354202.494810344] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354202.494916632] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354202.494932244] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354202.532969994] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354202.978052717] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354202.978183012] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354202.978201801] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-11] [ERROR] [1796354203.057755410] [bt_navigator_navigate_to_pose_rclcpp_node]: Failed to get result for follow_path in node halt!
+[controller_server-7] [INFO] [1796354203.058646342] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796354203.060513087] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[bt_navigator-11] [WARN] [1796354203.063523777] [BehaviorTreeEngine]: Behavior Tree tick rate 50.00 was exceeded!
+[controller_server-7] [INFO] [1796354203.077357028] [controller_server]: Goal was canceled. Stopping the robot.
+[controller_server-7] [INFO] [1796354203.077472648] [controller_server]: [follow_path] [ActionServer] Client requested to cancel the goal. Cancelling.
+[planner_server-9] [WARN] [1796354203.987166818] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354203.987590955] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354203.987617336] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354204.024299474] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354204.979243009] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354204.979483173] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354204.979634535] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796354205.005843282] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796354205.006089862] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-10] [INFO] [1796354206.706668040] [behavior_server]: spin completed successfully
+[planner_server-9] [WARN] [1796354206.767655365] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354206.767820990] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354206.767848165] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354206.804552123] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354206.977338576] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354206.977497062] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354206.977525721] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796354207.005532935] [behavior_server]: Running wait
+[behavior_server-10] [INFO] [1796354212.208044275] [behavior_server]: wait completed successfully
+[planner_server-9] [WARN] [1796354212.267168474] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354212.267310669] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354212.267330412] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354212.304171837] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354212.977343215] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354212.977441851] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354212.977463606] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796354213.004880955] [behavior_server]: Running backup
+[behavior_server-10] [INFO] [1796354213.005138556] [behavior_server]: DriveOnHeading: no acceleration or deceleration limits set
+[behavior_server-10] [INFO] [1796354219.205795627] [behavior_server]: backup completed successfully
+[planner_server-9] [WARN] [1796354219.266642747] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354219.267932063] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354219.268011480] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354219.306238755] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354219.979016055] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354219.979104636] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354219.979121569] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796354220.004823884] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796354220.005974154] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354220.979206142] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354220.979294537] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354220.979312552] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354221.004199344] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354221.978150445] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354221.978232778] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354221.978281605] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796354222.005025831] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796354222.005285379] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-10] [INFO] [1796354223.707770677] [behavior_server]: spin completed successfully
+[planner_server-9] [WARN] [1796354223.767186048] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354223.767329868] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354223.767346622] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354223.804627763] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354223.978104998] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354223.978228473] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354223.978440270] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-11] [WARN] [1796354224.023989661] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-11] [ERROR] [1796354224.026637934] [bt_navigator]: Goal failed
+[scheduler_node-16] [INFO] [1796354224.031958835] [inspection_scheduler]: [retry] A nav status 6
+[bt_navigator-11] [INFO] [1796354226.060159317] [bt_navigator]: Begin navigating from current location (3.06, 4.20) to (3.68, 6.27)
+[scheduler_node-16] [INFO] [1796354226.060895719] [inspection_scheduler]: [send_goal] A priority=2.80 attempt=1
+[planner_server-9] [WARN] [1796354226.064904310] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354226.065047041] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354226.065082114] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354226.101234584] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354226.975787696] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354226.975883087] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354226.975900649] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796354227.002438297] [behavior_server]: Running wait
+[behavior_server-10] [INFO] [1796354232.203122505] [behavior_server]: wait completed successfully
+[planner_server-9] [WARN] [1796354232.263331620] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354232.263431666] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354232.263449027] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354232.301688198] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354232.987016886] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354232.987097882] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354232.987113644] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796354233.021761992] [behavior_server]: Running backup
+[behavior_server-10] [INFO] [1796354239.222269849] [behavior_server]: backup completed successfully
+[planner_server-9] [WARN] [1796354239.283024557] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354239.283104194] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354239.283117251] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354239.323715102] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354239.982669006] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354239.982747256] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354239.982762978] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796354240.021404891] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796354240.022274264] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354240.980285930] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354240.980378342] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354240.980395338] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354241.021947714] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354241.978429963] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354241.978517892] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354241.978535075] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796354242.001978545] [behavior_server]: Running spin
+[behavior_server-10] [INFO] [1796354242.002238327] [behavior_server]: Turning 1.57 for spin behavior.
+[behavior_server-10] [INFO] [1796354243.703576604] [behavior_server]: spin completed successfully
+[planner_server-9] [WARN] [1796354243.763599702] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354243.763706643] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354243.763734181] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354243.801808624] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354243.978688120] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354243.978780288] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354243.978797431] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796354244.001773645] [behavior_server]: Running wait
+[behavior_server-10] [INFO] [1796354249.102571004] [behavior_server]: wait completed successfully
+[planner_server-9] [WARN] [1796354249.162536258] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354249.162868374] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354249.162907217] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354249.201172679] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354249.985414956] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354249.985692870] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354249.985712012] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[behavior_server-10] [INFO] [1796354250.023039794] [behavior_server]: Running backup
+[behavior_server-10] [INFO] [1796354256.225299864] [behavior_server]: backup completed successfully
+[planner_server-9] [WARN] [1796354256.283079854] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354256.283227918] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354256.283248090] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354256.321559987] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354256.984727383] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354256.984846826] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354256.984864686] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-11] [WARN] [1796354257.041174383] [bt_navigator]: [navigate_to_pose] [ActionServer] Aborting handle.
+[bt_navigator-11] [ERROR] [1796354257.041722363] [bt_navigator]: Goal failed
+[scheduler_node-16] [INFO] [1796354257.044112682] [inspection_scheduler]: [retry] A nav status 6
+[bt_navigator-11] [INFO] [1796354259.082056527] [bt_navigator]: Begin navigating from current location (3.24, 4.51) to (3.68, 6.27)
+[scheduler_node-16] [INFO] [1796354259.083061210] [inspection_scheduler]: [send_goal] A priority=2.80 attempt=2
+[planner_server-9] [WARN] [1796354259.084686807] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354259.084783905] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354259.084799835] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354259.123023473] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354259.986736315] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354259.986843176] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354259.986862169] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[controller_server-7] [INFO] [1796354260.024613932] [local_costmap.local_costmap]: Received request to clear entirely the local_costmap
+[planner_server-9] [INFO] [1796354260.026668481] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[scenario_manager-17] [INFO] [1796354260.508558674] [scenario_manager]: clearing network_cart
+[scenario_manager-17] [INFO] [1796354260.842294052] [scenario_manager]: delete network_cart: Successfully deleted entity [blocker_network_cart]
+[scheduler_node-16] [INFO] [1796354260.846187550] [inspection_scheduler]: [scenario_cleared] - {"event": "cleared", "name": "network_cart", "sim_time": 87.2}
+[planner_server-9] [WARN] [1796354260.981524181] [planner_server]: GridBased: failed to create plan with tolerance 0.50.
+[planner_server-9] [WARN] [1796354260.981909125] [planner_server]: Planning algorithm GridBased failed to generate a valid path to (3.68, 6.27)
+[planner_server-9] [WARN] [1796354260.981941638] [planner_server]: [compute_path_to_pose] [ActionServer] Aborting handle.
+[planner_server-9] [INFO] [1796354261.003487233] [global_costmap.global_costmap]: Received request to clear entirely the global_costmap
+[planner_server-9] [WARN] [1796354261.977003293] [planner_server]: Planner loop missed its desired rate of 10.0000 Hz. Current loop rate is 1.0000 Hz
+[controller_server-7] [INFO] [1796354262.003705936] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796354263.104291240] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354264.204665551] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354265.204394655] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354266.204400502] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354267.304899564] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354268.304503938] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354269.404698583] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354270.404503530] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354271.504648667] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354272.504304159] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354273.604457168] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354273.617597568] [controller_server]: Reached the goal!
+[bt_navigator-11] [INFO] [1796354273.703224487] [bt_navigator]: Goal succeeded
+[scheduler_node-16] [INFO] [1796354273.711917754] [inspection_scheduler]: [at_station] A waiting for asset NET-R01
+[scheduler_node-16] [INFO] [1796354274.123169692] [inspection_scheduler]: [inspection_verified] A {"task_id": "A", "station": "Network rack", "expected_asset_id": "NET-R01", "observed_asset_id": "NET-R01", "attempt": 3, "status": "verified", "recorded_at": "2026-12-04T03:17:54+00:00", "sim_time": 100.0}
+[scheduler_node-16] [INFO] [1796354274.124262859] [inspection_scheduler]: [arrive] A task completed
+[scheduler_node-16] [INFO] [1796354274.399839506] [inspection_scheduler]: [send_goal] B priority=1.80 attempt=0
+[bt_navigator-11] [INFO] [1796354274.401750671] [bt_navigator]: Begin navigating from current location (3.64, 6.08) to (-2.60, 1.86)
+[controller_server-7] [INFO] [1796354274.445298089] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796354275.547244008] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354276.646512622] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354277.646727360] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354278.746315770] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354279.746211540] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354280.846387778] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354281.846605047] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354282.946258954] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354283.948006319] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354285.047148254] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354286.146112712] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354287.146626830] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354288.246272918] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354289.246572424] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354290.347333497] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354291.346450125] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354292.446353379] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354293.446180159] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354294.546958064] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354295.546698895] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354296.646465947] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354297.646552244] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354298.746282123] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354299.846056394] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354300.846478631] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354301.846577423] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354302.946432578] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354303.946494151] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354305.046568583] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354306.146386449] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354307.146464932] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354308.246108363] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354309.246522233] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354310.347010654] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354311.346483460] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354312.446411550] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354313.446533432] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354314.547800740] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354315.646987082] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354316.646077576] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354317.646523990] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354318.746533316] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354319.846111458] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354320.846040475] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354321.846649934] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354322.946533156] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354324.046657851] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354325.046064146] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354325.053021608] [controller_server]: Reached the goal!
+[bt_navigator-11] [INFO] [1796354325.142645647] [bt_navigator]: Goal succeeded
+[scheduler_node-16] [INFO] [1796354325.145262693] [inspection_scheduler]: [at_station] B waiting for asset PWR-C01
+[scheduler_node-16] [INFO] [1796354325.228254405] [inspection_scheduler]: [inspection_verified] B {"task_id": "B", "station": "Power cabinet", "expected_asset_id": "PWR-C01", "observed_asset_id": "PWR-C01", "attempt": 1, "status": "verified", "recorded_at": "2026-12-04T03:18:45+00:00", "sim_time": 149.8}
+[scheduler_node-16] [INFO] [1796354325.229129969] [inspection_scheduler]: [arrive] B task completed
+[bt_navigator-11] [INFO] [1796354325.396270158] [bt_navigator]: Begin navigating from current location (-2.60, 2.05) to (-4.40, 4.29)
+[scheduler_node-16] [INFO] [1796354325.396969081] [inspection_scheduler]: [send_goal] C priority=1.00 attempt=0
+[controller_server-7] [INFO] [1796354325.438331803] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796354326.539300479] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354327.539288458] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354328.639128922] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354329.638805701] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354330.638965211] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354331.739111073] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354332.739091455] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354333.839387157] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354334.938871515] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354335.939125182] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354337.039315337] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354338.039973041] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354339.139222111] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354340.139076904] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354341.239377858] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354342.239247464] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354343.339960918] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354344.339109115] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354345.338876590] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354346.438854917] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354347.438877729] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354347.445492756] [controller_server]: Reached the goal!
+[bt_navigator-11] [INFO] [1796354347.537224035] [bt_navigator]: Goal succeeded
+[scheduler_node-16] [INFO] [1796354347.540127909] [inspection_scheduler]: [at_station] C waiting for asset LAB-E01
+[scheduler_node-16] [INFO] [1796354347.838287608] [inspection_scheduler]: [inspection_verified] C {"task_id": "C", "station": "Electronics lab entrance", "expected_asset_id": "LAB-E01", "observed_asset_id": "LAB-E01", "attempt": 1, "status": "verified", "recorded_at": "2026-12-04T03:19:07+00:00", "sim_time": 171.8}
+[scheduler_node-16] [INFO] [1796354347.839216409] [inspection_scheduler]: [arrive] C task completed
+[bt_navigator-11] [INFO] [1796354347.987646765] [bt_navigator]: Begin navigating from current location (-4.26, 4.23) to (4.74, 4.29)
+[scheduler_node-16] [INFO] [1796354347.988003295] [inspection_scheduler]: [send_goal] D priority=0.80 attempt=0
+[controller_server-7] [INFO] [1796354348.030221405] [controller_server]: Received a goal, begin computing control effort.
+[controller_server-7] [INFO] [1796354349.130896252] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354350.231161203] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354351.232870937] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354352.330906613] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354353.331192544] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354354.431332729] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354355.431583203] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354356.530987069] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354357.530890865] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354358.631851612] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354359.631392670] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354360.731599866] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354361.730896173] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354362.831013287] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354363.830927661] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354364.930905553] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354365.931059150] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354367.031165750] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354368.031250114] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354369.131011323] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354370.131001535] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354371.231075436] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354372.231141042] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354373.331040018] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354374.332104602] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354375.431005474] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354376.431217902] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354377.530879553] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354378.532293462] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354379.631393062] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354380.630890837] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354381.730913687] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354382.730845331] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354383.830958519] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354384.830882618] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354385.931273375] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354387.031345204] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354388.030919639] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354389.130992780] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354390.130934309] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354391.231192681] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354392.230934735] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354393.331028361] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354394.331181099] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354395.431101661] [controller_server]: Passing new path to controller.
+[controller_server-7] [INFO] [1796354395.941534334] [controller_server]: Reached the goal!
+[bt_navigator-11] [INFO] [1796354396.008238282] [bt_navigator]: Goal succeeded
+[scheduler_node-16] [INFO] [1796354396.012183967] [inspection_scheduler]: [at_station] D waiting for asset ENV-S01
+[scheduler_node-16] [INFO] [1796354398.013936977] [inspection_scheduler]: [inspection_verified] D {"task_id": "D", "station": "Corridor environment monitor", "expected_asset_id": "ENV-S01", "observed_asset_id": "ENV-S01", "attempt": 1, "status": "verified", "recorded_at": "2026-12-04T03:19:58+00:00", "sim_time": 220.6}
+[scheduler_node-16] [INFO] [1796354398.016310961] [inspection_scheduler]: [arrive] D task completed
+[scheduler_node-16] [INFO] [1796354398.183994220] [inspection_scheduler]: [run_end] - {"strategy": "fixed", "switching": "none", "selection": "order", "completed": 4, "total": 4, "failed": [], "duration": 205.8, "distance": 26.6, "switches": 0, "recovered": 0, "blocked_events": 0, "log": "/home/chenjiaxin/ros2-inspection-robot/results/lab_experiments/fixed_maintenance/run_fixed_20261204_111608.csv", "inspection_checks": [{"task_id": "A", "station": "Network rack", "expected_asset_id": "NET-R01", "observed_asset_id": "NET-R01", "attempt": 3, "status": "verified", "recorded_at": "2026-12-04T03:17:54+00:00", "sim_time": 100.0}, {"task_id": "B", "station": "Power cabinet", "expected_asset_id": "PWR-C01", "observed_asset_id": "PWR-C01", "attempt": 1, "status": "verified", "recorded_at": "2026-12-04T03:18:45+00:00", "sim_time": 149.8}, {"task_id": "C", "station": "Electronics lab entrance", "expected_asset_id": "LAB-E01", "observed_asset_id": "LAB-E01", "attempt": 1, "status": "verified", "recorded_at": "2026-12-04T03:19:07+00:00", "sim_time": 171.8}, {"task_id": "D", "station": "Corridor environment monitor", "expected_asset_id": "ENV-S01", "observed_asset_id": "ENV-S01", "attempt": 1, "status": "verified", "recorded_at": "2026-12-04T03:19:58+00:00", "sim_time": 220.6}]}
+[scheduler_node-16] [INFO] [1796354398.186998142] [inspection_scheduler]: run finished: {'strategy': 'fixed', 'switching': 'none', 'selection': 'order', 'completed': 4, 'total': 4, 'failed': [], 'duration': 205.8, 'distance': 26.6, 'switches': 0, 'recovered': 0, 'blocked_events': 0, 'log': '/home/chenjiaxin/ros2-inspection-robot/results/lab_experiments/fixed_maintenance/run_fixed_20261204_111608.csv', 'inspection_checks': [{'task_id': 'A', 'station': 'Network rack', 'expected_asset_id': 'NET-R01', 'observed_asset_id': 'NET-R01', 'attempt': 3, 'status': 'verified', 'recorded_at': '2026-12-04T03:17:54+00:00', 'sim_time': 100.0}, {'task_id': 'B', 'station': 'Power cabinet', 'expected_asset_id': 'PWR-C01', 'observed_asset_id': 'PWR-C01', 'attempt': 1, 'status': 'verified', 'recorded_at': '2026-12-04T03:18:45+00:00', 'sim_time': 149.8}, {'task_id': 'C', 'station': 'Electronics lab entrance', 'expected_asset_id': 'LAB-E01', 'observed_asset_id': 'LAB-E01', 'attempt': 1, 'status': 'verified', 'recorded_at': '2026-12-04T03:19:07+00:00', 'sim_time': 171.8}, {'task_id': 'D', 'station': 'Corridor environment monitor', 'expected_asset_id': 'ENV-S01', 'observed_asset_id': 'ENV-S01', 'attempt': 1, 'status': 'verified', 'recorded_at': '2026-12-04T03:19:58+00:00', 'sim_time': 220.6}]}
+Killed

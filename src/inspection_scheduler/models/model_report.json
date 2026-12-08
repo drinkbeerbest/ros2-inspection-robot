@@ -1,5 +1,5 @@
 {
-  "samples": 120,
+  "samples": 20,
   "label": "travel_time_per_meter",
   "features": [
     "euclid",
@@ -13,24 +13,24 @@
   ],
   "cv": {
     "ridge": {
-      "mae": 0.05012854942462297,
-      "rmse": 0.06356706399382615,
-      "r2": 0.9935242280546284,
-      "rank_accuracy": 0.9939367051168293
+      "mae": 1.124979994100104,
+      "rmse": 1.4106017506380195,
+      "r2": 0.3082548863940423,
+      "rank_accuracy": 0.6956521739130435
     },
     "tree": {
-      "mae": 0.26368584712833615,
-      "rmse": 0.33777226335310684,
-      "r2": 0.8171583178483377,
-      "rank_accuracy": 0.8748890860692103
+      "mae": 0.8883374501420368,
+      "rmse": 1.1779775131569712,
+      "r2": 0.5175955967262328,
+      "rank_accuracy": 0.717391304347826
     },
     "forest": {
-      "mae": 0.15312463451307037,
-      "rmse": 0.2179925204431986,
-      "r2": 0.9238428951659621,
-      "rank_accuracy": 0.9492753623188406
+      "mae": 0.9857514309011262,
+      "rmse": 1.3672733283085536,
+      "r2": 0.35009788987048773,
+      "rank_accuracy": 0.6902173913043478
     }
   },
-  "selected": "ridge",
-  "source_csv": "/home/fyx/\u684c\u9762/\u673a\u5668\u4eba\u5927\u4f5c\u4e1a/src/inspection_scheduler/models/proxy_dataset.csv"
+  "selected": "tree",
+  "source_csv": "/home/chenjiaxin/ros2-inspection-robot/results/dataset/lab_nav_dataset.csv"
 }
