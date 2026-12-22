@@ -16,6 +16,7 @@ from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
 from std_msgs.msg import ColorRGBA, String
+from std_srvs.srv import Empty
 
 from inspection_interfaces.msg import TaskEvaluation, TaskState
 from visualization_msgs.msg import Marker, MarkerArray
@@ -82,6 +83,10 @@ class InspectionScheduler(Node):
             'start_delay', 3.0).value)
         self.scan_timeout = float(self.declare_parameter(
             'scan_timeout', 1.5).value)
+        self.recovery_rounds = int(self.declare_parameter(
+            'recovery_rounds', 1).value)
+        self.recovery_cooldown = float(self.declare_parameter(
+            'recovery_cooldown', 60.0).value)
 
         weights = options.get('weights', {})
         self.w_priority = float(self.declare_parameter(
@@ -170,6 +175,12 @@ class InspectionScheduler(Node):
 
         self.action_client = ActionClient(
             self, NavigateToPose, 'navigate_to_pose')
+        self.reinit_client = self.create_client(
+            Empty, '/reinitialize_global_localization')
+        self.clear_global_client = self.create_client(
+            Empty, '/global_costmap/clear_entirely_global_costmap')
+        self.clear_local_client = self.create_client(
+            Empty, '/local_costmap/clear_entirely_local_costmap')
 
         self.amcl_pose = None
         self.odom_pose = None
@@ -195,6 +206,9 @@ class InspectionScheduler(Node):
         self.started = False
         self.last_scan_time = None
         self.sensor_hold = False
+        self.localization_hold = False
+        self.pose_ok_since = None
+        self.last_reinit = 0.0
 
         self.timer = self.create_timer(0.25, self.control_loop)
         self.marker_timer = self.create_timer(1.0, self.publish_markers)
@@ -240,6 +254,51 @@ class InspectionScheduler(Node):
         self.goal_handle = None
         self.latest_state = None
         self.check_started_ns = None
+
+    def amcl_blocked(self):
+        if self.geometry is None or self.amcl_pose is None:
+            return False
+        if self.now_seconds() - self.amcl_time >= 3.0:
+            return False
+        row, col = self.geometry.to_pixel(self.amcl_pose[0], self.amcl_pose[1])
+        if not self.geometry.inside(row, col):
+            return True
+        return bool(self.geometry.occupied[row, col])
+
+    def enter_localization_hold(self, now):
+        self.localization_hold = True
+        self.pose_ok_since = None
+        self.last_reinit = 0.0
+        task = self.active_task
+        if self.goal_handle is not None:
+            self.goal_handle.cancel_goal_async()
+        note = f'amcl=({self.amcl_pose[0]:.2f}, {self.amcl_pose[1]:.2f})'
+        if task is not None:
+            task.state = 'pending'
+            self.log_event(task, 'localization_lost', note)
+        else:
+            self.log_event(None, 'localization_lost', note)
+        self.active_task = None
+        self.goal_handle = None
+        self.latest_state = None
+        self.check_started_ns = None
+
+    def clear_costmaps(self):
+        request = Empty.Request()
+        for client in (self.clear_global_client, self.clear_local_client):
+            if client.service_is_ready():
+                client.call_async(request)
+
+    def retire_task(self, task, reason):
+        if task.recoveries < self.recovery_rounds:
+            task.recoveries += 1
+            task.state = 'deferred'
+            task.attempts = 0
+            task.defer_until = self.now_seconds() + self.recovery_cooldown
+            self.log_event(task, 'recover_scheduled', reason)
+        else:
+            task.state = 'failed'
+            self.log_event(task, 'fail', reason)
 
     @property
     def current_pose(self):
@@ -352,7 +411,8 @@ class InspectionScheduler(Node):
         state = self.latest_state if now - self.latest_state_time < 1.5 else None
         rgb = self.indicator.color(
             now, state, self.active_task, self.check_started_ns is not None,
-            self.finished, all(t.state == 'done' for t in self.tasks), self.sensor_hold)
+            self.finished, all(t.state == 'done' for t in self.tasks),
+            self.sensor_hold or self.localization_hold)
         color = ColorRGBA(r=rgb[0], g=rgb[1], b=rgb[2], a=1.0)
         self.led_pub.publish(color)
         ring = Marker()
@@ -438,6 +498,29 @@ class InspectionScheduler(Node):
         if not self.scan_fresh(now):
             self.enter_sensor_hold(now)
             return
+
+        if self.localization_hold:
+            if self.amcl_blocked():
+                self.pose_ok_since = None
+                if now - self.last_reinit > 5.0:
+                    self.last_reinit = now
+                    if self.reinit_client.service_is_ready():
+                        self.reinit_client.call_async(Empty.Request())
+            else:
+                if self.pose_ok_since is None:
+                    self.pose_ok_since = now
+                elif now - self.pose_ok_since > 1.0:
+                    self.localization_hold = False
+                    self.log_event(None, 'localization_recovered',
+                                   'amcl back in free space')
+                    self.retry_after = now + 1.0
+            return
+        if self.amcl_blocked():
+            pending_left = any(task.state in ('pending', 'deferred')
+                               for task in self.tasks)
+            if self.active_task is not None or pending_left:
+                self.enter_localization_hold(now)
+                return
 
         if self.active_task is None:
             if now < self.retry_after:
@@ -627,21 +710,21 @@ class InspectionScheduler(Node):
         task.defer_until = self.now_seconds() + self.defer_cooldown
         self.log_event(task, 'suspend', reason)
         if task.attempts > self.max_attempts:
-            task.state = 'failed'
-            self.log_event(task, 'fail', 'suspended too many times')
+            self.retire_task(task, 'suspended too many times')
         self.active_task = None
         self.goal_handle = None
         self.latest_state = None
         self.retry_after = self.now_seconds() + 1.5
 
     def fail_or_retry(self, task, reason):
+        if 'nav status' in reason:
+            self.clear_costmaps()
         task.attempts += 1
         if task.attempts <= self.max_attempts:
             task.state = 'deferred' if self.switching != 'none' else 'pending'
             self.log_event(task, 'retry', reason)
         else:
-            task.state = 'failed'
-            self.log_event(task, 'fail', reason)
+            self.retire_task(task, reason)
         self.retry_after = self.now_seconds() + 2.0
         self.active_task = None
         self.goal_handle = None

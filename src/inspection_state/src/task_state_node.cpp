@@ -123,6 +123,11 @@ private:
   {
     goal_ = msg->pose;
     has_goal_ = true;
+    initial_distance_ = -1.0;
+    blocked_time_ = 0.0;
+    stall_time_ = 0.0;
+    goal_start_ = now();
+    distance_history_.clear();
   }
 
   geometry_msgs::msg::Pose currentPose()

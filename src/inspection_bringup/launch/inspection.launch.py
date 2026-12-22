@@ -71,6 +71,8 @@ def generate_launch_description():
             'timeout_switch': 8.0,
             'adaptive_base': 4.0,
             'defer_cooldown': LaunchConfiguration('defer_cooldown'),
+            'recovery_rounds': 1,
+            'recovery_cooldown': 60.0,
             'max_attempts': 2,
             'start_delay': 15.0,
             'use_sim_time': True}])

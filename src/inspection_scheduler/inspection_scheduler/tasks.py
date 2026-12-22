@@ -25,6 +25,7 @@ class InspectionTask:
         self.last_score = None
         self.last_passability = None
         self.defer_until = 0.0
+        self.recoveries = 0
 
 
 def load_task_config(path):
