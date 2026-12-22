@@ -15,11 +15,12 @@ from rclpy.action import ActionClient
 from rclpy.node import Node
 from rclpy.qos import qos_profile_sensor_data
 from sensor_msgs.msg import LaserScan
-from std_msgs.msg import String
+from std_msgs.msg import ColorRGBA, String
 
 from inspection_interfaces.msg import TaskEvaluation, TaskState
 from visualization_msgs.msg import Marker, MarkerArray
 
+from inspection_scheduler.indicator import Indicator
 from inspection_scheduler.map_features import MapGeometry
 from inspection_scheduler.model import CostModel
 from inspection_scheduler.tasks import load_task_config
@@ -156,6 +157,9 @@ class InspectionScheduler(Node):
             from pyzbar.pyzbar import ZBarSymbol, decode
             from sensor_msgs.msg import Image
 
+            self.led_pub = self.create_publisher(ColorRGBA, '/inspection/led', 1)
+            self.indicator = Indicator()
+            self.led_timer = self.create_timer(0.2, self.publish_led)
             self.bridge = CvBridge()
             self.decode_qr = partial(decode, symbols=[ZBarSymbol.QRCODE])
             image_topic = str(self.declare_parameter(
@@ -338,8 +342,30 @@ class InspectionScheduler(Node):
         message = String()
         message.data = json.dumps(payload)
         self.event_pub.publish(message)
+        if self.requires_inspection:
+            self.indicator.event(event, self.now_seconds())
         self.get_logger().info(
             f'[{event}] {task.task_id if task else "-"} {note}')
+
+    def publish_led(self):
+        now = self.now_seconds()
+        state = self.latest_state if now - self.latest_state_time < 1.5 else None
+        rgb = self.indicator.color(
+            now, state, self.active_task, self.check_started_ns is not None,
+            self.finished, all(t.state == 'done' for t in self.tasks), self.sensor_hold)
+        color = ColorRGBA(r=rgb[0], g=rgb[1], b=rgb[2], a=1.0)
+        self.led_pub.publish(color)
+        ring = Marker()
+        ring.header.frame_id = 'base_link'
+        ring.frame_locked = True
+        ring.ns = 'chassis_led'
+        ring.type = Marker.CYLINDER
+        ring.pose.orientation.w = 1.0
+        ring.pose.position.z = 0.124
+        ring.scale.x = ring.scale.y = 0.442
+        ring.scale.z = 0.012
+        ring.color = color
+        self.marker_pub.publish(MarkerArray(markers=[ring]))
 
     def publish_markers(self):
         markers = MarkerArray()
@@ -697,7 +723,7 @@ def main():
         pass
     finally:
         node.destroy_node()
-        rclpy.shutdown()
+        rclpy.try_shutdown()
 
 
 if __name__ == '__main__':

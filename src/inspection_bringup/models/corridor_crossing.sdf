@@ -1,32 +1,60 @@
-<?xml version="1.0"?>
+<?xml version='1.0' encoding='utf-8'?>
 <sdf version="1.6">
   <model name="corridor_crossing">
     <static>true</static>
     <link name="pedestrian">
       <collision name="occupied_space">
         <pose>0 0 0.78 0 0 0</pose>
-        <geometry><cylinder><radius>0.23</radius><length>1.50</length></cylinder></geometry>
+        <geometry>
+          <cylinder>
+            <radius>0.23</radius>
+            <length>1.50</length>
+          </cylinder>
+        </geometry>
       </collision>
-      <visual name="vest">
-        <pose>0 0 1.08 0 0 0</pose>
-        <geometry><box><size>0.41 0.27 0.55</size></box></geometry>
-        <material><ambient>0.93 0.58 0.17 1</ambient><diffuse>0.93 0.58 0.17 1</diffuse></material>
+      <visual name="technician">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://lab_assets/technician.dae</uri>
+          </mesh>
+        </geometry>
       </visual>
-      <visual name="head">
-        <pose>0 0 1.54 0 0 0</pose>
-        <geometry><sphere><radius>0.135</radius></sphere></geometry>
-        <material><ambient>0.65 0.47 0.32 1</ambient><diffuse>0.65 0.47 0.32 1</diffuse></material>
+      <visual name="arm_left">
+        <pose>-0.219 0 1.25 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://lab_assets/arm_left.dae</uri>
+          </mesh>
+        </geometry>
       </visual>
-      <visual name="left_leg">
-        <pose>-0.10 0 0.43 0 0 0</pose>
-        <geometry><box><size>0.14 0.16 0.80</size></box></geometry>
-        <material><ambient>0.18 0.28 0.36 1</ambient><diffuse>0.18 0.28 0.36 1</diffuse></material>
+      <visual name="leg_left">
+        <pose>-0.097 0 0.844 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://lab_assets/leg_left.dae</uri>
+          </mesh>
+        </geometry>
       </visual>
-      <visual name="right_leg">
-        <pose>0.10 0 0.43 0 0 0</pose>
-        <geometry><box><size>0.14 0.16 0.80</size></box></geometry>
-        <material><ambient>0.18 0.28 0.36 1</ambient><diffuse>0.18 0.28 0.36 1</diffuse></material>
+      <visual name="arm_right">
+        <pose>0.219 0 1.25 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://lab_assets/arm_right.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+      <visual name="leg_right">
+        <pose>0.097 0 0.844 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://lab_assets/leg_right.dae</uri>
+          </mesh>
+        </geometry>
       </visual>
     </link>
+    <plugin name="stride" filename="libinspection_visuals.so">
+      <walking>true</walking>
+    </plugin>
   </model>
 </sdf>

@@ -2,6 +2,10 @@
 
 面向高校实验楼与设备机房等动态室内场景的 ROS2 自主巡检机器人系统：集成 **SLAM 在线建图、Nav2 自主定位与导航、C++ 任务级受阻状态感知、Python 学习型自适应任务调度** 以及 **前置相机设备二维码视觉核验闭环**。面对走廊行人短时穿行时保持等待不误切换；面对维修推车长时封堵机房门洞时主动暂缓当前目标、先完成其他站点，待通道恢复后自动重访并标记 `recovered`。
 
+[虚拟机运行建议、模型说明与实测记录](docs/建模与验收.md)
+
+![实验楼走廊中的巡检机器人，绿色灯带表示任务进行中](docs/models/robot.jpg)
+
 ## 核心功能与亮点
 
 - **真实感实验楼多房间仿真**：包含网络机房、配电间、电子实验室、设备维修间与公共走廊，内置设备模型、站位标识与四个资产二维码（`NET-R01`、`PWR-C01`、`LAB-E01`、`ENV-S01`）。详细验收说明见 [实验楼设备巡检](docs/实验楼设备巡检.md)。
@@ -34,12 +38,12 @@ slam_toolbox ──/map──► map_server ──► Nav2 (AMCL / NavFn / DWB)
 | `inspection_interfaces` | ROS2 IDL | 自定义消息 `TaskState`、`TaskEvaluation` |
 | `inspection_state` | C++17 | 任务级受阻状态感知与障碍位置估计节点 |
 | `inspection_scheduler` | Python 3 | 多策略调度、二维码核验、动态障碍管理、真实数据采样与模型训练 |
-| `inspection_bringup` | Launch / URDF / SDF | 实验楼仿真世界、轻量化机器人与相机模型、地图、Nav2/SLAM/RViz 配置 |
+| `inspection_bringup` | C++ / Launch / URDF / SDF | 实验楼仿真世界、轻量化机器人与相机模型、地图、Nav2/SLAM/RViz 配置 |
 
 ## 环境依赖
 
 - Ubuntu 22.04 LTS + ROS2 Humble + Gazebo Classic 11
-- ROS2 依赖：`ros-humble-gazebo-ros-pkgs`、`ros-humble-navigation2`、`ros-humble-nav2-bringup`、`ros-humble-slam-toolbox`、`ros-humble-xacro`、`ros-humble-robot-state-publisher`、`ros-humble-cv-bridge`
+- ROS2 依赖：`ros-humble-gazebo-ros-pkgs`、`ros-humble-gazebo-dev`、`libgazebo-dev`、`ros-humble-navigation2`、`ros-humble-nav2-bringup`、`ros-humble-slam-toolbox`、`ros-humble-xacro`、`ros-humble-robot-state-publisher`、`ros-humble-cv-bridge`
 - Python 依赖：`python3-pyzbar`、`python3-numpy`、`python3-scipy`、`python3-pil`、`python3-yaml`、`python3-matplotlib`（无头批跑建议安装 `xvfb`）
 - 底盘网格资源：`wpr_simulation2`（位于 `~/ros2_ws/src/wpr_simulation2` 并已完成编译）
 
@@ -54,13 +58,26 @@ colcon build --base-paths src --symlink-install
 source install/setup.bash
 ```
 
-一键启动第二版实验楼演示（默认 `maintenance` 维修封堵场景 + `learned` 学习自适应策略，打开 Gazebo 与含相机画面的 RViz）：
+默认使用标准模型、维修封堵场景和学习型策略。以下命令会同时打开 Gazebo 与 RViz。
 
 ```bash
 bash scripts/start_demo.sh
 ```
 
-切换场景或策略：
+在 4 vCPU、约 12 GB 内存、128 MB VMSVGA 的 VirtualBox 上，建议先只打开一个窗口。同一时刻运行一条启动命令。
+
+```bash
+# 看三维外观，使用标准模型
+bash scripts/start_demo.sh quality:=standard gui:=true rviz:=false
+
+# 看地图和前置相机，使用轻量模型
+bash scripts/start_demo.sh quality:=lite gui:=false rviz:=true
+
+# 在加载了 ROS 工作空间的另一个终端测量仿真速度及传感器频率
+python3 scripts/check_sim_rate.py
+```
+
+也可以单独指定场景和策略。
 
 ```bash
 bash scripts/start_demo.sh scenario:=clear strategy:=fixed
@@ -80,7 +97,9 @@ ros2 launch inspection_bringup slam.launch.py
 bash scripts/stop_all.sh
 ```
 
-## 实验楼多策略对比结果（真实模型实测）
+## 实验楼多策略对比结果（历史实验）
+
+下表保留结题报告的实验数据。新模型的回归结果见[建模与验收](docs/建模与验收.md)。
 
 | 场景 | 策略 | 核验完成 | 总耗时 (s) | 行驶里程 (m) | 切换 / 恢复 | 关键表现 |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -103,4 +122,5 @@ bash scripts/stop_all.sh
 
 - [结题报告](docs/结题报告.md)
 - [复现手册](docs/复现手册.md)
+- [虚拟机建模与验证](docs/建模与验收.md)
 - [实验楼设备巡检验收说明](docs/实验楼设备巡检.md)

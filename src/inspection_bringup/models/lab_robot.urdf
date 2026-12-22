@@ -2,27 +2,36 @@
 <robot name="lab_robot_additions">
   <link name="lab_shell">
     <visual>
-      <origin xyz="0 0 0.10"/>
-      <geometry><cylinder radius="0.226" length="0.16"/></geometry>
-      <material name="teal"><color rgba="0.05 0.48 0.52 1"/></material>
+      <geometry><mesh filename="package://inspection_bringup/models/lab_assets/inspector.dae"/></geometry>
     </visual>
-    <visual>
-      <origin xyz="0 0 0.41"/>
-      <geometry><box size="0.075 0.075 0.49"/></geometry>
-      <material name="grey"><color rgba="0.22 0.25 0.29 1"/></material>
+    <collision>
+      <origin xyz="-0.01 0 0.438"/>
+      <geometry><box size="0.096 0.096 0.426"/></geometry>
+    </collision>
+    <collision>
+      <origin xyz="0.052 0 0.688"/>
+      <geometry><box size="0.156 0.166 0.102"/></geometry>
+    </collision>
+  </link>
+  <link name="status_led">
+    <visual name="status_led">
+      <origin xyz="0 0 0.124"/>
+      <geometry><cylinder radius="0.22" length="0.012"/></geometry>
+      <material name="led_white"><color rgba="1 1 1 1"/></material>
     </visual>
   </link>
+  <joint name="status_led_joint" type="fixed">
+    <parent link="base_link"/>
+    <child link="status_led"/>
+  </joint>
+  <gazebo>
+    <plugin name="inspection_led" filename="libinspection_visuals.so"/>
+  </gazebo>
   <joint name="lab_shell_joint" type="fixed">
     <parent link="base_link"/>
     <child link="lab_shell"/>
   </joint>
-  <link name="inspection_camera_link">
-    <visual>
-      <origin xyz="-0.055 0 0"/>
-      <geometry><box size="0.11 0.16 0.09"/></geometry>
-      <material name="camera"><color rgba="0.10 0.14 0.17 1"/></material>
-    </visual>
-  </link>
+  <link name="inspection_camera_link"/>
   <joint name="inspection_camera_joint" type="fixed">
     <parent link="base_link"/>
     <child link="inspection_camera_link"/>
@@ -34,7 +43,6 @@
     <child link="inspection_camera_optical_frame"/>
     <origin rpy="-1.570796 0 -1.570796"/>
   </joint>
-  <gazebo reference="lab_shell"><material>Gazebo/Turquoise</material></gazebo>
   <gazebo reference="inspection_camera_link">
     <sensor name="inspection_camera" type="camera">
       <always_on>true</always_on>

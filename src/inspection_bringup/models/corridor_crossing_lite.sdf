@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <model name="corridor_crossing">
+    <static>true</static>
+    <link name="pedestrian">
+      <collision name="occupied_space">
+        <pose>0 0 0.78 0 0 0</pose>
+        <geometry>
+          <cylinder>
+            <radius>0.23</radius>
+            <length>1.50</length>
+          </cylinder>
+        </geometry>
+      </collision>
+      <visual name="technician">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://lab_assets/technician_lite.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>

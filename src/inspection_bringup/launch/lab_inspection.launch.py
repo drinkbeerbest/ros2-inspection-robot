@@ -2,7 +2,7 @@ import os
 
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
-from launch.actions import AppendEnvironmentVariable, DeclareLaunchArgument
+from launch.actions import DeclareLaunchArgument
 from launch.actions import IncludeLaunchDescription, OpaqueFunction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
 from launch.substitutions import LaunchConfiguration
@@ -18,6 +18,7 @@ SCENARIOS = {
 
 def start_inspection(context, bringup):
     task, blocker, distance, duration = SCENARIOS[LaunchConfiguration('scenario').perform(context)]
+    suffix = '_lite' if LaunchConfiguration('quality').perform(context) == 'lite' else ''
     parameters = RewrittenYaml(
         source_file=os.path.join(bringup, 'config', 'nav2_params.yaml'),
         param_rewrites={
@@ -30,10 +31,10 @@ def start_inspection(context, bringup):
     return [IncludeLaunchDescription(
         PythonLaunchDescriptionSource(os.path.join(bringup, 'launch', 'inspection.launch.py')),
         launch_arguments={
-            'world': os.path.join(bringup, 'worlds', 'lab_inspection.world'),
+            'world': os.path.join(bringup, 'worlds', f'lab_inspection{suffix}.world'),
             'map': os.path.join(bringup, 'maps', 'lab_inspection.yaml'),
             'task_config': os.path.join(bringup, 'config', 'lab_tasks.yaml'),
-            'blocker_config': os.path.join(bringup, 'config', 'lab_blockers.yaml'),
+            'blocker_config': os.path.join(bringup, 'config', f'lab_blockers{suffix}.yaml'),
             'params_file': parameters,
             'lab_robot': 'true',
             'strategy': LaunchConfiguration('strategy'),
@@ -53,6 +54,7 @@ def start_inspection(context, bringup):
 def generate_launch_description():
     bringup = get_package_share_directory('inspection_bringup')
     return LaunchDescription([
+        DeclareLaunchArgument('quality', default_value='standard', choices=['lite', 'standard']),
         DeclareLaunchArgument('scenario', default_value='maintenance', choices=list(SCENARIOS)),
         DeclareLaunchArgument('strategy', default_value='learned', choices=['fixed', 'rule', 'learned']),
         DeclareLaunchArgument('switching', default_value=''),
@@ -60,6 +62,5 @@ def generate_launch_description():
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('log_dir', default_value='/tmp/lab_inspection'),
-        AppendEnvironmentVariable('GAZEBO_MODEL_PATH', os.path.join(bringup, 'models')),
         OpaqueFunction(function=start_inspection, args=[bringup]),
     ])

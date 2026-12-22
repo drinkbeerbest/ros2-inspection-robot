@@ -1,0 +1,24 @@
+<?xml version='1.0' encoding='utf-8'?>
+<sdf version="1.6">
+  <model name="network_cart">
+    <static>true</static>
+    <link name="cart">
+      <collision name="occupied_space">
+        <pose>0 0 0.28 0 0 0</pose>
+        <geometry>
+          <box>
+            <size>1.32 0.58 0.34</size>
+          </box>
+        </geometry>
+      </collision>
+      <visual name="trolley">
+        <pose>0 0 0 0 0 0</pose>
+        <geometry>
+          <mesh>
+            <uri>model://lab_assets/trolley_lite.dae</uri>
+          </mesh>
+        </geometry>
+      </visual>
+    </link>
+  </model>
+</sdf>
