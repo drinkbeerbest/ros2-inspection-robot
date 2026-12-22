@@ -15,11 +15,11 @@ SCENARIOS = {
         'task': 'A', 'blocker': 'network_cart', 'near': '1.65', 'clear_after': '58.0',
     },
     'crossing': {
-        'task': 'A', 'blocker': 'corridor_crossing', 'near': '1.14', 'clear_after': '4.0',
+        'task': 'A', 'blocker': 'corridor_crossing', 'near': '1.8', 'clear_after': '4.0',
     },
     'demo': {
         'task': 'A', 'blocker': 'network_cart', 'near': '1.65', 'clear_after': '58.0',
-        'second_task': 'A', 'second_blocker': 'corridor_crossing', 'second_near': '1.10',
+        'second_task': 'A', 'second_blocker': 'corridor_crossing', 'second_near': '1.8',
         'second_clear_after': '4.0',
     },
 }

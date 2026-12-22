@@ -5,7 +5,7 @@ import os
 import numpy as np
 import yaml
 from PIL import Image
-from scipy.ndimage import distance_transform_edt
+from scipy.ndimage import distance_transform_edt, label
 
 FEATURE_NAMES = [
     'euclid',
@@ -34,6 +34,7 @@ class MapGeometry:
         self.origin_y = float(meta['origin'][1])
         self.occupied = image < 100
         self.free_mask = image > 230
+        self.components, _ = label(self.free_mask)
         self.clearance = distance_transform_edt(~self.occupied) * self.resolution
         self.min_clearance = robot_radius + safety_margin
         self.passable = self.free_mask & (self.clearance >= self.min_clearance)
@@ -51,6 +52,12 @@ class MapGeometry:
 
     def inside(self, row, col):
         return 0 <= row < self.height and 0 <= col < self.width
+
+    def free_component(self, point):
+        row, col = self.to_pixel(point[0], point[1])
+        if not self.inside(row, col) or not self.free_mask[row, col]:
+            return 0
+        return int(self.components[row, col])
 
     def nearest_passable(self, row, col, radius=12):
         if self.inside(row, col) and self.passable[row, col]:

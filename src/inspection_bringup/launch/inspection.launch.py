@@ -75,9 +75,9 @@ def generate_launch_description():
             'timeout_switch': 8.0,
             'adaptive_base': 4.0,
             'defer_cooldown': LaunchConfiguration('defer_cooldown'),
-            'recovery_rounds': 1,
-            'recovery_cooldown': 60.0,
-            'max_attempts': 2,
+            'recovery_rounds': 3,
+            'recovery_cooldown': 15.0,
+            'max_attempts': 5,
             'start_delay': 15.0,
             'use_sim_time': True}])
 
@@ -116,7 +116,7 @@ def generate_launch_description():
             'task_config',
             default_value=os.path.join(bringup_dir, 'config', 'inspection_tasks.yaml')),
         DeclareLaunchArgument('lab_robot', default_value='false'),
-        DeclareLaunchArgument('defer_cooldown', default_value='45.0'),
+        DeclareLaunchArgument('defer_cooldown', default_value='12.0'),
         DeclareLaunchArgument('gui', default_value='true'),
         DeclareLaunchArgument('rviz', default_value='true'),
         DeclareLaunchArgument('log_dir', default_value='/tmp/inspection_logs'),

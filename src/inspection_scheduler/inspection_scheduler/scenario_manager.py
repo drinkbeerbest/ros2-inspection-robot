@@ -11,8 +11,8 @@ from std_msgs.msg import String
 
 
 BLOCKERS = {
-    'door_a': ((8.0, 3.0, 0.55), (0.5, 1.7, 1.1)),
-    'door_b': ((-8.0, -3.0, 0.55), (0.5, 1.7, 1.1)),
+    'door_a': ((3.675, 5.40, 0.55), (1.7, 0.5, 1.1)),
+    'door_b': ((-2.60, 3.00, 0.55), (1.7, 0.5, 1.1)),
     'door_c': ((0.0, 6.0, 0.55), (1.7, 0.5, 1.1)),
     'door_d': ((0.0, -6.0, 0.55), (1.7, 0.5, 1.1)),
     'corridor_top': ((5.6, 3.0, 0.35), (0.7, 0.7, 0.7)),
@@ -139,6 +139,9 @@ class ScenarioManager(Node):
                     self.armed_at = None
                     return
                 position = model['position'] if model is not None else legacy[0]
+                if model is not None and 'destination' in model:
+                    position = [(a + b) / 2.0
+                                for a, b in zip(position, model['destination'])]
                 nearby = (self.robot_position is not None
                           and math.dist(self.robot_position, position[:2]) <= self.auto_block_near)
             else:
@@ -155,6 +158,9 @@ class ScenarioManager(Node):
                     self.secondary_armed_at = None
                 else:
                     position = model['position'] if model is not None else legacy[0]
+                    if model is not None and 'destination' in model:
+                        position = [(a + b) / 2.0
+                                    for a, b in zip(position, model['destination'])]
                     nearby = (self.robot_position is not None
                               and math.dist(self.robot_position, position[:2]) <= self.auto_block2_near)
             else:

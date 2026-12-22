@@ -76,17 +76,17 @@ class InspectionScheduler(Node):
         self.adaptive_base = float(self.declare_parameter(
             'adaptive_base', 6.0).value)
         self.defer_cooldown = float(self.declare_parameter(
-            'defer_cooldown', 45.0).value)
+            'defer_cooldown', 12.0).value)
         self.max_attempts = int(self.declare_parameter(
-            'max_attempts', 2).value)
+            'max_attempts', 5).value)
         self.start_delay = float(self.declare_parameter(
             'start_delay', 3.0).value)
         self.scan_timeout = float(self.declare_parameter(
             'scan_timeout', 1.5).value)
         self.recovery_rounds = int(self.declare_parameter(
-            'recovery_rounds', 1).value)
+            'recovery_rounds', 3).value)
         self.recovery_cooldown = float(self.declare_parameter(
-            'recovery_cooldown', 60.0).value)
+            'recovery_cooldown', 15.0).value)
 
         weights = options.get('weights', {})
         self.w_priority = float(self.declare_parameter(
@@ -99,9 +99,15 @@ class InspectionScheduler(Node):
             'deferred_penalty', weights.get('deferred', 0.35)).value)
 
         self.geometry = None
+        self.task_component = 0
         if self.map_yaml and os.path.exists(self.map_yaml):
             try:
                 self.geometry = MapGeometry(self.map_yaml)
+                components = {self.geometry.free_component(task.position)
+                              for task in self.tasks}
+                components.discard(0)
+                if len(components) == 1:
+                    self.task_component = components.pop()
             except Exception as error:
                 self.get_logger().warn(f'map load failed: {error}')
 
@@ -132,6 +138,8 @@ class InspectionScheduler(Node):
 
         self.state_pub = self.create_publisher(
             PoseStamped, '/inspection/current_task', 10)
+        self.initial_pose_pub = self.create_publisher(
+            PoseWithCovarianceStamped, '/initialpose', 10)
         self.task_id_pub = self.create_publisher(
             String, '/inspection/current_task_id', 10)
         self.marker_pub = self.create_publisher(
@@ -184,7 +192,9 @@ class InspectionScheduler(Node):
 
         self.amcl_pose = None
         self.odom_pose = None
+        self.odom_yaw = 0.0
         self.amcl_time = 0.0
+        self.odom_time = 0.0
         self.latest_state = None
         self.latest_state_time = 0.0
         self.active_task = None
@@ -226,7 +236,12 @@ class InspectionScheduler(Node):
 
     def on_odom(self, msg):
         p = msg.pose.pose.position
+        q = msg.pose.pose.orientation
         self.odom_pose = (p.x, p.y, p.z)
+        self.odom_yaw = math.atan2(
+            2.0 * (q.w * q.z + q.x * q.y),
+            1.0 - 2.0 * (q.y * q.y + q.z * q.z))
+        self.odom_time = self.now_seconds()
         if self.last_odom_xy is not None:
             self.travel_distance += math.hypot(
                 p.x - self.last_odom_xy[0], p.y - self.last_odom_xy[1])
@@ -263,7 +278,40 @@ class InspectionScheduler(Node):
         row, col = self.geometry.to_pixel(self.amcl_pose[0], self.amcl_pose[1])
         if not self.geometry.inside(row, col):
             return True
-        return bool(self.geometry.occupied[row, col])
+        if self.geometry.occupied[row, col]:
+            return True
+        component = self.geometry.free_component(
+            (self.amcl_pose[0], self.amcl_pose[1]))
+        if self.task_component > 0 and component != self.task_component:
+            return True
+        if (self.odom_pose is not None
+                and self.now_seconds() - self.odom_time < 1.0
+                and math.hypot(self.amcl_pose[0] - self.odom_pose[0],
+                               self.amcl_pose[1] - self.odom_pose[1]) > 0.8):
+            return True
+        return False
+
+    def publish_odom_reset(self):
+        if self.odom_pose is None:
+            return False
+        message = PoseWithCovarianceStamped()
+        message.header.frame_id = 'map'
+        message.header.stamp = self.get_clock().now().to_msg()
+        message.pose.pose.position.x = self.odom_pose[0]
+        message.pose.pose.position.y = self.odom_pose[1]
+        message.pose.pose.position.z = 0.0
+        qx, qy, qz, qw = yaw_to_quaternion(self.odom_yaw)
+        message.pose.pose.orientation.x = qx
+        message.pose.pose.orientation.y = qy
+        message.pose.pose.orientation.z = qz
+        message.pose.pose.orientation.w = qw
+        covariance = [0.0] * 36
+        covariance[0] = 0.02
+        covariance[7] = 0.02
+        covariance[35] = 0.01
+        message.pose.covariance = covariance
+        self.initial_pose_pub.publish(message)
+        return True
 
     def enter_localization_hold(self, now):
         self.localization_hold = True
@@ -353,11 +401,13 @@ class InspectionScheduler(Node):
         if isinstance(payload, dict) and payload.get('event') in ('blocked', 'cleared'):
             self.log_event(None, f"scenario_{payload['event']}", message.data)
             if payload['event'] == 'cleared' and not self.finished:
+                self.clear_costmaps()
                 revived = []
                 for task in self.tasks:
                     if task.state == 'failed':
                         task.state = 'deferred'
-                        task.attempts = self.max_attempts
+                        task.attempts = 0
+                        task.recoveries = 0
                         task.defer_until = self.now_seconds() + 5.0
                         revived.append(task.task_id)
                 if revived:
@@ -502,10 +552,11 @@ class InspectionScheduler(Node):
         if self.localization_hold:
             if self.amcl_blocked():
                 self.pose_ok_since = None
-                if now - self.last_reinit > 5.0:
+                if now - self.last_reinit > 2.0:
                     self.last_reinit = now
-                    if self.reinit_client.service_is_ready():
-                        self.reinit_client.call_async(Empty.Request())
+                    if not self.publish_odom_reset():
+                        if self.reinit_client.service_is_ready():
+                            self.reinit_client.call_async(Empty.Request())
             else:
                 if self.pose_ok_since is None:
                     self.pose_ok_since = now
@@ -635,6 +686,8 @@ class InspectionScheduler(Node):
             self.log_event(chosen, 'select', detail, score=scored[0][0],
                            passability=scored[0][3],
                            predicted_cost=scored[0][4])
+        if chosen.attempts > 0 or chosen.was_suspended:
+            self.clear_costmaps()
         self.send_goal(chosen)
         return True
 
@@ -722,6 +775,7 @@ class InspectionScheduler(Node):
         task.attempts += 1
         if task.attempts <= self.max_attempts:
             task.state = 'deferred' if self.switching != 'none' else 'pending'
+            task.defer_until = self.now_seconds() + self.defer_cooldown
             self.log_event(task, 'retry', reason)
         else:
             self.retire_task(task, reason)
