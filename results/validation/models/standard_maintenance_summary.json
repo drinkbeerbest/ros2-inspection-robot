@@ -1,0 +1,56 @@
+{
+  "strategy": "learned",
+  "switching": "adaptive",
+  "selection": "learned",
+  "completed": 4,
+  "total": 4,
+  "failed": [],
+  "duration": 156.5,
+  "distance": 24.44,
+  "switches": 1,
+  "recovered": 1,
+  "blocked_events": 1,
+  "log": "standard_maintenance.csv",
+  "inspection_checks": [
+    {
+      "task_id": "B",
+      "station": "Power cabinet",
+      "expected_asset_id": "PWR-C01",
+      "observed_asset_id": "PWR-C01",
+      "attempt": 1,
+      "status": "verified",
+      "recorded_at": "2026-12-22T02:22:01+00:00",
+      "sim_time": 85.7
+    },
+    {
+      "task_id": "C",
+      "station": "Electronics lab entrance",
+      "expected_asset_id": "LAB-E01",
+      "observed_asset_id": "LAB-E01",
+      "attempt": 1,
+      "status": "verified",
+      "recorded_at": "2026-12-22T02:22:27+00:00",
+      "sim_time": 107.3
+    },
+    {
+      "task_id": "A",
+      "station": "Network rack",
+      "expected_asset_id": "NET-R01",
+      "observed_asset_id": "NET-R01",
+      "attempt": 2,
+      "status": "verified",
+      "recorded_at": "2026-12-22T02:23:24+00:00",
+      "sim_time": 156.0
+    },
+    {
+      "task_id": "D",
+      "station": "Corridor environment monitor",
+      "expected_asset_id": "ENV-S01",
+      "observed_asset_id": "ENV-S01",
+      "attempt": 1,
+      "status": "verified",
+      "recorded_at": "2026-12-22T02:23:42+00:00",
+      "sim_time": 171.3
+    }
+  ]
+}

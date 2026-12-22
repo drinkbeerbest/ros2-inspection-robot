@@ -1,0 +1,38 @@
+wall_time,sim_time,task_id,event,state,distance,passability,predicted_cost,score,blocked_time,elapsed,note
+1797905936.44,15.00,-,run_start,-,0.000,,,,0.00,0.00,learned
+1797905936.49,15.00,A,select,pending,0.000,0.0953,46.22,1.8231,0.00,0.00,"A:1.82, B:1.15, C:0.14, D:0.04"
+1797905936.50,15.00,A,send_goal,active,0.000,,,,0.00,0.00,priority=2.80 attempt=0
+1797905946.65,24.40,-,scenario_blocked,-,2.730,,,,0.00,9.40,"{""event"": ""blocked"", ""name"": ""corridor_crossing"", ""sim_time"": 24.4}"
+1797905951.27,28.60,-,scenario_cleared,-,1.650,,,,0.00,13.60,"{""event"": ""cleared"", ""name"": ""corridor_crossing"", ""sim_time"": 28.6}"
+1797905970.98,45.80,A,suspend,deferred,1.645,,,,8.20,30.80,blocked 8.2s >= 7.9s
+1797905972.56,47.30,B,select,pending,1.626,0.1565,37.54,0.7409,9.70,0.00,"B:0.74, D:0.38, C:-0.17"
+1797905972.56,47.30,B,send_goal,active,0.000,,,,0.00,0.00,priority=1.80 attempt=0
+1797905990.27,63.00,B,suspend,deferred,6.086,,,,6.60,15.70,blocked 6.6s >= 6.5s
+1797905992.01,64.50,D,select,pending,6.086,0.1377,15.54,0.3803,8.10,0.00,"D:0.38, C:-0.17"
+1797905992.01,64.50,D,send_goal,active,0.000,,,,0.00,0.00,priority=0.80 attempt=0
+1797906024.24,92.00,D,at_station,checking,0.235,,,,0.00,27.50,waiting for asset ENV-S01
+1797906024.41,92.20,D,inspection_verified,checking,0.235,,,,0.00,27.70,"{""task_id"": ""D"", ""station"": ""Corridor environment monitor"", ""expected_asset_id"": ""ENV-S01"", ""observed_asset_id"": ""ENV-S01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-22T02:20:24+00:00"", ""sim_time"": 92.2}"
+1797906024.41,92.20,D,arrive,done,0.235,,,,0.00,27.70,task completed
+1797906024.50,92.30,A,select,deferred,0.235,0.1131,16.22,2.0642,0.00,0.00,"A:2.06, C:-0.45"
+1797906024.50,92.30,A,send_goal,active,0.000,,,,0.00,0.00,priority=2.80 attempt=1
+1797906039.27,105.10,A,at_station,checking,0.456,,,,0.00,12.80,waiting for asset NET-R01
+1797906039.49,105.30,A,inspection_verified,checking,0.456,,,,0.00,13.00,"{""task_id"": ""A"", ""station"": ""Network rack"", ""expected_asset_id"": ""NET-R01"", ""observed_asset_id"": ""NET-R01"", ""attempt"": 2, ""status"": ""verified"", ""recorded_at"": ""2026-12-22T02:20:39+00:00"", ""sim_time"": 105.3}"
+1797906039.49,105.30,A,recovered,done,0.456,,,,0.00,13.00,deferred task completed
+1797906039.75,105.50,C,select,pending,0.456,0.1565,47.43,-0.3927,0.00,0.00,C:-0.39
+1797906039.75,105.50,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=0
+1797906142.65,189.20,C,retry,deferred,0.897,,,,0.00,83.70,nav status 6
+1797906145.09,191.30,B,select,deferred,0.897,0.0953,29.52,0.8404,0.00,0.00,"B:0.84, C:0.47"
+1797906145.09,191.30,B,send_goal,active,0.000,,,,0.00,0.00,priority=1.80 attempt=1
+1797906169.66,210.90,B,retry,deferred,2.554,,,,0.00,19.60,nav status 6
+1797906171.98,213.00,B,select,deferred,2.554,0.0953,29.52,0.8404,0.00,0.00,"B:0.84, C:0.47"
+1797906171.99,213.00,B,send_goal,active,0.000,,,,0.00,0.00,priority=1.80 attempt=2
+1797906181.05,220.80,B,suspend,deferred,4.490,,,,4.30,7.80,blocked 4.3s >= 4.2s
+1797906181.06,220.80,B,fail,failed,4.490,,,,4.30,7.80,suspended too many times
+1797906182.61,222.30,C,select,deferred,2.455,0.0953,54.94,-0.2023,5.80,0.00,C:-0.20
+1797906182.61,222.30,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=1
+1797906212.66,248.20,C,retry,deferred,0.485,,,,0.00,25.90,nav status 6
+1797906214.95,250.30,C,select,deferred,0.485,0.1131,3.85,0.5553,0.00,0.00,C:0.56
+1797906214.96,250.30,C,send_goal,active,0.000,,,,0.00,0.00,priority=1.00 attempt=2
+1797906223.15,257.50,C,suspend,deferred,0.750,,,,4.10,7.20,blocked 4.1s >= 3.5s
+1797906223.16,257.50,C,fail,failed,0.750,,,,4.10,7.20,suspended too many times
+1797906225.10,259.00,-,run_end,-,0.750,,,,5.60,0.00,"{""strategy"": ""learned"", ""switching"": ""adaptive"", ""selection"": ""learned"", ""completed"": 2, ""total"": 4, ""failed"": [""B"", ""C""], ""duration"": 244.0, ""distance"": 18.69, ""switches"": 4, ""recovered"": 1, ""blocked_events"": 4, ""log"": ""standard_crossing_stress.csv"", ""inspection_checks"": [{""task_id"": ""D"", ""station"": ""Corridor environment monitor"", ""expected_asset_id"": ""ENV-S01"", ""observed_asset_id"": ""ENV-S01"", ""attempt"": 1, ""status"": ""verified"", ""recorded_at"": ""2026-12-22T02:20:24+00:00"", ""sim_time"": 92.2}, {""task_id"": ""A"", ""station"": ""Network rack"", ""expected_asset_id"": ""NET-R01"", ""observed_asset_id"": ""NET-R01"", ""attempt"": 2, ""status"": ""verified"", ""recorded_at"": ""2026-12-22T02:20:39+00:00"", ""sim_time"": 105.3}]}"

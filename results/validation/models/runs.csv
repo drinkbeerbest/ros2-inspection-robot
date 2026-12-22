@@ -1,0 +1,8 @@
+run,strategy,verified_order,sim_duration_s,distance_m,switches,recovered,median_rtf,interval_rtf
+standard_clear,fixed,ABCD,144.5,25.74,0,0,0.97,0.934
+lite_clear,fixed,ABCD,143.3,25.7,0,0,0.88,0.882
+standard_maintenance,learned,BCAD,156.5,24.44,1,1,0.83,0.824
+lite_maintenance,learned,BCAD,157.5,24.25,1,1,0.92,0.888
+lite_crossing,learned,ABCD,150.8,26.72,0,0,0.88,0.862
+standard_crossing_stress,learned,DA,244.0,18.69,4,1,0.88,0.865
+standard_crossing_solo,learned,ABCD,150.3,26.36,0,0,0.99,0.992
