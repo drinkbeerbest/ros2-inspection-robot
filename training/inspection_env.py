@@ -53,6 +53,7 @@ class InspectionEnv(gym.Env):
         super().reset(seed=seed)
         rng = self.np_random
         options = options or {}
+        self.fixed_order = options.get('fixed_order', False)
         scene = options.get('scenario') or rng.choice(SCENES)
         if scene not in SCENES:
             raise ValueError(scene)
@@ -132,6 +133,9 @@ class InspectionEnv(gym.Env):
             event = Encounter(self.active, distance, width, motion, motion, confidence,
                               self.waited, extra, 0. if self.waited else progress, self.switches)
         x, self.mask = encode(self.stations, event)
+        if self.fixed_order and event is not None:
+            # The original fixed strategy waits indefinitely when Nav2 cannot bypass.
+            self.mask[WAIT] = True
         if self.done:
             self.mask[:] = False
         return x, {'mask': self.mask.copy()}

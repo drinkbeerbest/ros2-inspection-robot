@@ -19,9 +19,10 @@ def baseline(env, strategy, mask):
     if active >= 0:
         if mask[DETOUR]:
             return DETOUR
-        threshold = 15.
+        # Effective launch overrides in inspection.launch.py.
+        threshold = 8.
         if strategy == 'learned':
-            threshold = 6.*(1.+.35*env.priority[active])*(.65 if env.attempts[active] else 1.)
+            threshold = 4.*(1.+.35*env.priority[active])*(.65 if env.attempts[active] else 1.)
         if strategy == 'fixed' or env.waited < threshold or not mask[2:].any():
             return WAIT
     ids = np.flatnonzero(mask[2:])
@@ -48,7 +49,8 @@ def evaluate(net, count, output):
             for scene in SCENES:
                 rows = []
                 for i in range(count):
-                    x, info = env.reset(seed=2000000+i, options={'scenario': scene})
+                    x, info = env.reset(seed=2000000+i, options={
+                        'scenario': scene, 'fixed_order': strategy == 'fixed'})
                     total = 0.
                     while not env.done:
                         if strategy in ('fixed', 'rule', 'learned'):

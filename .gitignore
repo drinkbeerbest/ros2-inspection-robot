@@ -1,6 +1,8 @@
 开题报告.pdf
 .screenshots/
 results/raw/demo_*/
+results/raw/scheduling_*/
+results/dqn/*/weights.npz
 build/
 install/
 log/

@@ -78,7 +78,7 @@ def train(args):
     torch.manual_seed(args.seed)
     random.seed(args.seed)
     np.random.seed(args.seed)
-    out = args.output
+    out = args.output or ROOT/'results/dqn'/args.variant
     out.mkdir(exist_ok=True, parents=True)
     online = Network(args.variant == 'dueling')
     target = deepcopy(online)
@@ -151,5 +151,5 @@ if __name__ == '__main__':
     parser.add_argument('--seed', type=int, default=412)
     parser.add_argument('--episodes', type=int, default=10000)
     parser.add_argument('--variant', choices=['dueling', 'double', 'vanilla'], default='dueling')
-    parser.add_argument('--output', type=Path, default=ROOT/'results/dqn/dueling')
+    parser.add_argument('--output', type=Path)
     train(parser.parse_args())
