@@ -147,7 +147,7 @@ class DqnRuntime:
         marker.ns = 'dqn'
         marker.type = Marker.TEXT_VIEW_FACING
         marker.pose.orientation.w = 1.
-        marker.pose.position.x, marker.pose.position.y = -2., 8.9
+        marker.pose.position.x, marker.pose.position.y = -2., 7.95
         marker.pose.position.z = .6
         marker.scale.z = .21
         marker.color.r, marker.color.g, marker.color.b, marker.color.a = (.15, .83, 1., 1.)
@@ -204,11 +204,6 @@ class DqnRuntime:
         self.reset()
         self.next_target = self.tasks[action-2]
 
-    def resume(self, task, now):
-        if self.request is not None and not self.request.done() and now-self.last_query < 2.:
-            return
-        self.node.send_goal(task, resume=True)
-
     def tick(self, task, now):
         node = self.node
         if self.cancel_intent is not None:
@@ -244,20 +239,22 @@ class DqnRuntime:
             self.reference = node.geometry.plan(self.pose, task.position)
         block = self.tracker.obstruction(self.reference, self.pose, now)
         state = node.latest_state
-        sustained = (state is not None and now-node.latest_state_time < 1.5
-                     and state.sustained_block)
+        # The intentional stop can keep the progress alarm high even after
+        # clearance. Require a fresh physical track to prolong a pause.
+        sustained = (not self.paused and state is not None
+                     and now-node.latest_state_time < 1.5 and state.sustained_block)
         if not block and not sustained:
             self.blocked = False
             self.waited = 0.
             if self.paused:
                 self.action = None
-                self.resume(task, now)
+                node.send_goal(task, resume=True)
             elif self.action == DETOUR:
                 self.action = None
             return
         if math.dist(self.pose, task.position) < .4:
             if self.paused:
-                self.resume(task, now)
+                node.send_goal(task, resume=True)
             return
         if not self.blocked:
             node.blocked_events += 1
@@ -284,7 +281,7 @@ class DqnRuntime:
             # NavigateToPose already tracks this fresh Nav2 plan. Never command cmd_vel.
             self.lock_until = now + 3.
             if self.paused:
-                self.resume(task, now)
+                node.send_goal(task, resume=True)
         elif self.paused:
             if action == WAIT:
                 self.lock_until = now + WAIT_SECONDS

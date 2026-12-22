@@ -247,7 +247,7 @@ class InspectionScheduler(Node):
         self.dqn_failure = str(error)
         self.switching = 'adaptive'
         self.selection = 'learned' if self.model and self.geometry else 'nearest'
-        self.get_logger().warn(f'DQN disabled, using learned: {error}')
+        self.get_logger().warn(f'DQN disabled, using {self.selection}: {error}')
         self.log_event(self.active_task, 'dqn_fallback', str(error))
         if paused and self.active_task is not None:
             self.active_task.state = 'pending'

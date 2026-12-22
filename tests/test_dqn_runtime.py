@@ -48,11 +48,21 @@ class RuntimeTest(unittest.TestCase):
         self.assertTrue(d.result(self.task, self.status.STATUS_CANCELED))
         self.assertTrue(d.paused)
         d.tracker.obstruction.return_value = None
+        d.node.latest_state = SimpleNamespace(sustained_block=True)
+        d.node.latest_state_time = 2.
         d.tick(self.task, 2.)
         d.node.send_goal.assert_not_called()
         d.scan_time = 3.
         d.tick(self.task, 3.)
         d.node.send_goal.assert_called_once_with(self.task, resume=True)
+        d.node.suspend_task.assert_not_called()
+
+    def test_missing_cancel_reply(self):
+        d = self.runtime
+        d.tick(self.task, 1.)
+        with self.assertRaisesRegex(RuntimeError, 'confirm cancellation'):
+            d.tick(self.task, 5.1)
+        d.node.send_goal.assert_not_called()
         d.node.suspend_task.assert_not_called()
 
     def test_switch_is_confirmed(self):

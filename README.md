@@ -2,6 +2,8 @@
 
 面向高校实验楼与设备机房等动态室内场景的 ROS2 自主巡检机器人系统：集成 **SLAM 在线建图、Nav2 自主定位与导航、C++ 任务级受阻状态感知、Python 学习型自适应任务调度** 以及 **前置相机设备二维码视觉核验闭环**。面对走廊行人短时穿行时保持等待不误切换；面对维修推车长时封堵机房门洞时主动暂缓当前目标、先完成其他站点，待通道恢复后自动重访并标记 `recovered`。
 
+**动态调度升级**　使用 `strategy:=dqn` 启用 Dueling Double DQN。遇到受阻时，模型在等待、沿 Nav2 可通行路径绕行和切换巡检站之间选择，保留原有策略作对照。详见[动态调度、复现实验与限制](docs/动态调度.md)。
+
 [虚拟机运行建议、模型说明与实测记录](docs/建模与验收.md)
 
 ![实验楼走廊中的巡检机器人，绿色灯带表示任务进行中](docs/models/robot.jpg)
@@ -85,6 +87,9 @@ bash scripts/start_demo.sh scenario:=demo strategy:=learned
 bash scripts/start_demo.sh scenario:=clear strategy:=fixed
 bash scripts/start_demo.sh scenario:=crossing strategy:=learned
 bash scripts/start_demo.sh scenario:=maintenance strategy:=rule
+
+# 在虚拟机上查看 DQN 决策、可用动作和障碍物跟踪
+bash scripts/start_demo.sh scenario:=mixed strategy:=dqn quality:=lite gui:=false rviz:=true
 
 # 手动随机放置/移除障碍物演示（不自动生成障碍）
 bash scripts/start_demo.sh scenario:=clear
