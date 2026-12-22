@@ -13,6 +13,8 @@ from nav2_msgs.action import NavigateToPose
 from nav_msgs.msg import Odometry
 from rclpy.action import ActionClient
 from rclpy.node import Node
+from rclpy.qos import qos_profile_sensor_data
+from sensor_msgs.msg import LaserScan
 from std_msgs.msg import String
 
 from inspection_interfaces.msg import TaskEvaluation, TaskState
@@ -77,6 +79,8 @@ class InspectionScheduler(Node):
             'max_attempts', 2).value)
         self.start_delay = float(self.declare_parameter(
             'start_delay', 3.0).value)
+        self.scan_timeout = float(self.declare_parameter(
+            'scan_timeout', 1.5).value)
 
         weights = options.get('weights', {})
         self.w_priority = float(self.declare_parameter(
@@ -138,6 +142,8 @@ class InspectionScheduler(Node):
         self.create_subscription(
             PoseWithCovarianceStamped, '/amcl_pose', self.on_amcl, 10)
         self.create_subscription(Odometry, '/odom', self.on_odom, 20)
+        self.create_subscription(LaserScan, '/scan', self.on_scan,
+                                 qos_profile_sensor_data)
 
         self.inspection_checks = []
         self.check_started_ns = None
@@ -148,7 +154,6 @@ class InspectionScheduler(Node):
         if self.requires_inspection:
             from cv_bridge import CvBridge
             from pyzbar.pyzbar import ZBarSymbol, decode
-            from rclpy.qos import qos_profile_sensor_data
             from sensor_msgs.msg import Image
 
             self.bridge = CvBridge()
@@ -184,6 +189,8 @@ class InspectionScheduler(Node):
         self.reject_count = 0
         self.retry_after = 0.0
         self.started = False
+        self.last_scan_time = None
+        self.sensor_hold = False
 
         self.timer = self.create_timer(0.25, self.control_loop)
         self.marker_timer = self.create_timer(1.0, self.publish_markers)
@@ -206,6 +213,29 @@ class InspectionScheduler(Node):
             self.travel_distance += math.hypot(
                 p.x - self.last_odom_xy[0], p.y - self.last_odom_xy[1])
         self.last_odom_xy = (p.x, p.y)
+
+    def on_scan(self, msg):
+        self.last_scan_time = self.now_seconds()
+
+    def scan_fresh(self, now):
+        if self.last_scan_time is None:
+            return True
+        return now - self.last_scan_time < self.scan_timeout
+
+    def enter_sensor_hold(self, now):
+        self.sensor_hold = True
+        task = self.active_task
+        if self.goal_handle is not None:
+            self.goal_handle.cancel_goal_async()
+        if task is not None:
+            task.state = 'pending'
+            self.log_event(task, 'sensor_lost', 'laser data stale')
+        else:
+            self.log_event(None, 'sensor_lost', 'laser data stale')
+        self.active_task = None
+        self.goal_handle = None
+        self.latest_state = None
+        self.check_started_ns = None
 
     @property
     def current_pose(self):
@@ -259,6 +289,16 @@ class InspectionScheduler(Node):
             return
         if isinstance(payload, dict) and payload.get('event') in ('blocked', 'cleared'):
             self.log_event(None, f"scenario_{payload['event']}", message.data)
+            if payload['event'] == 'cleared' and not self.finished:
+                revived = []
+                for task in self.tasks:
+                    if task.state == 'failed':
+                        task.state = 'deferred'
+                        task.attempts = self.max_attempts
+                        task.defer_until = self.now_seconds() + 5.0
+                        revived.append(task.task_id)
+                if revived:
+                    self.log_event(None, 'revive', 'cleared: ' + ','.join(revived))
 
     def record_inspection(self, task, status):
         record = {
@@ -361,6 +401,16 @@ class InspectionScheduler(Node):
                 return
             self.started = True
             self.start_run()
+            return
+
+        if self.sensor_hold:
+            if self.scan_fresh(now):
+                self.sensor_hold = False
+                self.log_event(None, 'sensor_recovered', 'laser data back')
+                self.retry_after = now + 1.0
+            return
+        if not self.scan_fresh(now):
+            self.enter_sensor_hold(now)
             return
 
         if self.active_task is None:

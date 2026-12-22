@@ -48,6 +48,8 @@ public:
     front_half_angle_ = declare_parameter<double>("front_half_angle_deg", 35.0) * M_PI / 180.0;
     block_clearance_ = declare_parameter<double>("block_clearance", 0.65);
     block_range_ = declare_parameter<double>("block_range", 2.50);
+    block_grace_ = declare_parameter<double>("block_grace", 3.0);
+    stall_confirm_ = declare_parameter<double>("stall_confirm", 6.0);
     clear_clearance_ = declare_parameter<double>("clear_clearance", 1.10);
     progress_distance_ = declare_parameter<double>("progress_distance", 0.15);
     progress_window_ = declare_parameter<double>("progress_window", 4.0);
@@ -111,6 +113,7 @@ private:
       task_id_ = msg->data;
       initial_distance_ = -1.0;
       blocked_time_ = 0.0;
+      stall_time_ = 0.0;
       goal_start_ = now();
       distance_history_.clear();
     }
@@ -232,16 +235,21 @@ private:
     const double stalled_distance = distance_history_.size() > 1 ?
       distance_history_.front().second - distance_history_.back().second : 0.0;
     const bool stalled = stalled_distance < progress_distance_;
+    const bool settled = (now() - goal_start_).seconds() > block_grace_;
 
-    if (stalled && clearance < block_range_) {
-      blocked_time_ += dt;
-      last_valid_time_ = now();
-    } else if (!stalled) {
+    if (!stalled) {
+      stall_time_ = 0.0;
       blocked_time_ = std::max(0.0, blocked_time_ - 2.0 * dt);
-    } else if (clearance > clear_clearance_) {
-      blocked_time_ = 0.0;
-    } else {
+    } else if (!settled) {
       blocked_time_ = std::max(0.0, blocked_time_ - dt * 0.5);
+    } else {
+      stall_time_ += dt;
+      if (stall_time_ >= stall_confirm_ && clearance < block_range_) {
+        blocked_time_ += dt;
+        last_valid_time_ = now();
+      } else {
+        blocked_time_ = std::max(0.0, blocked_time_ - dt * 0.5);
+      }
     }
 
     state.blocked_time = static_cast<float>(blocked_time_);
@@ -294,6 +302,9 @@ private:
   double front_half_angle_{0.61};
   double block_clearance_{0.65};
   double block_range_{2.50};
+  double block_grace_{3.0};
+  double stall_confirm_{6.0};
+  double stall_time_{0.0};
   double clear_clearance_{1.10};
   double progress_distance_{0.15};
   double progress_window_{4.0};

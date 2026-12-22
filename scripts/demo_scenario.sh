@@ -48,7 +48,7 @@ done
 
 if [ -n "$CSV" ]; then
   echo "决策日志: $CSV"
-  tail -n 0 -F "$CSV" | awk -F, '$4=="select" || $4=="suspend" || $4=="recovered" || $4=="arrive" || $4=="fail" {printf "  t=%6.1fs  %s  %-9s  %s\n", $2, $3, $4, $12; fflush()}' &
+  tail -n 0 -F "$CSV" | awk -F, '$4=="select" || $4=="suspend" || $4=="recovered" || $4=="arrive" || $4=="fail" || $4=="sensor_lost" || $4=="sensor_recovered" || $4=="revive" {printf "  t=%6.1fs  %s  %-9s  %s\n", $2, $3, $4, $12; fflush()}' &
   WATCH=$!
 fi
 

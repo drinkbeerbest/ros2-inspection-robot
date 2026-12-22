@@ -46,6 +46,8 @@ def generate_launch_description():
             'front_half_angle_deg': 35.0,
             'block_clearance': 0.85,
             'block_range': 2.50,
+            'block_grace': 3.0,
+            'stall_confirm': 6.0,
             'clear_clearance': 1.25,
             'sustained_block_time': 4.0,
             'arrive_radius': 0.40,
