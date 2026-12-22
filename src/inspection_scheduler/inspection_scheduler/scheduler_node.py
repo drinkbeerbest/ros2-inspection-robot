@@ -38,6 +38,7 @@ STATE_COLORS = {
 }
 
 PRESETS = {
+    'dqn': {'switching': 'dqn', 'selection': 'dqn'},
     'fixed': {'switching': 'none', 'selection': 'order'},
     'rule': {'switching': 'timeout', 'selection': 'nearest'},
     'learned': {'switching': 'adaptive', 'selection': 'learned'},
@@ -112,7 +113,7 @@ class InspectionScheduler(Node):
                 self.get_logger().warn(f'map load failed: {error}')
 
         self.model = None
-        if self.selection == 'learned':
+        if self.selection in ('learned', 'dqn'):
             if model_path and os.path.exists(model_path):
                 try:
                     self.model = CostModel.load(model_path)
@@ -220,11 +221,39 @@ class InspectionScheduler(Node):
         self.pose_ok_since = None
         self.last_reinit = 0.0
 
+        self.dqn = None
+        self.dqn_failure = None
+        if strategy == 'dqn':
+            try:
+                from inspection_scheduler.dqn_runtime import DqnRuntime
+                if self.switching != 'dqn' or self.selection != 'dqn':
+                    raise ValueError('dqn requires both policy decisions')
+                path = self.declare_parameter(
+                    'dqn_weights', os.path.join(os.path.dirname(model_path), 'dueling_ddqn.npz'))
+                self.dqn = DqnRuntime(self, path.value)
+            except Exception as error:
+                self.fallback(error)
+
         self.timer = self.create_timer(0.25, self.control_loop)
         self.marker_timer = self.create_timer(1.0, self.publish_markers)
         self.get_logger().info(
             f'strategy={self.strategy} switching={self.switching} '
             f'selection={self.selection} log={self.log_path}')
+
+    def fallback(self, error):
+        """Retire the neural policy for this run and make fallback visible in logs."""
+        paused = self.dqn is not None and self.dqn.paused
+        self.dqn = None
+        self.dqn_failure = str(error)
+        self.switching = 'adaptive'
+        self.selection = 'learned' if self.model and self.geometry else 'nearest'
+        self.get_logger().warn(f'DQN disabled, using learned: {error}')
+        self.log_event(self.active_task, 'dqn_fallback', str(error))
+        if paused and self.active_task is not None:
+            self.active_task.state = 'pending'
+            self.active_task = None
+            self.latest_state = None
+            self.retry_after = self.now_seconds() + 1.
 
     def now_seconds(self):
         return self.get_clock().now().nanoseconds / 1e9
@@ -249,6 +278,11 @@ class InspectionScheduler(Node):
 
     def on_scan(self, msg):
         self.last_scan_time = self.now_seconds()
+        if self.dqn is not None and not self.finished:
+            try:
+                self.dqn.scan(msg, self.last_scan_time)
+            except Exception as error:
+                self.fallback(error)
 
     def scan_fresh(self, now):
         if self.last_scan_time is None:
@@ -256,6 +290,8 @@ class InspectionScheduler(Node):
         return now - self.last_scan_time < self.scan_timeout
 
     def enter_sensor_hold(self, now):
+        if self.dqn is not None:
+            self.dqn.reset()
         self.sensor_hold = True
         task = self.active_task
         if self.goal_handle is not None:
@@ -314,6 +350,8 @@ class InspectionScheduler(Node):
         return True
 
     def enter_localization_hold(self, now):
+        if self.dqn is not None:
+            self.dqn.reset()
         self.localization_hold = True
         self.pose_ok_since = None
         self.last_reinit = 0.0
@@ -463,6 +501,12 @@ class InspectionScheduler(Node):
             now, state, self.active_task, self.check_started_ns is not None,
             self.finished, all(t.state == 'done' for t in self.tasks),
             self.sensor_hold or self.localization_hold)
+        if (self.dqn is not None and self.active_task is not None
+                and self.check_started_ns is None and not self.finished):
+            if self.dqn.action == 0:
+                rgb = (1., .75, 0.)
+            elif self.dqn.action == 1:
+                rgb = (1., .23, 0.)
         color = ColorRGBA(r=rgb[0], g=rgb[1], b=rgb[2], a=1.0)
         self.led_pub.publish(color)
         ring = Marker()
@@ -587,6 +631,12 @@ class InspectionScheduler(Node):
                 self.record_inspection(task, status)
                 self.fail_or_retry(task, f'inspection {status}')
             return
+        if self.dqn is not None:
+            try:
+                self.dqn.tick(task, now)
+            except Exception as error:
+                self.fallback(error)
+            return
         elapsed = now - self.task_start
         state = self.latest_state
         fresh = state is not None and (now - self.latest_state_time) < 1.5
@@ -623,7 +673,7 @@ class InspectionScheduler(Node):
     def evaluation_for(self, task):
         position = self.current_pose[:2] if self.current_pose is not None else (0.0, 0.0)
         distance = math.hypot(task.x - position[0], task.y - position[1])
-        prediction = None
+        prediction = features = None
         if self.geometry is not None:
             try:
                 features = self.geometry.features(position, task.position)
@@ -658,7 +708,14 @@ class InspectionScheduler(Node):
         candidates = [task for task in remaining if now >= task.defer_until]
         if not candidates:
             return True
-        if self.selection == 'order':
+        if self.dqn is not None:
+            try:
+                chosen = self.dqn.select(candidates)
+            except Exception as error:
+                self.fallback(error)
+                return self.choose_and_send()
+            self.log_event(chosen, 'select', 'masked Dueling Double DQN')
+        elif self.selection == 'order':
             pending = [task for task in candidates if task.state == 'pending']
             ordered = pending if pending else candidates
             chosen = ordered[0]
@@ -691,10 +748,16 @@ class InspectionScheduler(Node):
         self.send_goal(chosen)
         return True
 
-    def send_goal(self, task):
+    def send_goal(self, task, resume=False):
+        if self.dqn is not None:
+            try:
+                self.dqn.start(task, resume)
+            except Exception as error:
+                self.fallback(error)
         task.state = 'active'
         self.active_task = task
-        self.task_start = self.now_seconds()
+        if not resume:
+            self.task_start = self.now_seconds()
         self.cancelling = False
         self.goal_pending = True
         self.goal_request_id += 1
@@ -803,6 +866,8 @@ class InspectionScheduler(Node):
             status = result.status
         except Exception:
             status = GoalStatus.STATUS_ABORTED
+        if self.dqn is not None and self.dqn.result(task, status):
+            return
         if status == GoalStatus.STATUS_SUCCEEDED:
             if task.asset_id:
                 self.goal_handle = None
@@ -837,6 +902,9 @@ class InspectionScheduler(Node):
             'blocked_events': self.blocked_events,
             'log': self.log_path,
         }
+        if self.strategy == 'dqn':
+            summary['dqn_fallback'] = self.dqn_failure
+            summary['decisions'] = self.dqn.counts if self.dqn is not None else {}
         if self.requires_inspection:
             summary['inspection_checks'] = self.inspection_checks
         message = String()

@@ -43,9 +43,16 @@ class LabTest(unittest.TestCase):
         normal, lite = config('lab_blockers'), config('lab_blockers_lite')
         self.assertEqual(normal.keys(), lite.keys())
         for key in normal:
+            if 'size' in normal[key]:
+                self.assertEqual(normal[key], lite[key])
+                self.assertEqual(len(normal[key]['size']), 3)
+                self.assertGreater(min(normal[key]['size']), 0)
+                continue
+
             def load_model(entry):
-                model = ET.parse(BRINGUP / 'config' / entry.pop('model'))
-                self.assertEqual(model.find('model').get('name'), key)
+                path = BRINGUP / 'config' / entry.pop('model')
+                model = ET.parse(path)
+                self.assertEqual(model.find('model').get('name'), path.stem.removesuffix('_lite'))
                 return model.getroot()
 
             full, light = load_model(normal[key]), load_model(lite[key])
@@ -106,9 +113,9 @@ class LabTest(unittest.TestCase):
         robot = ET.parse(BRINGUP / 'models' / 'lab_robot.urdf')
         chassis = Path(robot.find('.//mesh').get('filename')).name
         for suffix in ('', '_lite'):
-            scenes = [world(suffix)] + [
-                ET.parse(BRINGUP / 'config' / entry['model'])
-                for entry in config('lab_blockers' + suffix).values()]
+            models = {entry['model'] for entry in config('lab_blockers' + suffix).values()
+                      if 'model' in entry}
+            scenes = [world(suffix)] + [ET.parse(BRINGUP / 'config' / p) for p in models]
             uris = [m.text for s in scenes for m in s.findall('.//mesh/uri')]
             self.assertTrue(all(u.startswith('model://lab_assets/') for u in uris))
             totals.append(counts[chassis] + sum(counts[Path(u).name] for u in uris))

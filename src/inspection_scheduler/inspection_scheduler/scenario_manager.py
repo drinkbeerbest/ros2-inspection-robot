@@ -59,8 +59,11 @@ class ScenarioManager(Node):
         if blocker_config:
             config = Path(blocker_config)
             self.models = yaml.safe_load(config.read_text())
-            for model in self.models.values():
-                model['sdf'] = (config.parent / model['model']).read_text()
+            for key, model in self.models.items():
+                if 'size' in model:
+                    model['sdf'] = self.box_sdf(key, (0., 0., 0.), model['size'])
+                else:
+                    model['sdf'] = (config.parent / model['model']).read_text()
         self.robot_position = None
         self.armed_at = None
         if self.auto_block_near > 0 or self.auto_block2_near > 0:
@@ -253,6 +256,9 @@ class ScenarioManager(Node):
         previous = self.move_calls.get(name)
         if (previous is not None and not previous.done()) or not self.move_client.service_is_ready():
             return
+        if 'stop_seconds' in model:
+            pause_at = model['crossing_seconds'] / 2.
+            elapsed -= min(model['stop_seconds'], max(0., elapsed - pause_at))
         fraction = min(elapsed / model['crossing_seconds'], 1.0)
         x, y, z = (start + (end - start) * fraction
                    for start, end in zip(model['position'], model['destination']))

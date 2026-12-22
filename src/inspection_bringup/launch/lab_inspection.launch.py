@@ -17,6 +17,23 @@ SCENARIOS = {
     'crossing': {
         'task': 'A', 'blocker': 'corridor_crossing', 'near': '1.2', 'clear_after': '4.0',
     },
+    'partial_block': {
+        'task': 'A', 'blocker': 'crate', 'near': '1.85', 'clear_after': '48.0',
+    },
+    'slow_crossing': {
+        'task': 'A', 'blocker': 'slow', 'near': '1.55', 'clear_after': '12.0',
+    },
+    'long_detour': {
+        'task': 'A', 'blocker': 'barrier', 'near': '1.85', 'clear_after': '55.0',
+    },
+    'changing': {
+        'task': 'A', 'blocker': 'stop_go', 'near': '1.40', 'clear_after': '11.0',
+    },
+    'mixed': {
+        'task': 'A', 'blocker': 'network_cart', 'near': '1.65', 'clear_after': '58.0',
+        'second_task': 'B', 'second_blocker': 'power_crossing', 'second_near': '1.35',
+        'second_clear_after': '4.0',
+    },
     'demo': {
         'task': 'A', 'blocker': 'network_cart', 'near': '1.65', 'clear_after': '58.0',
         'second_task': 'A', 'second_blocker': 'corridor_crossing', 'second_near': '1.2',
@@ -69,7 +86,7 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('quality', default_value='standard', choices=['lite', 'standard']),
         DeclareLaunchArgument('scenario', default_value='maintenance', choices=list(SCENARIOS)),
-        DeclareLaunchArgument('strategy', default_value='learned', choices=['fixed', 'rule', 'learned']),
+        DeclareLaunchArgument('strategy', default_value='learned', choices=['fixed', 'rule', 'learned', 'dqn']),
         DeclareLaunchArgument('switching', default_value=''),
         DeclareLaunchArgument('selection', default_value=''),
         DeclareLaunchArgument('gui', default_value='true'),

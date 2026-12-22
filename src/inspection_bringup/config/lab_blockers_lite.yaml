@@ -6,3 +6,25 @@ corridor_crossing:
   model: ../models/corridor_crossing_lite.sdf
   destination: [2.10, 5.05, 0.0]
   crossing_seconds: 3.5
+crate:
+  position: [2.12, 4.80, 0.30]
+  size: [0.46, 0.68, 0.60]
+barrier:
+  position: [2.18, 4.62, 0.35]
+  size: [1.50, 1.30, 0.70]
+slow:
+  position: [2.10, 3.35, 0.0]
+  destination: [2.10, 5.05, 0.0]
+  crossing_seconds: 11.5
+  model: ../models/corridor_crossing_lite.sdf
+stop_go:
+  position: [2.10, 3.35, 0.0]
+  destination: [2.10, 5.05, 0.0]
+  crossing_seconds: 3.5
+  stop_seconds: 7.0
+  model: ../models/corridor_crossing_lite.sdf
+power_crossing:
+  position: [-2.55, 3.35, 0.0]
+  destination: [-2.55, 5.05, 0.0]
+  crossing_seconds: 3.5
+  model: ../models/corridor_crossing_lite.sdf

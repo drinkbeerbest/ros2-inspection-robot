@@ -1,0 +1,295 @@
+"""ROS adapter for the event-driven scheduler. Nav2 remains the sole motion controller."""
+from collections import deque
+import json
+import math
+import time
+
+import numpy as np
+from action_msgs.msg import GoalStatus
+from nav2_msgs.action import ComputePathToPose
+from nav_msgs.msg import Path
+from rclpy.action import ActionClient
+from rclpy.time import Time
+from std_msgs.msg import String
+from tf2_ros import Buffer, TransformException, TransformListener
+from visualization_msgs.msg import Marker, MarkerArray
+
+from .dqn_policy import ACTIONS, DETOUR, STATIONS, WAIT, WAIT_SECONDS, Encounter, Policy, Station, encode
+from .obstacle_tracker import Tracker, bypass_extra
+
+
+class DqnRuntime:
+    def __init__(self, node, weights):
+        self.node = node
+        self.policy = Policy(weights)
+        self.tasks = [next(t for t in node.tasks if t.task_id == key) for key in STATIONS]
+        if len(node.tasks) != 4 or node.geometry is None or node.model is None:
+            raise ValueError('DQN requires the four lab stations, map and CART model')
+        self.tracker = Tracker(node.geometry)
+        self.tf = Buffer()
+        self.listener = TransformListener(self.tf, node)
+        self.pub = node.create_publisher(String, '/inspection/decision', 10)
+        self.planner = ActionClient(node, ComputePathToPose, 'compute_path_to_pose')
+        self.plan_sub = node.create_subscription(Path, '/plan', self.on_plan, 5)
+        self.next_target = None
+        self.pose = None
+        self.scan_time = -math.inf
+        self.history = deque(maxlen=16)
+        self.counts = dict.fromkeys(ACTIONS, 0)
+        self.reset()
+
+    def reset(self):
+        self.request = None
+        self.paused = False
+        self.cancel_intent = None
+        self.next_target = None
+        self.action = None
+        self.reference = self.plan = None
+        self.plan_time = self.last_query = -math.inf
+        self.waited = 0.
+        self.lock_until = self.next_decision = 0.
+        self.history.clear()
+        self.blocked = False
+
+    def start(self, task, resume):
+        if not resume:
+            self.reset()
+        self.paused = False
+        self.cancel_intent = None
+        self.request = None
+        pos = self.node.current_pose
+        if pos is not None and self.reference is None:
+            self.reference = self.node.geometry.plan(pos[:2], task.position)
+
+    def scan(self, scan, now):
+        try:
+            tf = self.tf.lookup_transform('map', scan.header.frame_id,
+                                          Time.from_msg(scan.header.stamp)).transform
+        except TransformException:
+            # The map transform can lag /scan by one odometry sample.
+            try:
+                latest = self.tf.lookup_transform('map', scan.header.frame_id, Time())
+            except TransformException:
+                return
+            if abs(now-Time.from_msg(latest.header.stamp).nanoseconds/1e9) > .35:
+                return
+            tf = latest.transform
+        q = tf.rotation
+        yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
+        self.pose = (tf.translation.x, tf.translation.y)
+        self.scan_time = now
+        self.tracker.scan(scan.ranges, scan.angle_min, scan.angle_increment,
+                          (*self.pose, yaw), now, scan.range_min, min(3., scan.range_max))
+
+    def on_plan(self, path):
+        if self.node.active_task is None or path.header.frame_id != 'map':
+            return
+        self.plan = np.asarray([(p.pose.position.x, p.pose.position.y) for p in path.poses])
+        self.plan_time = self.node.now_seconds()
+
+    def query_plan(self, now):
+        # Do not preempt the planner action that the Nav2 behavior tree uses.
+        if not self.paused or now-self.last_query < 1. or not self.planner.server_is_ready():
+            return
+        if self.request is not None and not self.request.done():
+            return
+        task = self.node.active_task
+        request = ComputePathToPose.Goal()
+        request.goal.header.frame_id = 'map'
+        request.goal.pose.position.x = float(task.x)
+        request.goal.pose.position.y = float(task.y)
+        request.goal.pose.orientation.w = math.cos(task.yaw/2.)
+        request.goal.pose.orientation.z = math.sin(task.yaw/2.)
+        self.last_query = now
+        self.request = self.planner.send_goal_async(request)
+        self.request.add_done_callback(self.plan_accepted)
+
+    def plan_accepted(self, future):
+        if future is not self.request or future.exception() is not None:
+            return
+        handle = future.result()
+        if handle.accepted:
+            self.request = handle.get_result_async()
+            self.request.add_done_callback(self.plan_result)
+
+    def plan_result(self, future):
+        if future is self.request and future.exception() is None:
+            result = future.result()
+            if result.status == GoalStatus.STATUS_SUCCEEDED:
+                self.on_plan(result.result.path)
+
+    def decide(self, candidates, event=None):
+        node = self.node
+        stations = []
+        for t in self.tasks:
+            distance, _, cost, _, _ = node.evaluation_for(t)
+            stations.append(Station(t in candidates, distance, cost, t.priority, t.attempts))
+        x, mask = encode(stations, event)
+        start = time.perf_counter()
+        action, q = self.policy.choose(x, mask)
+        elapsed = (time.perf_counter()-start)*1000
+        name = ACTIONS[action]
+        data = dict(action=name, q=[round(float(i), 4) for i in q], mask=mask.tolist(),
+                    inference_ms=round(elapsed, 4), state=x.tolist(),
+                    current=node.active_task.task_id if node.active_task else None,
+                    sim_time=round(node.now_seconds(), 2))
+        self.counts[name] += 1
+        payload = json.dumps(data, allow_nan=False)
+        self.pub.publish(String(data=payload))
+        node.log_event(node.active_task, 'decision', payload)
+        self.display(data)
+        return action
+
+    def display(self, data):
+        marker = Marker()
+        marker.header.frame_id = 'map'
+        marker.header.stamp = self.node.get_clock().now().to_msg()
+        marker.ns = 'dqn'
+        marker.type = Marker.TEXT_VIEW_FACING
+        marker.pose.orientation.w = 1.
+        marker.pose.position.x, marker.pose.position.y = -2., 8.9
+        marker.pose.position.z = .6
+        marker.scale.z = .21
+        marker.color.r, marker.color.g, marker.color.b, marker.color.a = (.15, .83, 1., 1.)
+        values = [f'{a} {q:.2f}' if valid else f'{a} --'
+                  for a, q, valid in zip(ACTIONS, data['q'], data['mask'])]
+        marker.text = 'Dueling DDQN  |  ' + data['action'] + '\n' + '   '.join(values)
+        marker.lifetime.sec = 6
+        array = MarkerArray(markers=[marker])
+        for t in self.tracker.tracks:
+            if t.hits < 3:
+                continue
+            item = Marker()
+            item.header = marker.header
+            item.ns, item.id, item.type = 'tracks', t.key, Marker.SPHERE
+            item.pose.orientation.w = 1.
+            item.pose.position.x, item.pose.position.y = map(float, t.xy)
+            item.pose.position.z = .25
+            item.scale.x = item.scale.y = max(.15, t.width)
+            item.scale.z = .45
+            item.color.r, item.color.a = 1., .65
+            item.lifetime.sec = 1
+            array.markers.append(item)
+        self.node.marker_pub.publish(array)
+
+    def select(self, candidates):
+        if self.next_target in candidates:
+            selected, self.next_target = self.next_target, None
+            return selected
+        return self.tasks[self.decide(candidates)-2]
+
+    def cancel(self, action, now):
+        self.cancel_intent = action
+        self.cancel_at = now
+        self.node.goal_handle.cancel_goal_async()
+
+    def result(self, task, status):
+        if self.cancel_intent is None:
+            return False
+        intent, self.cancel_intent = self.cancel_intent, None
+        if status != GoalStatus.STATUS_CANCELED:
+            return False
+        self.node.goal_handle = None
+        now = self.node.now_seconds()
+        if intent == WAIT:
+            self.paused = True
+            self.lock_until = now + WAIT_SECONDS
+            self.waited += WAIT_SECONDS
+        else:
+            self.switch(task, intent)
+        return True
+
+    def switch(self, task, action):
+        self.node.suspend_task(task, 'DQN selects ' + ACTIONS[action])
+        self.reset()
+        self.next_target = self.tasks[action-2]
+
+    def resume(self, task, now):
+        if self.request is not None and not self.request.done() and now-self.last_query < 2.:
+            return
+        self.node.send_goal(task, resume=True)
+
+    def tick(self, task, now):
+        node = self.node
+        if self.cancel_intent is not None:
+            if now-self.cancel_at > 4.:
+                self.cancel_intent = None
+                raise RuntimeError('navigation did not confirm cancellation')
+            return
+        if now-node.task_start > node.goal_timeout:
+            if node.goal_handle is not None:
+                node.goal_handle.cancel_goal_async()
+            node.fail_or_retry(task, 'goal timeout')
+            self.reset()
+            return
+        if node.goal_pending or (not self.paused and node.goal_handle is None):
+            return
+        self.history.append((now, node.travel_distance))
+        while len(self.history) > 1 and now-self.history[0][0] > 3.:
+            self.history.popleft()
+        if self.paused and now + .35 < self.lock_until:
+            self.query_plan(now)
+        if now < self.next_decision or now < self.lock_until:
+            return
+        if self.paused and self.request is not None and not self.request.done():
+            if now-self.last_query < 2.:
+                return
+            raise RuntimeError('planner query timed out')
+        self.next_decision = now + .5
+        if now-self.scan_time > 1.5:
+            if now-node.task_start > 3.:
+                raise RuntimeError('no fresh map-frame scan')
+            return
+        if self.reference is None:
+            self.reference = node.geometry.plan(self.pose, task.position)
+        block = self.tracker.obstruction(self.reference, self.pose, now)
+        state = node.latest_state
+        sustained = (state is not None and now-node.latest_state_time < 1.5
+                     and state.sustained_block)
+        if not block and not sustained:
+            self.blocked = False
+            self.waited = 0.
+            if self.paused:
+                self.action = None
+                self.resume(task, now)
+            elif self.action == DETOUR:
+                self.action = None
+            return
+        if math.dist(self.pose, task.position) < .4:
+            if self.paused:
+                self.resume(task, now)
+            return
+        if not self.blocked:
+            node.blocked_events += 1
+            self.blocked = True
+        distance, lateral, width, speed, confidence = 1., 0., .5, 0., 0.
+        if block:
+            track, distance, lateral = block
+            width, speed, confidence = track.width, track.speed, min(1., track.hits/6)
+        extra = None
+        if block and now-self.plan_time < 1.8:
+            extra = bypass_extra(self.plan, self.pose, task.position,
+                                 self.tracker.tracks, self.reference)
+        then, old = self.history[0]
+        progress = (node.travel_distance-old)/max(.1, now-then)
+        if self.action == DETOUR and not self.paused and extra is not None and progress > .04:
+            return
+        candidates = [t for t in self.tasks if t.state in ('pending', 'deferred')
+                      and t.attempts <= node.max_attempts and now >= t.defer_until]
+        obs = Encounter(self.tasks.index(task), distance, width, speed, lateral,
+                        confidence, self.waited, extra, progress, node.switch_count)
+        action = self.decide(candidates, obs)
+        self.action = action
+        if action == DETOUR:
+            # NavigateToPose already tracks this fresh Nav2 plan. Never command cmd_vel.
+            self.lock_until = now + 3.
+            if self.paused:
+                self.resume(task, now)
+        elif self.paused:
+            if action == WAIT:
+                self.lock_until = now + WAIT_SECONDS
+                self.waited += WAIT_SECONDS
+            else:
+                self.switch(task, action)
+        else:
+            self.cancel(action, now)
