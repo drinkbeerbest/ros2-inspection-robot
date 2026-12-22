@@ -44,6 +44,16 @@ class ScenarioManager(Node):
         self.auto_clear_after = float(self.declare_parameter(
             'auto_clear_after', 0.0).value)
         self.auto_block_near = float(self.declare_parameter('auto_block_near', 0.0).value)
+        self.auto_block2_task = str(self.declare_parameter(
+            'auto_block2_task', '').value)
+        self.auto_block2_name = str(self.declare_parameter(
+            'auto_block2_name', '').value)
+        self.auto_block2_near = float(self.declare_parameter(
+            'auto_block2_near', 0.0).value)
+        self.auto_block2_clear_after = float(self.declare_parameter(
+            'auto_block2_clear_after', 0.0).value)
+        self.secondary_triggered = False
+        self.secondary_armed_at = None
         blocker_config = self.declare_parameter('blocker_config', '').value
         self.models = {}
         if blocker_config:
@@ -53,7 +63,7 @@ class ScenarioManager(Node):
                 model['sdf'] = (config.parent / model['model']).read_text()
         self.robot_position = None
         self.armed_at = None
-        if self.auto_block_near > 0:
+        if self.auto_block_near > 0 or self.auto_block2_near > 0:
             self.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self.on_pose, 10)
         self.auto_triggered = False
         self.active_blockers = {}
@@ -79,7 +89,7 @@ class ScenarioManager(Node):
         self.events.publish(message)
 
     def on_event(self, msg):
-        if not self.auto_block_task or self.auto_triggered:
+        if not (self.auto_block_task or self.auto_block2_task):
             return
         try:
             payload = json.loads(msg.data)
@@ -87,13 +97,21 @@ class ScenarioManager(Node):
             return
         if not isinstance(payload, dict) or payload.get('event') != 'send_goal':
             return
-        if payload.get('task') != self.auto_block_task:
-            return
-        self.auto_triggered = True
-        self.get_logger().info(
-            f'auto scenario: blocking {self.auto_block_name} for task '
-            f'{self.auto_block_task}')
-        self.armed_at = self.now() + self.auto_block_delay
+        task = payload.get('task')
+        if (self.auto_block_task and not self.auto_triggered
+                and task == self.auto_block_task):
+            self.auto_triggered = True
+            self.get_logger().info(
+                f'auto scenario: blocking {self.auto_block_name} for task '
+                f'{self.auto_block_task}')
+            self.armed_at = self.now() + self.auto_block_delay
+        if (self.auto_block2_task and not self.secondary_triggered
+                and task == self.auto_block2_task):
+            self.secondary_triggered = True
+            self.secondary_armed_at = self.now() + self.auto_block_delay
+            self.get_logger().info(
+                f'auto scenario: blocking {self.auto_block2_name} for task '
+                f'{self.auto_block2_task}')
 
     def on_command(self, msg):
         command = msg.data.strip()
@@ -128,6 +146,22 @@ class ScenarioManager(Node):
             if nearby and self.spawn_client.service_is_ready():
                 self.block(self.auto_block_name)
                 self.armed_at = None
+        if self.secondary_armed_at is not None and now >= self.secondary_armed_at:
+            if self.auto_block2_near > 0:
+                model = self.models.get(self.auto_block2_name)
+                legacy = BLOCKERS.get(self.auto_block2_name)
+                if model is None and legacy is None:
+                    self.get_logger().warn(f'unknown blocker {self.auto_block2_name}')
+                    self.secondary_armed_at = None
+                else:
+                    position = model['position'] if model is not None else legacy[0]
+                    nearby = (self.robot_position is not None
+                              and math.dist(self.robot_position, position[:2]) <= self.auto_block2_near)
+            else:
+                nearby = True
+            if nearby and self.spawn_client.service_is_ready():
+                self.block(self.auto_block2_name)
+                self.secondary_armed_at = None
         for name, started in self.active_blockers.items():
             model = self.models.get(name, {})
             if 'destination' in model and name not in self.in_flight:
@@ -198,7 +232,10 @@ class ScenarioManager(Node):
             now = self.now()
             self.active_blockers[name] = now
             self.emit('blocked', name)
-            if self.auto_clear_at > 0.0:
+            if name == self.auto_block2_name and self.auto_block2_clear_after > 0.0:
+                self.pending.append(
+                    ('clear', name, now + self.auto_block2_clear_after))
+            elif self.auto_clear_at > 0.0:
                 self.pending.append(('clear', name, self.auto_clear_at))
             elif self.auto_clear_after > 0.0:
                 self.pending.append(

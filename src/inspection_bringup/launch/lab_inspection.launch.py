@@ -10,14 +10,23 @@ from nav2_common.launch import RewrittenYaml
 
 
 SCENARIOS = {
-    'clear': ('', '', '0.0', '0.0'),
-    'maintenance': ('A', 'network_cart', '1.65', '58.0'),
-    'crossing': ('A', 'corridor_crossing', '1.14', '4.0'),
+    'clear': {},
+    'maintenance': {
+        'task': 'A', 'blocker': 'network_cart', 'near': '1.65', 'clear_after': '58.0',
+    },
+    'crossing': {
+        'task': 'A', 'blocker': 'corridor_crossing', 'near': '1.14', 'clear_after': '4.0',
+    },
+    'demo': {
+        'task': 'A', 'blocker': 'network_cart', 'near': '1.65', 'clear_after': '58.0',
+        'second_task': 'A', 'second_blocker': 'corridor_crossing', 'second_near': '1.10',
+        'second_clear_after': '4.0',
+    },
 }
 
 
 def start_inspection(context, bringup):
-    task, blocker, distance, duration = SCENARIOS[LaunchConfiguration('scenario').perform(context)]
+    scenario = SCENARIOS[LaunchConfiguration('scenario').perform(context)]
     suffix = '_lite' if LaunchConfiguration('quality').perform(context) == 'lite' else ''
     parameters = RewrittenYaml(
         source_file=os.path.join(bringup, 'config', 'nav2_params.yaml'),
@@ -44,10 +53,14 @@ def start_inspection(context, bringup):
             'rviz': LaunchConfiguration('rviz'),
             'log_dir': LaunchConfiguration('log_dir'),
             'goal_timeout': '150.0',
-            'auto_block_task': task,
-            'auto_block_name': blocker,
-            'auto_block_near': distance,
-            'auto_clear_after': duration,
+            'auto_block_task': scenario.get('task', ''),
+            'auto_block_name': scenario.get('blocker', ''),
+            'auto_block_near': scenario.get('near', '0.0'),
+            'auto_clear_after': scenario.get('clear_after', '0.0'),
+            'auto_block2_task': scenario.get('second_task', ''),
+            'auto_block2_name': scenario.get('second_blocker', ''),
+            'auto_block2_near': scenario.get('second_near', '0.0'),
+            'auto_block2_clear_after': scenario.get('second_clear_after', '0.0'),
         }.items())]
 
 

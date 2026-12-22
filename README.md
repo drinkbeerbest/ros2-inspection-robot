@@ -80,10 +80,14 @@ python3 scripts/check_sim_rate.py
 也可以单独指定场景和策略。
 
 ```bash
+bash scripts/start_demo.sh
+bash scripts/start_demo.sh scenario:=demo strategy:=learned
 bash scripts/start_demo.sh scenario:=clear strategy:=fixed
 bash scripts/start_demo.sh scenario:=crossing strategy:=learned
 bash scripts/start_demo.sh scenario:=maintenance strategy:=rule
 ```
+
+不带参数时默认运行 `demo` 场景与 `learned` 策略：同一轮巡检中先出现横穿走廊的行人（短时干扰，机器人等待后继续），随后出现橙色维修推车封堵机房门洞（长时受阻，机器人暂缓 A 并完成其他站点，障碍撤除后返回 A 恢复）。
 
 启动第二版实验楼在线 SLAM 建图：
 

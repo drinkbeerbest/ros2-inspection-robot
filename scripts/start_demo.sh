@@ -17,7 +17,7 @@ export ROS_LOG_DIR="$HOME/.cache/ros_log"
 export PYTHONDONTWRITEBYTECODE=1
 
 if [ "$#" -eq 0 ]; then
-  set -- scenario:=maintenance strategy:=learned gui:=true rviz:=true
+  set -- scenario:=demo strategy:=learned gui:=true rviz:=true
 fi
 
 bash "$ROOT/scripts/stop_all.sh"

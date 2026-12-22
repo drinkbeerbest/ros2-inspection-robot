@@ -25,6 +25,10 @@ def generate_launch_description():
     auto_block_at = LaunchConfiguration('auto_block_at')
     auto_clear_at = LaunchConfiguration('auto_clear_at')
     auto_clear_after = LaunchConfiguration('auto_clear_after')
+    auto_block2_task = LaunchConfiguration('auto_block2_task')
+    auto_block2_name = LaunchConfiguration('auto_block2_name')
+    auto_block2_near = LaunchConfiguration('auto_block2_near')
+    auto_block2_clear_after = LaunchConfiguration('auto_block2_clear_after')
 
     navigation = IncludeLaunchDescription(
         PythonLaunchDescriptionSource(
@@ -90,6 +94,10 @@ def generate_launch_description():
             'auto_clear_after': auto_clear_after,
             'blocker_config': LaunchConfiguration('blocker_config'),
             'auto_block_near': LaunchConfiguration('auto_block_near'),
+            'auto_block2_task': auto_block2_task,
+            'auto_block2_name': auto_block2_name,
+            'auto_block2_near': auto_block2_near,
+            'auto_block2_clear_after': auto_block2_clear_after,
             'use_sim_time': True}])
 
     return LaunchDescription([
@@ -120,6 +128,10 @@ def generate_launch_description():
         DeclareLaunchArgument('auto_clear_after', default_value='0.0'),
         DeclareLaunchArgument('blocker_config', default_value=''),
         DeclareLaunchArgument('auto_block_near', default_value='0.0'),
+        DeclareLaunchArgument('auto_block2_task', default_value=''),
+        DeclareLaunchArgument('auto_block2_name', default_value=''),
+        DeclareLaunchArgument('auto_block2_near', default_value='0.0'),
+        DeclareLaunchArgument('auto_block2_clear_after', default_value='0.0'),
         navigation,
         state_node,
         scheduler_node,
