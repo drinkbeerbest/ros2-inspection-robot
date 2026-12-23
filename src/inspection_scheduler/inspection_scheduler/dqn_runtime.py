@@ -44,6 +44,7 @@ class DqnRuntime:
         self.next_target = None
         self.pose = None
         self.scan_time = -math.inf
+        self.scan_stale_since = None
         self.scans = deque(maxlen=6)
         self.history = deque(maxlen=16)
         self.counts = dict.fromkeys(ACTIONS, 0)
@@ -61,6 +62,7 @@ class DqnRuntime:
         self.lock_until = self.next_decision = 0.
         self.history.clear()
         self.blocked = False
+        self.scan_stale_since = None
         self.recovery_logged = False
         self.motion_candidate = None
         self.crossing_key = None
@@ -86,7 +88,7 @@ class DqnRuntime:
             msg = self.scans[0]
             stamp = Time.from_msg(msg.header.stamp)
             seconds = stamp.nanoseconds * 1e-9
-            if now-seconds > .45 or seconds < self.scan_time:
+            if now-seconds > 1.0 or seconds < self.scan_time:
                 self.scans.popleft()
                 continue
             try:
@@ -271,9 +273,12 @@ class DqnRuntime:
             raise RuntimeError('planner query timed out')
         self.next_decision = now + .5
         if now-self.scan_time > 1.5:
-            if now-node.task_start > 3.:
+            if self.scan_stale_since is None:
+                self.scan_stale_since = now
+            if now-node.task_start > 3. and now-self.scan_stale_since > 15.:
                 raise RuntimeError('no fresh map-frame scan')
             return
+        self.scan_stale_since = None
         if self.reference is None:
             self.reference = node.geometry.plan(self.pose, task.position)
         block = self.tracker.obstruction(self.reference, self.pose, now)

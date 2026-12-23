@@ -60,6 +60,19 @@ class RuntimeTest(unittest.TestCase):
         self.assertAlmostEqual(d.track_scan.call_args_list[0].args[2], 1.1)
         self.assertIs(d.tf.lookup_transform.call_args_list[1].args[2], times[1])
 
+    def test_transient_scan_gap_is_tolerated(self):
+        d = self.runtime
+        d.scan_time = 1.
+        d.node.task_start = 0.
+        d.node.goal_pending = False
+        d.tick(self.task, 4.)
+        self.assertEqual(d.scan_stale_since, 4.)
+        d.tick(self.task, 10.)
+        self.assertEqual(d.scan_stale_since, 4.)
+        d.scan_time = 11.
+        d.tick(self.task, 11.)
+        self.assertIsNone(d.scan_stale_since)
+
     def test_wait_and_resume(self):
         d = self.runtime
         d.tick(self.task, 1.)

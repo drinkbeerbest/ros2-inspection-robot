@@ -247,7 +247,8 @@ class InspectionScheduler(Node):
         self.dqn_failure = str(error)
         self.switching = 'adaptive'
         self.selection = 'learned' if self.model and self.geometry else 'nearest'
-        self.get_logger().warn(f'DQN disabled, using {self.selection}: {error}')
+        self.get_logger().error(
+            f'\033[1;31m[DQN FALLBACK] DQN 已降级为 {self.selection}，继续执行巡检: {error}\033[0m')
         self.log_event(self.active_task, 'dqn_fallback', str(error))
         if paused and self.active_task is not None:
             self.active_task.state = 'pending'
@@ -904,6 +905,8 @@ class InspectionScheduler(Node):
         }
         if self.strategy == 'dqn':
             summary['dqn_fallback'] = self.dqn_failure
+            summary['dqn_degraded'] = bool(self.dqn_failure)
+            summary['dqn_status'] = 'DQN_FALLBACK' if self.dqn_failure else 'DQN_ACTIVE'
             summary['decisions'] = self.dqn.counts if self.dqn is not None else {}
         if self.requires_inspection:
             summary['inspection_checks'] = self.inspection_checks
@@ -914,6 +917,10 @@ class InspectionScheduler(Node):
             json.dump(summary, handle, indent=2)
         self.log_event(None, 'run_end', json.dumps(summary))
         self.log_file.close()
+        if self.dqn_failure:
+            self.get_logger().error(
+                f'\033[1;31m[DQN FALLBACK] 本次运行已降级为 {self.selection}，摘要状态=DQN_FALLBACK: '
+                f'{self.dqn_failure}\033[0m')
         self.get_logger().info(f'run finished: {summary}')
 
 
