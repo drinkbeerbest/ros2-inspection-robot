@@ -85,7 +85,7 @@ def generate_launch_description():
         DeclareLaunchArgument('show_rviz', default_value='false'),
         DeclareLaunchArgument('pose_x', default_value='0.0'),
         DeclareLaunchArgument('pose_y', default_value='4.2'),
-        DeclareLaunchArgument('pose_theta', default_value='0.0'),
+        DeclareLaunchArgument('pose_theta', default_value='3.141592653589793'),
         DeclareLaunchArgument('lab_robot', default_value='false'),
         AppendEnvironmentVariable('GAZEBO_MODEL_PATH', os.path.join(bringup_dir, 'models')),
         AppendEnvironmentVariable('GAZEBO_MODEL_PATH', os.path.dirname(bringup_dir)),

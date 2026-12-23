@@ -8,7 +8,7 @@ from functools import partial
 
 import rclpy
 from action_msgs.msg import GoalStatus
-from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped
+from geometry_msgs.msg import PoseStamped, PoseWithCovarianceStamped, Twist
 from nav2_msgs.action import NavigateToPose
 from nav_msgs.msg import Odometry
 from rclpy.action import ActionClient
@@ -31,6 +31,7 @@ STATE_COLORS = {
     'pending': (0.65, 0.65, 0.65),
     'active': (0.10, 0.85, 0.20),
     'blocked': (1.00, 0.45, 0.00),
+    'aligning': (0.32, 0.88, 0.82),
     'checking': (0.32, 0.88, 0.82),
     'deferred': (1.00, 0.85, 0.10),
     'done': (0.20, 0.50, 1.00),
@@ -47,6 +48,10 @@ PRESETS = {
 
 def yaw_to_quaternion(yaw):
     return (0.0, 0.0, math.sin(yaw / 2.0), math.cos(yaw / 2.0))
+
+
+def angle_diff(target, source):
+    return (target - source + math.pi) % (2.0 * math.pi) - math.pi
 
 
 class InspectionScheduler(Node):
@@ -165,6 +170,24 @@ class InspectionScheduler(Node):
         self.last_check_frame_ns = None
         self.observed_asset = ''
         self.inspection_timeout = float(self.declare_parameter('inspection_timeout', 6.0).value)
+        self.inspection_confirmations = int(self.declare_parameter(
+            'inspection_confirmations', 2).value)
+        self.align_gain = float(self.declare_parameter('align_gain', 1.2).value)
+        self.align_max_omega = float(self.declare_parameter(
+            'align_max_omega', 0.35).value)
+        self.align_tolerance = float(self.declare_parameter(
+            'align_tolerance', 0.04).value)
+        self.align_timeout = float(self.declare_parameter('align_timeout', 6.0).value)
+        self.align_settle = float(self.declare_parameter('align_settle', 0.35).value)
+        self.search_after = float(self.declare_parameter('search_after', 1.8).value)
+        self.search_range = float(self.declare_parameter('search_range', 0.5).value)
+        self.search_timeout = float(self.declare_parameter('search_timeout', 8.0).value)
+        self.search_speed = float(self.declare_parameter('search_speed', 0.30).value)
+        self.visual_center_tolerance = float(self.declare_parameter(
+            'visual_center_tolerance', 0.12).value)
+        self.visual_gain = float(self.declare_parameter('visual_gain', 0.8).value)
+        self.visual_speed = float(self.declare_parameter('visual_speed', 0.22).value)
+        self.visual_timeout = float(self.declare_parameter('visual_timeout', 5.0).value)
         self.requires_inspection = any(task.asset_id for task in self.tasks)
         if self.requires_inspection:
             from cv_bridge import CvBridge
@@ -182,6 +205,7 @@ class InspectionScheduler(Node):
                                      qos_profile_sensor_data)
             self.create_subscription(String, '/inspection/scenario_event', self.on_scenario_event, 10)
 
+        self.align_pub = self.create_publisher(Twist, '/cmd_vel_nav', 10)
         self.action_client = ActionClient(
             self, NavigateToPose, 'navigate_to_pose')
         self.reinit_client = self.create_client(
@@ -192,10 +216,22 @@ class InspectionScheduler(Node):
             Empty, '/local_costmap/clear_entirely_local_costmap')
 
         self.amcl_pose = None
+        self.amcl_yaw = 0.0
         self.odom_pose = None
         self.odom_yaw = 0.0
         self.amcl_time = 0.0
         self.odom_time = 0.0
+        self.align_active = False
+        self.align_task = None
+        self.align_mode = None
+        self.align_started = 0.0
+        self.align_last_error = 0.0
+        self.align_zero_until = 0.0
+        self.search_done = False
+        self.search_start_yaw = 0.0
+        self.search_stage = 0
+        self.visual_error_x = 0.0
+        self.verify_count = 0
         self.latest_state = None
         self.latest_state_time = 0.0
         self.active_task = None
@@ -235,6 +271,7 @@ class InspectionScheduler(Node):
                 self.fallback(error)
 
         self.timer = self.create_timer(0.25, self.control_loop)
+        self.align_timer = self.create_timer(0.05, self.align_step)
         self.marker_timer = self.create_timer(1.0, self.publish_markers)
         self.get_logger().info(
             f'strategy={self.strategy} switching={self.switching} '
@@ -261,7 +298,11 @@ class InspectionScheduler(Node):
 
     def on_amcl(self, msg):
         p = msg.pose.pose.position
+        q = msg.pose.pose.orientation
         self.amcl_pose = (p.x, p.y, p.z)
+        self.amcl_yaw = math.atan2(
+            2.0 * (q.w * q.z + q.x * q.y),
+            1.0 - 2.0 * (q.y * q.y + q.z * q.z))
         self.amcl_time = self.now_seconds()
 
     def on_odom(self, msg):
@@ -291,6 +332,7 @@ class InspectionScheduler(Node):
         return now - self.last_scan_time < self.scan_timeout
 
     def enter_sensor_hold(self, now):
+        self.stop_alignment()
         if self.dqn is not None:
             self.dqn.reset()
         self.sensor_hold = True
@@ -351,6 +393,7 @@ class InspectionScheduler(Node):
         return True
 
     def enter_localization_hold(self, now):
+        self.stop_alignment()
         if self.dqn is not None:
             self.dqn.reset()
         self.localization_hold = True
@@ -394,22 +437,211 @@ class InspectionScheduler(Node):
             return self.amcl_pose
         return self.odom_pose
 
+    def current_yaw(self):
+        now = self.now_seconds()
+        if self.odom_pose is not None and now - self.odom_time < 1.0:
+            return self.odom_yaw
+        if self.amcl_pose is not None and now - self.amcl_time < 3.0:
+            return self.amcl_yaw
+        return None
+
+    def publish_align_velocity(self, angular=0.0):
+        command = Twist()
+        command.angular.z = float(angular)
+        self.align_pub.publish(command)
+
+    def stop_alignment(self):
+        if not self.align_active and self.align_task is None:
+            return
+        self.align_active = False
+        self.align_task = None
+        self.align_mode = None
+        self.publish_align_velocity(0.0)
+        self.align_zero_until = self.now_seconds() + self.align_settle
+
+    def begin_inspection_check(self, task):
+        self.align_active = False
+        self.align_task = None
+        self.align_zero_until = self.now_seconds() + self.align_settle
+        self.check_started_ns = self.get_clock().now().nanoseconds
+        self.last_check_frame_ns = None
+        self.observed_asset = ''
+        self.verify_count = 0
+        task.state = 'checking'
+
+    def start_alignment(self, task):
+        task.state = 'aligning'
+        self.search_done = False
+        self.log_event(task, 'at_station', f'waiting for asset {task.asset_id}')
+        yaw = self.current_yaw()
+        if yaw is None:
+            self.log_event(task, 'align_done', 'no pose, start check')
+            self.begin_inspection_check(task)
+            return
+        error = angle_diff(task.yaw, yaw)
+        self.align_last_error = error
+        if abs(error) <= self.align_tolerance:
+            self.log_event(task, 'align_done', f'err={error:.3f} elapsed=0.00')
+            self.begin_inspection_check(task)
+            return
+        self.align_task = task
+        self.align_mode = 'coarse'
+        self.align_active = True
+        self.align_started = self.now_seconds()
+        self.log_event(task, 'align_start',
+                       f'err={error:.3f} yaw={yaw:.2f} target={task.yaw:.2f}')
+        self.publish_align_velocity(0.0)
+
+    def finish_alignment(self, task, reason):
+        elapsed = self.now_seconds() - self.align_started
+        error = self.align_last_error
+        self.stop_alignment()
+        if task is not self.active_task:
+            return
+        self.begin_inspection_check(task)
+        self.log_event(task, 'align_done',
+                       f'{reason} err={error:.3f} elapsed={elapsed:.2f}')
+
+    def start_search(self, task):
+        yaw = self.current_yaw()
+        self.check_started_ns = None
+        self.search_done = True
+        self.search_start_yaw = yaw if yaw is not None else task.yaw
+        self.search_stage = 0
+        self.align_task = task
+        self.align_mode = 'search'
+        self.align_active = True
+        self.align_started = self.now_seconds()
+        self.align_last_error = 0.0
+        task.state = 'aligning'
+        self.log_event(task, 'align_search',
+                       f'start={self.search_start_yaw:.2f} range={self.search_range:.2f}')
+        self.publish_align_velocity(0.0)
+
+    def start_visual_align(self, task, error_x):
+        self.check_started_ns = None
+        self.last_check_frame_ns = None
+        self.verify_count = 0
+        self.visual_error_x = error_x
+        self.align_task = task
+        self.align_mode = 'visual'
+        self.align_active = True
+        self.align_started = self.now_seconds()
+        task.state = 'aligning'
+        self.log_event(task, 'align_visual', f'err_x={error_x:.3f}')
+        self.publish_align_velocity(0.0)
+
+    def finish_visual_align(self, task, reason):
+        elapsed = self.now_seconds() - self.align_started
+        error_x = self.visual_error_x
+        self.stop_alignment()
+        if task is not self.active_task:
+            return
+        self.begin_inspection_check(task)
+        self.log_event(task, 'align_done',
+                       f'{reason} err_x={error_x:.3f} elapsed={elapsed:.2f}')
+
+    def finish_search_miss(self, task, reason):
+        elapsed = self.now_seconds() - self.align_started
+        self.stop_alignment()
+        if task is not self.active_task:
+            return
+        status = 'wrong_tag' if self.observed_asset else 'no_tag'
+        self.record_inspection(task, status)
+        self.fail_or_retry(task, f'inspection {status} ({reason}, {elapsed:.1f}s)')
+
+    def align_step(self):
+        now = self.now_seconds()
+        if not self.align_active:
+            if now < self.align_zero_until:
+                self.publish_align_velocity(0.0)
+            return
+        task = self.align_task
+        if task is None or task is not self.active_task:
+            self.stop_alignment()
+            return
+        if self.align_mode == 'visual':
+            timeout = self.visual_timeout
+        elif self.align_mode == 'search':
+            timeout = self.search_timeout
+        else:
+            timeout = self.align_timeout
+        if now - self.align_started > timeout:
+            if self.align_mode == 'search':
+                self.finish_search_miss(task, 'search timeout')
+            elif self.align_mode == 'visual':
+                self.finish_visual_align(task, 'visual_timeout')
+            else:
+                self.finish_alignment(task, 'timeout')
+            return
+        if self.align_mode == 'visual':
+            if abs(self.visual_error_x) <= self.visual_center_tolerance:
+                self.finish_visual_align(task, 'visual_centered')
+                return
+            omega = max(-self.visual_speed,
+                        min(self.visual_speed,
+                            -self.visual_gain * self.visual_error_x))
+            self.publish_align_velocity(omega)
+            return
+        yaw = self.current_yaw()
+        if yaw is None:
+            if self.align_mode == 'search':
+                self.finish_search_miss(task, 'no pose')
+            else:
+                self.finish_alignment(task, 'no_pose')
+            return
+        if self.align_mode == 'search':
+            target = self.search_start_yaw + (
+                self.search_range if self.search_stage == 0 else -self.search_range)
+            error = angle_diff(target, yaw)
+            if abs(error) <= self.align_tolerance:
+                if self.search_stage == 0:
+                    self.search_stage = 1
+                    target = self.search_start_yaw - self.search_range
+                    error = angle_diff(target, yaw)
+                else:
+                    self.finish_search_miss(task, 'sweep complete')
+                    return
+            self.align_last_error = angle_diff(task.yaw, yaw)
+            omega = max(-self.search_speed, min(self.search_speed, self.align_gain * error))
+            self.publish_align_velocity(omega)
+            return
+        error = angle_diff(task.yaw, yaw)
+        self.align_last_error = error
+        if abs(error) <= self.align_tolerance:
+            self.finish_alignment(task, 'ok')
+            return
+        omega = max(-self.align_max_omega,
+                    min(self.align_max_omega, self.align_gain * error))
+        self.publish_align_velocity(omega)
+
     def on_task_state(self, msg):
         if self.active_task is not None and msg.task_id != self.active_task.task_id:
             return
         self.latest_state = msg
         self.latest_state_time = self.now_seconds()
 
+    def qr_center_error(self, decoded, width):
+        rect = getattr(decoded, 'rect', None)
+        if rect is None or width <= 0:
+            return 0.0
+        center = rect.left + rect.width / 2.0
+        return float((center - width / 2.0) / (width / 2.0))
+
     def on_inspection_image(self, message):
-        if self.check_started_ns is None:
+        locating = self.align_active and self.align_mode in ('search', 'visual')
+        if self.check_started_ns is None and not locating:
             return
         stamp = message.header.stamp
         frame_ns = stamp.sec * 1_000_000_000 + stamp.nanosec
-        if (frame_ns <= self.check_started_ns
-                or (self.last_check_frame_ns is not None
-                    and frame_ns - self.last_check_frame_ns < 300_000_000)):
+        if self.check_started_ns is not None and frame_ns <= self.check_started_ns:
             return
-        if self.now_seconds() >= self.check_started_ns / 1e9 + self.inspection_timeout:
+        interval = 150_000_000 if locating else 300_000_000
+        if (self.last_check_frame_ns is not None
+                and frame_ns - self.last_check_frame_ns < interval):
+            return
+        if (self.check_started_ns is not None
+                and self.now_seconds() >= self.check_started_ns / 1e9 + self.inspection_timeout):
             return
         self.last_check_frame_ns = frame_ns
 
@@ -421,14 +653,37 @@ class InspectionScheduler(Node):
             self.get_logger().debug(f'camera frame conversion failed: {error}')
             return
         task = self.active_task
+        if task is None:
+            return
+        decoded = self.decode_qr(image)
         codes = [result.data.decode('utf-8', errors='replace')
-                 for result in self.decode_qr(image)]
-        if task.asset_id in codes:
-            self.observed_asset = task.asset_id
-            self.record_inspection(task, 'verified')
-            self.complete_task(task)
+                 for result in decoded]
+        target = next((result for result in decoded
+                       if result.data.decode('utf-8', errors='replace')
+                       == task.asset_id), None)
+        if locating:
+            if self.align_mode == 'search':
+                if target is not None:
+                    error_x = self.qr_center_error(target, image.shape[1])
+                    self.start_visual_align(task, error_x)
+            elif self.align_mode == 'visual' and target is not None:
+                self.visual_error_x = self.qr_center_error(target, image.shape[1])
+            return
+        if target is not None:
+            error_x = self.qr_center_error(target, image.shape[1])
+            if abs(error_x) > self.visual_center_tolerance:
+                self.start_visual_align(task, error_x)
+                return
+            self.verify_count += 1
+            if self.verify_count >= self.inspection_confirmations:
+                self.observed_asset = task.asset_id
+                self.record_inspection(task, 'verified')
+                self.complete_task(task)
         elif codes:
             self.observed_asset = codes[0]
+            self.verify_count = 0
+        else:
+            self.verify_count = 0
 
     def on_scenario_event(self, message):
         if self.finished:
@@ -627,10 +882,19 @@ class InspectionScheduler(Node):
 
         task = self.active_task
         if self.check_started_ns is not None:
-            if now >= self.check_started_ns / 1e9 + self.inspection_timeout:
+            elapsed = now - self.check_started_ns / 1e9
+            if elapsed >= self.inspection_timeout:
                 status = 'wrong_tag' if self.observed_asset else 'no_tag'
+                if status == 'no_tag' and not self.search_done:
+                    self.start_search(task)
+                    return
                 self.record_inspection(task, status)
                 self.fail_or_retry(task, f'inspection {status}')
+            elif (not self.search_done and elapsed >= self.search_after
+                  and self.verify_count == 0):
+                self.start_search(task)
+            return
+        if self.align_active:
             return
         if self.dqn is not None:
             try:
@@ -817,6 +1081,7 @@ class InspectionScheduler(Node):
             lambda result: self.on_result(result, task, request_id))
 
     def suspend_task(self, task, reason):
+        self.stop_alignment()
         self.switch_count += 1
         self.cancelling = True
         if self.goal_handle is not None:
@@ -834,6 +1099,7 @@ class InspectionScheduler(Node):
         self.retry_after = self.now_seconds() + 1.5
 
     def fail_or_retry(self, task, reason):
+        self.stop_alignment()
         if 'nav status' in reason:
             self.clear_costmaps()
         task.attempts += 1
@@ -849,6 +1115,7 @@ class InspectionScheduler(Node):
         self.latest_state = None
 
     def complete_task(self, task):
+        self.stop_alignment()
         task.state = 'done'
         if (task.was_suspended if task.asset_id else task.attempts > 0):
             self.recovered_count += 1
@@ -872,11 +1139,11 @@ class InspectionScheduler(Node):
         if status == GoalStatus.STATUS_SUCCEEDED:
             if task.asset_id:
                 self.goal_handle = None
-                self.check_started_ns = self.get_clock().now().nanoseconds
+                self.check_started_ns = None
                 self.last_check_frame_ns = None
                 self.observed_asset = ''
-                task.state = 'checking'
-                self.log_event(task, 'at_station', f'waiting for asset {task.asset_id}')
+                self.verify_count = 0
+                self.start_alignment(task)
             else:
                 self.complete_task(task)
         else:
@@ -885,6 +1152,7 @@ class InspectionScheduler(Node):
     def finish_run(self):
         if self.finished:
             return
+        self.stop_alignment()
         self.finished = True
         duration = self.now_seconds() - (self.start_time or self.run_start)
         done = [task.task_id for task in self.tasks if task.state == 'done']
