@@ -28,3 +28,6 @@ power_crossing:
   destination: [-2.55, 5.05, 0.0]
   crossing_seconds: 3.5
   model: ../models/corridor_crossing.sdf
+demo_crate:
+  position: [0.25, 4.64, 0.30]
+  size: [0.46, 0.68, 0.60]

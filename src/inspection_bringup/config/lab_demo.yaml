@@ -1,0 +1,5 @@
+# Ordered triggers for the corridor on the approach to A. Distances in metres,
+# durations in simulation seconds. Each obstacle must clear before the next.
+- {task: A, name: power_crossing, near: 1.25, duration: 4.0}
+- {task: A, name: demo_crate, near: 1.85, duration: 16.0}
+- {task: A, name: network_cart, near: 1.65, duration: 58.0}

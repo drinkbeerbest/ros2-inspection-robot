@@ -62,7 +62,9 @@ colcon build --base-paths src --symlink-install
 source install/setup.bash
 ```
 
-默认使用标准模型、维修封堵场景和学习型策略。以下命令会同时打开 Gazebo 与 RViz。
+### 一轮展示等待、绕行和切站
+
+启动脚本默认选择轻量版 `demo`，同时打开 Gazebo 与 RViz，自动使用 Dueling Double DQN 和包内的 `calibrated_ddqn.npz`。脚本会先调用 `stop_all.sh` 清理已有仿真进程。要保留其他 ROS 进程，请使用[综合演示说明](docs/综合演示.md)中的独立启动命令。
 
 ```bash
 bash scripts/start_demo.sh
@@ -85,7 +87,7 @@ python3 scripts/check_sim_rate.py
 
 ```bash
 bash scripts/start_demo.sh
-bash scripts/start_demo.sh scenario:=demo strategy:=learned
+bash scripts/start_demo.sh scenario:=demo_pair strategy:=learned
 bash scripts/start_demo.sh scenario:=clear strategy:=fixed
 bash scripts/start_demo.sh scenario:=crossing strategy:=learned
 bash scripts/start_demo.sh scenario:=maintenance strategy:=rule
@@ -97,7 +99,7 @@ bash scripts/start_demo.sh scenario:=mixed strategy:=dqn quality:=lite gui:=fals
 bash scripts/start_demo.sh scenario:=clear
 ```
 
-不带参数时默认运行 `demo` 场景与 `learned` 策略：同一轮巡检中先出现横穿走廊的行人（短时干扰，机器人等待后继续），随后出现橙色维修推车封堵机房门洞（长时受阻，机器人暂缓 A 并完成其他站点，障碍撤除后返回 A 恢复）。
+综合演示中，机器人在前往 A 站的走廊上依次遇到行人、箱子和维修推车。观察 RViz 中的 `WAIT`、`DETOUR` 和 `SWITCH A -> D`，再看 D 站核验和 A 站重访。障碍按位置触发，动作由模型在线选择。原双障碍演示可用 `scenario:=demo_pair`，八场基准中的 `mixed` 保持不变。直接运行实验楼 launch 且不指定场景时，默认仍是 `maintenance` 和 `learned`。
 
 手动放障模式下，调度器会在受阻后 12 秒重试，单轮最多重试 5 次并自动进入最多 3 轮恢复，重新出发前清理代价地图；AMCL 定位异常时会被拦截并通过里程计位姿自动拉回，避免落入封闭区域反复规划失败。
 

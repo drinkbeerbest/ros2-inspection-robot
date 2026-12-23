@@ -10,7 +10,7 @@ import signal
 import subprocess
 import time
 
-from summarize_scheduling import SCENES, summarize
+from summarize_scheduling import SCENES, SUPPORTED_SCENES, summarize
 
 STRATEGIES = ('fixed', 'rule', 'learned', 'dqn')
 
@@ -63,7 +63,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--repeats', type=int, default=5)
     parser.add_argument('--timeout', type=float, default=900.)
-    parser.add_argument('--scenes', choices=SCENES, nargs='+', default=SCENES)
+    parser.add_argument('--scenes', choices=SUPPORTED_SCENES, nargs='+', default=SCENES)
     parser.add_argument('--strategies', choices=STRATEGIES, nargs='+', default=STRATEGIES)
     parser.add_argument('--dqn-weights', type=Path)
     parser.add_argument('--output', type=Path, default=Path('results/raw'))

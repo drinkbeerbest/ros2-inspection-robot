@@ -5,7 +5,7 @@ from launch import LaunchDescription
 from launch.actions import DeclareLaunchArgument
 from launch.actions import IncludeLaunchDescription, OpaqueFunction
 from launch.launch_description_sources import PythonLaunchDescriptionSource
-from launch.substitutions import LaunchConfiguration
+from launch.substitutions import LaunchConfiguration, PythonExpression
 from nav2_common.launch import RewrittenYaml
 
 
@@ -34,7 +34,8 @@ SCENARIOS = {
         'second_task': 'B', 'second_blocker': 'power_crossing', 'second_near': '1.35',
         'second_clear_after': '4.0',
     },
-    'demo': {
+    'demo': {'sequence': 'lab_demo.yaml'},
+    'demo_pair': {
         'task': 'A', 'blocker': 'network_cart', 'near': '1.65', 'clear_after': '58.0',
         'second_task': 'A', 'second_blocker': 'corridor_crossing', 'second_near': '1.2',
         'second_clear_after': '4.0',
@@ -61,6 +62,8 @@ def start_inspection(context, bringup):
             'map': os.path.join(bringup, 'maps', 'lab_inspection.yaml'),
             'task_config': os.path.join(bringup, 'config', 'lab_tasks.yaml'),
             'blocker_config': os.path.join(bringup, 'config', f'lab_blockers{suffix}.yaml'),
+            'sequence_file': (os.path.join(bringup, 'config', scenario['sequence'])
+                              if 'sequence' in scenario else ''),
             'params_file': parameters,
             'lab_robot': 'true',
             'strategy': LaunchConfiguration('strategy'),
@@ -85,13 +88,20 @@ def start_inspection(context, bringup):
 
 def generate_launch_description():
     bringup = get_package_share_directory('inspection_bringup')
+
+    def demo_default(demo, other):
+        return PythonExpression([repr(demo), " if '", LaunchConfiguration('scenario'),
+                                 "' == 'demo' else ", repr(other)])
+
     return LaunchDescription([
         DeclareLaunchArgument('quality', default_value='standard', choices=['lite', 'standard']),
         DeclareLaunchArgument('scenario', default_value='maintenance', choices=list(SCENARIOS)),
-        DeclareLaunchArgument('dqn_weights', default_value=os.path.join(
-            get_package_share_directory('inspection_scheduler'), 'models', 'dueling_ddqn.npz')),
+        DeclareLaunchArgument('dqn_weights', default_value=[
+            os.path.join(get_package_share_directory('inspection_scheduler'), 'models', ''),
+            demo_default('calibrated_ddqn.npz', 'dueling_ddqn.npz')]),
         DeclareLaunchArgument('record_scans', default_value='false', choices=['true', 'false']),
-        DeclareLaunchArgument('strategy', default_value='learned', choices=['fixed', 'rule', 'learned', 'dqn']),
+        DeclareLaunchArgument('strategy', default_value=demo_default('dqn', 'learned'),
+                              choices=['fixed', 'rule', 'learned', 'dqn']),
         DeclareLaunchArgument('switching', default_value=''),
         DeclareLaunchArgument('selection', default_value=''),
         DeclareLaunchArgument('gui', default_value='true'),

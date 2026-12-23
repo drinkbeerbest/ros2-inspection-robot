@@ -16,9 +16,15 @@ fi
 export ROS_LOG_DIR="$HOME/.cache/ros_log"
 export PYTHONDONTWRITEBYTECODE=1
 
-if [ "$#" -eq 0 ]; then
-  set -- scenario:=demo strategy:=learned gui:=true rviz:=true
-fi
+# Keep the presentation selected when only a window or quality flag is passed.
+case " $* " in
+  *" scenario:="*) ;;
+  *) set -- scenario:=demo "$@" ;;
+esac
+case " $* " in
+  *" quality:="*) ;;
+  *" scenario:=demo "*) set -- quality:=lite "$@" ;;
+esac
 
 bash "$ROOT/scripts/stop_all.sh"
 

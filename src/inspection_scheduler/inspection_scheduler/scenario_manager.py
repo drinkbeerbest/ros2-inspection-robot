@@ -7,6 +7,8 @@ import yaml
 from gazebo_msgs.srv import DeleteEntity, SetEntityState, SpawnEntity
 from geometry_msgs.msg import PoseWithCovarianceStamped
 from rclpy.node import Node
+
+from .scenario_sequence import ScenarioSequence
 from std_msgs.msg import String
 
 
@@ -64,9 +66,12 @@ class ScenarioManager(Node):
                     model['sdf'] = self.box_sdf(key, (0., 0., 0.), model['size'])
                 else:
                     model['sdf'] = (config.parent / model['model']).read_text()
+        sequence_file = self.declare_parameter('sequence_file', '').value
+        self.sequence = ScenarioSequence(
+            yaml.safe_load(Path(sequence_file).read_text()) if sequence_file else [], self.models)
         self.robot_position = None
         self.armed_at = None
-        if self.auto_block_near > 0 or self.auto_block2_near > 0:
+        if self.sequence.current or self.auto_block_near > 0 or self.auto_block2_near > 0:
             self.create_subscription(PoseWithCovarianceStamped, '/amcl_pose', self.on_pose, 10)
         self.auto_triggered = False
         self.active_blockers = {}
@@ -92,13 +97,16 @@ class ScenarioManager(Node):
         self.events.publish(message)
 
     def on_event(self, msg):
-        if not (self.auto_block_task or self.auto_block2_task):
+        if not (self.sequence.current or self.auto_block_task or self.auto_block2_task):
             return
         try:
             payload = json.loads(msg.data)
         except json.JSONDecodeError:
             return
-        if not isinstance(payload, dict) or payload.get('event') != 'send_goal':
+        if not isinstance(payload, dict):
+            return
+        self.sequence.on_event(payload.get('event'), payload.get('task'))
+        if payload.get('event') != 'send_goal':
             return
         task = payload.get('task')
         if (self.auto_block_task and not self.auto_triggered
@@ -127,6 +135,9 @@ class ScenarioManager(Node):
 
     def process_queue(self):
         now = self.now()
+        if (not self.active_blockers and not self.in_flight
+                and self.sequence.ready(self.robot_position) and self.spawn_client.service_is_ready()):
+            self.block(self.sequence.current['name'])
         if (self.auto_block_at > 0.0 and not self.auto_triggered
                 and self.auto_block_name and now >= self.auto_block_at):
             self.auto_triggered = True
@@ -241,7 +252,10 @@ class ScenarioManager(Node):
             now = self.now()
             self.active_blockers[name] = now
             self.emit('blocked', name)
-            if name == self.auto_block2_name and self.auto_block2_clear_after > 0.0:
+            step = self.sequence.current
+            if step and name == step['name']:
+                self.pending.append(('clear', name, now + step['duration']))
+            elif name == self.auto_block2_name and self.auto_block2_clear_after > 0.0:
                 self.pending.append(
                     ('clear', name, now + self.auto_block2_clear_after))
             elif self.auto_clear_at > 0.0:
@@ -300,6 +314,7 @@ class ScenarioManager(Node):
         self.active_blockers.pop(name, None)
         self.move_calls.pop(name, None)
         self.emit('cleared', name)
+        self.sequence.cleared(name)
 
 
 def main():

@@ -1,0 +1,2 @@
+trial,strategy,scene,status,verified,order,triggers,duration,distance,switches,recovered,waits,detours,before_obstacle,during_obstacle,fallback
+demo,dqn,demo,ok,4,BCDA,3,159.3,18.51,1,1,26,1,0,WAIT WAIT WAIT DETOUR D WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT,

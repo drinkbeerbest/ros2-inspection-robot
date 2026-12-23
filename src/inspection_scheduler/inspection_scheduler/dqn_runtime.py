@@ -188,7 +188,11 @@ class DqnRuntime:
         marker.color.r, marker.color.g, marker.color.b, marker.color.a = (.15, .83, 1., 1.)
         values = [f'{a} {q:.2f}' if valid else f'{a} --'
                   for a, q, valid in zip(ACTIONS, data['q'], data['mask'])]
-        marker.text = 'Dueling DDQN  |  ' + data['action'] + '\n' + '   '.join(values)
+        action = data['action']
+        if action in STATIONS:
+            action = (f"SWITCH {data['current']} -> {action}" if data['current']
+                      else f"GO TO {action}")
+        marker.text = 'Dueling DDQN  |  ' + action + '\n' + '   '.join(values)
         marker.lifetime.sec = 6
         array = MarkerArray(markers=[marker])
         for t in self.tracker.tracks:

@@ -7,6 +7,41 @@ from pathlib import Path
 SCENES = ('clear', 'crossing', 'maintenance', 'partial_block', 'slow_crossing',
           'long_detour', 'changing', 'mixed')
 
+# The demonstration is opt-in, separate from the eight benchmark cases.
+SUPPORTED_SCENES = SCENES + ('demo',)
+DEMO_STAGES = ('power_crossing', 'demo_crate', 'network_cart')
+
+
+def demo_issues(timeline, require_actions):
+    """Audit actual actions under each obstacle, never feed them back to the robot."""
+    expected = [(e, name) for name in DEMO_STAGES for e in ('scenario_blocked', 'scenario_cleared')]
+    changes = []
+    previous = ''
+    observed = []
+    for _, task, event, action, active, _ in timeline:
+        if event == 'scenario_blocked':
+            changes.append((event, active))
+        elif event == 'scenario_cleared':
+            changes.append((event, previous))
+        previous = active
+        observed.append((event, task, action, active))
+    if changes != expected:
+        return ['demo_sequence']
+    if not require_actions:
+        return []
+    # Allow extra WAIT requests. A single WAIT at the cart cannot stand in
+    # for a WAIT during the pedestrian crossing.
+    cart = DEMO_STAGES[2]
+    required = [('decision', 'A', 'WAIT', DEMO_STAGES[0]),
+                ('decision', 'A', 'DETOUR', DEMO_STAGES[1]),
+                ('decision', 'A', 'D', cart),
+                ('suspend', 'A', '', cart),
+                ('inspection_verified', 'D', '', cart),
+                ('inspection_verified', 'A', '', ''),
+                ('recovered', 'A', '', '')]
+    stream = iter(observed)
+    return [] if all(item in stream for item in required) else ['demo_actions']
+
 
 def summarize(folder, scene):
     summary = next(folder.glob('*_summary.json'), None)
@@ -20,7 +55,7 @@ def summarize(folder, scene):
     with source.open() as handle:
         events = list(csv.DictReader(handle))
     triggers = [r for r in events if r['event'] == 'scenario_blocked']
-    expected = 0 if scene == 'clear' else 2 if scene == 'mixed' else 1
+    expected = {'clear': 0, 'mixed': 2, 'demo': len(DEMO_STAGES)}.get(scene, 1)
     checks = info.get('inspection_checks', [])
     fallback = info.get('dqn_fallback')
     issues = []
@@ -72,6 +107,8 @@ def summarize(folder, scene):
             detail = e['note']
         if event not in ('run_start', 'select', 'run_end'):
             timeline.append([e['sim_time'], e['task_id'], event, action, '+'.join(sorted(active)), detail])
+    if scene == 'demo':
+        issues.extend(demo_issues(timeline, info['strategy'] == 'dqn'))
     metrics = dict(strategy=info['strategy'], scene=scene, status='+'.join(issues) or 'ok',
                    verified=len(verified), order=''.join(order), triggers=len(triggers),
                    duration=info['duration'], distance=info['distance'],
@@ -90,8 +127,8 @@ def export(root, out):
         writer = None
         for folder in sorted({f.parent for f in root.rglob('run_*.csv')}):
             name = folder.name
-            scene = name if name in SCENES else name.partition('_')[2].rpartition('_')[0]
-            if scene not in SCENES:
+            scene = name if name in SUPPORTED_SCENES else name.partition('_')[2].rpartition('_')[0]
+            if scene not in SUPPORTED_SCENES:
                 raise ValueError(f'unknown scene for {folder}')
             metrics, rows = summarize(folder, scene)
             trial = str(folder.relative_to(root))
