@@ -15,11 +15,13 @@ from summarize_scheduling import SCENES, summarize
 STRATEGIES = ('fixed', 'rule', 'learned', 'dqn')
 
 
-def trial(folder, scene, strategy, timeout):
+def trial(folder, scene, strategy, timeout, weights=None):
     folder.mkdir(parents=True)
     cmd = ['ros2', 'launch', 'inspection_bringup', 'lab_inspection.launch.py',
            'gui:=false', 'rviz:=false', 'quality:=lite', f'log_dir:={folder}',
            f'strategy:={strategy}', f'scenario:={scene}']
+    if strategy == 'dqn' and weights is not None:
+        cmd.append(f'dqn_weights:={weights.resolve()}')
     if not os.environ.get('DISPLAY') and shutil.which('xvfb-run'):
         cmd = ['xvfb-run', '-a'] + cmd
     with (folder/'launch.log').open('w') as log:
@@ -63,8 +65,11 @@ if __name__ == '__main__':
     parser.add_argument('--timeout', type=float, default=900.)
     parser.add_argument('--scenes', choices=SCENES, nargs='+', default=SCENES)
     parser.add_argument('--strategies', choices=STRATEGIES, nargs='+', default=STRATEGIES)
+    parser.add_argument('--dqn-weights', type=Path)
     parser.add_argument('--output', type=Path, default=Path('results/raw'))
     args = parser.parse_args()
+    if args.dqn_weights and not args.dqn_weights.is_file():
+        parser.error('missing DQN weights')
     if not shutil.which('ros2'):
         parser.error('source ROS2 Humble and your workspace first')
     root = args.output.resolve()/datetime.now().strftime('scheduling_%Y%m%d_%H%M%S')
@@ -78,6 +83,6 @@ if __name__ == '__main__':
                 for strategy in args.strategies:
                     out = root/f'{strategy}_{scene}_{i}'
                     print(out, flush=True)
-                    row = trial(out, scene, strategy, args.timeout)
+                    row = trial(out, scene, strategy, args.timeout, args.dqn_weights)
                     writer.writerow([strategy, scene, i]+row)
                     f.flush()

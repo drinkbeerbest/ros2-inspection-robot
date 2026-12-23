@@ -10,6 +10,7 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'training'))
 sys.path.insert(0, str(ROOT/'scripts'))
+from compare_gazebo import compare
 from summarize_scheduling import summarize
 
 
@@ -58,3 +59,27 @@ class TrialTests(unittest.TestCase):
             metrics, _ = summarize(d, 'maintenance')
             self.assertEqual(metrics['status'], 'fallback+scenario_missed+incomplete')
             self.assertEqual(metrics['verified'], 0)
+
+    def test_does_not_average_an_incomplete_run(self):
+        a = dict(status='ok', duration=150., distance=19., switches=1)
+        b = dict(a, status='incomplete', duration=40.)
+        pairs = list(compare({('clear', '1'): a}, {('clear', '1'): b}))
+        self.assertEqual(len(pairs), 8)
+        self.assertTrue(all(p['delta_duration'] == '' for p in pairs))
+
+    def test_missing_summary_preserves_failure(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            folder = Path(tmp)
+            (folder/'run_dqn_trial.csv').write_text('event,sim_time,task_id,note\n')
+            data, _ = summarize(folder, 'clear')
+            self.assertEqual(data['status'], 'no_summary+incomplete')
+            self.assertEqual(data['duration'], '')
+
+    def test_weights_on_shared_input(self):
+        from inspection_scheduler.dqn_policy import Policy, Station, encode
+        net = Policy(ROOT/'src/inspection_scheduler/models/calibrated_ddqn.npz')
+        x, mask = encode([Station(True, 3., 15., 1.)]*4)
+        action, q = net.choose(x, mask)
+        self.assertTrue(mask[action])
+        self.assertTrue(np.isfinite(q).all())
