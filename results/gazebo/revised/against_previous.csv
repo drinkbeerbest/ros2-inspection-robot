@@ -1,0 +1,9 @@
+scene,repeat,baseline_status,candidate_status,baseline_duration,candidate_duration,delta_duration,baseline_distance,candidate_distance,delta_distance,baseline_switches,candidate_switches,delta_switches
+clear,1,ok,ok,106.0,107.0,1.0,18.22,18.32,0.1,0,0,0.0
+crossing,1,ok,ok,110.8,109.3,-1.5,18.36,18.45,0.09,0,0,0.0
+maintenance,1,ok,ok,151.5,151.0,-0.5,18.01,17.99,-0.02,1,1,0.0
+partial_block,1,ok,ok,111.5,110.8,-0.7,18.98,18.71,-0.27,0,0,0.0
+slow_crossing,1,ok,ok,193.0,117.5,-75.5,18.7,18.3,-0.4,0,0,0.0
+long_detour,1,ok,ok,159.0,118.8,-40.2,18.3,20.16,1.86,3,0,-3.0
+changing,1,ok,ok,129.5,117.5,-12.0,18.65,18.34,-0.31,0,0,0.0
+mixed,1,ok,ok,150.0,150.8,0.8,17.86,18.01,0.15,1,1,0.0

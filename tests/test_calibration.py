@@ -108,6 +108,26 @@ class TrialTests(unittest.TestCase):
                 self.assertEqual(decisions, {r['trial'] for r in trials})
                 verify(events, policy)
 
+    def test_revised_gazebo_pairs_and_masks(self):
+        folder = ROOT/'results/gazebo'
+        revised = read(folder/'revised/runs.csv')
+        self.assertEqual(set(revised), {(scene, '1') for scene in SCENES})
+        for group, name in [('candidate', 'previous'), ('rule', 'rule')]:
+            baseline = read(folder/group/'runs.csv')
+            computed = [{k: str(v) for k, v in row.items()}
+                        for row in compare(baseline, revised)]
+            with (folder/f'revised/against_{name}.csv').open() as stream:
+                self.assertEqual(computed, list(csv.DictReader(stream)))
+        with (folder/'revised/events.csv').open() as stream:
+            events = list(csv.DictReader(stream))
+        decisions = [r for r in events if r['event'] == 'decision']
+        self.assertEqual({r['scene'] for r in decisions}, set(SCENES))
+        for r in decisions:
+            if r['task'] != '-':
+                self.assertIn('bypass', json.loads(r['detail']))
+        policy = Policy(ROOT/'src/inspection_scheduler/models/calibrated_ddqn.npz')
+        verify(decisions, policy)
+
     def test_weights_on_shared_input(self):
         from inspection_scheduler.dqn_policy import Station, encode
         net = Policy(ROOT/'src/inspection_scheduler/models/calibrated_ddqn.npz')

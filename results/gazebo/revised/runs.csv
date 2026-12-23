@@ -1,0 +1,9 @@
+trial,strategy,scene,status,verified,order,triggers,duration,distance,switches,recovered,waits,detours,before_obstacle,during_obstacle,fallback
+changing,dqn,changing,ok,4,BCAD,1,117.5,18.34,0,0,5,0,0,WAIT WAIT WAIT WAIT WAIT,
+clear,dqn,clear,ok,4,BCAD,0,107.0,18.32,0,0,0,0,0,,
+crossing,dqn,crossing,ok,4,BCAD,1,109.3,18.45,0,0,1,0,0,WAIT,
+long_detour,dqn,long_detour,ok,4,BCAD,1,118.8,20.16,0,0,0,2,0,DETOUR DETOUR,
+maintenance,dqn,maintenance,ok,4,BCDA,1,151.0,17.99,1,1,23,0,0,D WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT,
+mixed,dqn,mixed,ok,4,BCDA,2,150.8,18.01,1,1,23,0,0,D WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT WAIT,
+partial_block,dqn,partial_block,ok,4,BCAD,1,110.8,18.71,0,0,1,1,0,WAIT DETOUR,
+slow_crossing,dqn,slow_crossing,ok,4,BCAD,1,117.5,18.3,0,0,4,0,0,WAIT WAIT WAIT WAIT,
