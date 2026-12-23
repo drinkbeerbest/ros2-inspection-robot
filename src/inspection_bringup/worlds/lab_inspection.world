@@ -21,7 +21,7 @@
     <plugin name="scenario_state" filename="libgazebo_ros_state.so">
       <ros><namespace>/gazebo</namespace></ros><update_rate>10</update_rate>
     </plugin>
-    <gui><camera name="lab_overview"><pose>-8.37 1.09 19.70 0 1.142 0.2915</pose></camera></gui>
+    <gui><camera name="lab_overview"><pose>8.37 4.20 19.70 0 1.1694 3.14159265</pose></camera></gui>
     <model name="tiles"><static>true</static><pose>0.0000 0.0000 0 0 0 0</pose><link name="geometry">
       <visual name="finish"><geometry><mesh><uri>model://lab_assets/tiles.dae</uri></mesh></geometry><cast_shadows>false</cast_shadows></visual>
     </link></model>
