@@ -49,9 +49,9 @@ def start_inspection(context, bringup):
     parameters = RewrittenYaml(
         source_file=os.path.join(bringup, 'config', 'nav2_params.yaml'),
         param_rewrites={
-            'controller_server.ros__parameters.general_goal_checker.xy_goal_tolerance': '0.25',
-            'controller_server.ros__parameters.general_goal_checker.yaw_goal_tolerance': '0.22',
-            'controller_server.ros__parameters.FollowPath.xy_goal_tolerance': '0.25',
+            'controller_server.ros__parameters.general_goal_checker.xy_goal_tolerance': '0.20',
+            'controller_server.ros__parameters.general_goal_checker.yaw_goal_tolerance': '0.12',
+            'controller_server.ros__parameters.FollowPath.xy_goal_tolerance': '0.20',
         },
         convert_types=True)
 
