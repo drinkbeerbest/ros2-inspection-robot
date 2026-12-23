@@ -1,0 +1,159 @@
+trial,strategy,scene,sim_time,task,event,action,active,detail
+changing,rule,changing,15.00,B,send_goal,,,
+changing,rule,changing,37.90,B,at_station,,,
+changing,rule,changing,38.00,B,inspection_verified,,,PWR-C01 / PWR-C01
+changing,rule,changing,38.00,B,arrive,,,
+changing,rule,changing,38.30,C,send_goal,,,
+changing,rule,changing,58.40,C,at_station,,,
+changing,rule,changing,58.60,C,inspection_verified,,,LAB-E01 / LAB-E01
+changing,rule,changing,58.60,C,arrive,,,
+changing,rule,changing,58.80,A,send_goal,,,
+changing,rule,changing,85.60,-,scenario_blocked,,stop_go,
+changing,rule,changing,96.90,-,scenario_cleared,,,
+changing,rule,changing,105.80,A,at_station,,,
+changing,rule,changing,106.00,A,inspection_verified,,,NET-R01 / NET-R01
+changing,rule,changing,106.00,A,arrive,,,
+changing,rule,changing,106.30,D,send_goal,,,
+changing,rule,changing,120.20,D,at_station,,,
+changing,rule,changing,120.40,D,inspection_verified,,,ENV-S01 / ENV-S01
+changing,rule,changing,120.40,D,arrive,,,
+clear,rule,clear,15.00,B,send_goal,,,
+clear,rule,clear,38.30,B,at_station,,,
+clear,rule,clear,38.40,B,inspection_verified,,,PWR-C01 / PWR-C01
+clear,rule,clear,38.40,B,arrive,,,
+clear,rule,clear,38.50,C,send_goal,,,
+clear,rule,clear,59.50,C,at_station,,,
+clear,rule,clear,59.70,C,inspection_verified,,,LAB-E01 / LAB-E01
+clear,rule,clear,59.70,C,arrive,,,
+clear,rule,clear,59.80,A,send_goal,,,
+clear,rule,clear,107.20,A,at_station,,,
+clear,rule,clear,107.40,A,inspection_verified,,,NET-R01 / NET-R01
+clear,rule,clear,107.40,A,arrive,,,
+clear,rule,clear,107.50,D,send_goal,,,
+clear,rule,clear,121.40,D,at_station,,,
+clear,rule,clear,121.60,D,inspection_verified,,,ENV-S01 / ENV-S01
+clear,rule,clear,121.60,D,arrive,,,
+crossing,rule,crossing,15.00,B,send_goal,,,
+crossing,rule,crossing,38.10,B,at_station,,,
+crossing,rule,crossing,38.30,B,inspection_verified,,,PWR-C01 / PWR-C01
+crossing,rule,crossing,38.30,B,arrive,,,
+crossing,rule,crossing,38.50,C,send_goal,,,
+crossing,rule,crossing,59.30,C,at_station,,,
+crossing,rule,crossing,59.40,C,inspection_verified,,,LAB-E01 / LAB-E01
+crossing,rule,crossing,59.40,C,arrive,,,
+crossing,rule,crossing,59.50,A,send_goal,,,
+crossing,rule,crossing,88.20,-,scenario_blocked,,corridor_crossing,
+crossing,rule,crossing,92.60,-,scenario_cleared,,,
+crossing,rule,crossing,110.40,A,at_station,,,
+crossing,rule,crossing,110.50,A,inspection_verified,,,NET-R01 / NET-R01
+crossing,rule,crossing,110.50,A,arrive,,,
+crossing,rule,crossing,110.80,D,send_goal,,,
+crossing,rule,crossing,124.90,D,at_station,,,
+crossing,rule,crossing,125.00,D,inspection_verified,,,ENV-S01 / ENV-S01
+crossing,rule,crossing,125.00,D,arrive,,,
+long_detour,rule,long_detour,15.00,B,send_goal,,,
+long_detour,rule,long_detour,37.80,B,at_station,,,
+long_detour,rule,long_detour,37.90,B,inspection_verified,,,PWR-C01 / PWR-C01
+long_detour,rule,long_detour,37.90,B,arrive,,,
+long_detour,rule,long_detour,38.00,C,send_goal,,,
+long_detour,rule,long_detour,58.40,C,at_station,,,
+long_detour,rule,long_detour,58.50,C,inspection_verified,,,LAB-E01 / LAB-E01
+long_detour,rule,long_detour,58.50,C,arrive,,,
+long_detour,rule,long_detour,58.80,A,send_goal,,,
+long_detour,rule,long_detour,84.10,-,scenario_blocked,,barrier,
+long_detour,rule,long_detour,122.30,A,at_station,,barrier,
+long_detour,rule,long_detour,122.50,A,inspection_verified,,barrier,NET-R01 / NET-R01
+long_detour,rule,long_detour,122.50,A,arrive,,barrier,
+long_detour,rule,long_detour,122.80,D,send_goal,,barrier,
+long_detour,rule,long_detour,137.20,D,at_station,,barrier,
+long_detour,rule,long_detour,137.30,D,inspection_verified,,barrier,ENV-S01 / ENV-S01
+long_detour,rule,long_detour,137.30,D,arrive,,barrier,
+maintenance,rule,maintenance,15.00,B,send_goal,,,
+maintenance,rule,maintenance,37.90,B,at_station,,,
+maintenance,rule,maintenance,38.10,B,inspection_verified,,,PWR-C01 / PWR-C01
+maintenance,rule,maintenance,38.10,B,arrive,,,
+maintenance,rule,maintenance,38.30,C,send_goal,,,
+maintenance,rule,maintenance,59.00,C,at_station,,,
+maintenance,rule,maintenance,59.40,C,inspection_verified,,,LAB-E01 / LAB-E01
+maintenance,rule,maintenance,59.40,C,arrive,,,
+maintenance,rule,maintenance,59.50,A,send_goal,,,
+maintenance,rule,maintenance,94.90,-,scenario_blocked,,network_cart,
+maintenance,rule,maintenance,112.30,A,suspend,,network_cart,blocked 8.1s >= 8.0s
+maintenance,rule,maintenance,113.80,D,send_goal,,network_cart,
+maintenance,rule,maintenance,124.60,D,at_station,,network_cart,
+maintenance,rule,maintenance,124.70,D,inspection_verified,,network_cart,ENV-S01 / ENV-S01
+maintenance,rule,maintenance,124.70,D,arrive,,network_cart,
+maintenance,rule,maintenance,124.80,A,send_goal,,network_cart,
+maintenance,rule,maintenance,142.00,A,suspend,,network_cart,blocked 8.1s >= 8.0s
+maintenance,rule,maintenance,153.20,-,scenario_cleared,,,
+maintenance,rule,maintenance,154.00,A,send_goal,,,
+maintenance,rule,maintenance,166.20,A,at_station,,,
+maintenance,rule,maintenance,166.30,A,inspection_verified,,,NET-R01 / NET-R01
+maintenance,rule,maintenance,166.30,A,recovered,,,
+mixed,rule,mixed,15.00,B,send_goal,,,
+mixed,rule,mixed,23.90,-,scenario_blocked,,power_crossing,
+mixed,rule,mixed,28.10,-,scenario_cleared,,,
+mixed,rule,mixed,38.00,B,at_station,,,
+mixed,rule,mixed,38.10,B,inspection_verified,,,PWR-C01 / PWR-C01
+mixed,rule,mixed,38.10,B,arrive,,,
+mixed,rule,mixed,38.30,C,send_goal,,,
+mixed,rule,mixed,59.30,C,at_station,,,
+mixed,rule,mixed,59.50,C,inspection_verified,,,LAB-E01 / LAB-E01
+mixed,rule,mixed,59.50,C,arrive,,,
+mixed,rule,mixed,59.80,A,send_goal,,,
+mixed,rule,mixed,94.80,-,scenario_blocked,,network_cart,
+mixed,rule,mixed,112.80,A,suspend,,network_cart,blocked 8.0s >= 8.0s
+mixed,rule,mixed,114.30,D,send_goal,,network_cart,
+mixed,rule,mixed,125.20,D,at_station,,network_cart,
+mixed,rule,mixed,125.40,D,inspection_verified,,network_cart,ENV-S01 / ENV-S01
+mixed,rule,mixed,125.40,D,arrive,,network_cart,
+mixed,rule,mixed,125.50,A,send_goal,,network_cart,
+mixed,rule,mixed,142.80,A,suspend,,network_cart,blocked 8.2s >= 8.0s
+mixed,rule,mixed,153.10,-,scenario_cleared,,,
+mixed,rule,mixed,154.80,A,send_goal,,,
+mixed,rule,mixed,166.80,A,at_station,,,
+mixed,rule,mixed,166.90,A,inspection_verified,,,NET-R01 / NET-R01
+mixed,rule,mixed,166.90,A,recovered,,,
+partial_block,rule,partial_block,15.00,B,send_goal,,,
+partial_block,rule,partial_block,38.10,B,at_station,,,
+partial_block,rule,partial_block,38.20,B,inspection_verified,,,PWR-C01 / PWR-C01
+partial_block,rule,partial_block,38.20,B,arrive,,,
+partial_block,rule,partial_block,38.30,C,send_goal,,,
+partial_block,rule,partial_block,59.40,C,at_station,,,
+partial_block,rule,partial_block,59.60,C,inspection_verified,,,LAB-E01 / LAB-E01
+partial_block,rule,partial_block,59.60,C,arrive,,,
+partial_block,rule,partial_block,59.80,A,send_goal,,,
+partial_block,rule,partial_block,85.10,-,scenario_blocked,,crate,
+partial_block,rule,partial_block,110.60,A,at_station,,crate,
+partial_block,rule,partial_block,110.90,A,inspection_verified,,crate,NET-R01 / NET-R01
+partial_block,rule,partial_block,110.90,A,arrive,,crate,
+partial_block,rule,partial_block,111.00,D,send_goal,,crate,
+partial_block,rule,partial_block,124.80,D,at_station,,crate,
+partial_block,rule,partial_block,125.10,D,inspection_verified,,crate,ENV-S01 / ENV-S01
+partial_block,rule,partial_block,125.10,D,arrive,,crate,
+slow_crossing,rule,slow_crossing,15.00,B,send_goal,,,
+slow_crossing,rule,slow_crossing,37.70,B,at_station,,,
+slow_crossing,rule,slow_crossing,37.80,B,inspection_verified,,,PWR-C01 / PWR-C01
+slow_crossing,rule,slow_crossing,37.80,B,arrive,,,
+slow_crossing,rule,slow_crossing,38.00,C,send_goal,,,
+slow_crossing,rule,slow_crossing,58.60,C,at_station,,,
+slow_crossing,rule,slow_crossing,58.60,C,inspection_verified,,,LAB-E01 / LAB-E01
+slow_crossing,rule,slow_crossing,58.60,C,arrive,,,
+slow_crossing,rule,slow_crossing,58.80,A,send_goal,,,
+slow_crossing,rule,slow_crossing,85.30,-,scenario_blocked,,slow,
+slow_crossing,rule,slow_crossing,97.60,-,scenario_cleared,,,
+slow_crossing,rule,slow_crossing,119.30,A,suspend,,,blocked 8.1s >= 8.0s
+slow_crossing,rule,slow_crossing,120.80,D,send_goal,,,
+slow_crossing,rule,slow_crossing,138.00,D,suspend,,,blocked 8.1s >= 8.0s
+slow_crossing,rule,slow_crossing,139.50,A,send_goal,,,
+slow_crossing,rule,slow_crossing,156.80,A,suspend,,,blocked 8.2s >= 8.0s
+slow_crossing,rule,slow_crossing,158.30,D,send_goal,,,
+slow_crossing,rule,slow_crossing,175.50,D,suspend,,,blocked 8.1s >= 8.0s
+slow_crossing,rule,slow_crossing,177.00,A,send_goal,,,
+slow_crossing,rule,slow_crossing,199.00,A,at_station,,,
+slow_crossing,rule,slow_crossing,199.00,A,inspection_verified,,,NET-R01 / NET-R01
+slow_crossing,rule,slow_crossing,199.00,A,recovered,,,
+slow_crossing,rule,slow_crossing,199.30,D,send_goal,,,
+slow_crossing,rule,slow_crossing,213.50,D,at_station,,,
+slow_crossing,rule,slow_crossing,213.60,D,inspection_verified,,,ENV-S01 / ENV-S01
+slow_crossing,rule,slow_crossing,213.60,D,recovered,,,
