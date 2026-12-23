@@ -10,8 +10,9 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'training'))
 sys.path.insert(0, str(ROOT/'scripts'))
-from compare_gazebo import compare
-from summarize_scheduling import summarize
+from compare_gazebo import compare, read
+from summarize_scheduling import SCENES, summarize
+from verify_gazebo_decisions import Policy, verify
 
 
 class CalibrationTests(unittest.TestCase):
@@ -76,8 +77,29 @@ class TrialTests(unittest.TestCase):
             self.assertEqual(data['status'], 'no_summary+incomplete')
             self.assertEqual(data['duration'], '')
 
+    def test_published_gazebo_results(self):
+        folder = ROOT/'results/gazebo'
+        baseline = read(folder/'rule/runs.csv')
+        candidate = read(folder/'candidate/runs.csv')
+        self.assertEqual(set(baseline), set(candidate))
+        self.assertEqual({scene for scene, _ in candidate}, set(SCENES))
+        with (folder/'pairs.csv').open() as stream:
+            published = list(csv.DictReader(stream))
+        computed = [{k: str(v) for k, v in row.items()}
+                    for row in compare(baseline, candidate)]
+        self.assertEqual(computed, published)
+        for group, weights in [('candidate', 'calibrated'), ('control', 'dueling')]:
+            with self.subTest(group=group):
+                policy = Policy(ROOT/f'src/inspection_scheduler/models/{weights}_ddqn.npz')
+                with (folder/group/'events.csv').open() as stream:
+                    events = list(csv.DictReader(stream))
+                decisions = {e['trial'] for e in events if e['event'] == 'decision'}
+                trials = read(folder/group/'runs.csv').values()
+                self.assertEqual(decisions, {r['trial'] for r in trials})
+                verify(events, policy)
+
     def test_weights_on_shared_input(self):
-        from inspection_scheduler.dqn_policy import Policy, Station, encode
+        from inspection_scheduler.dqn_policy import Station, encode
         net = Policy(ROOT/'src/inspection_scheduler/models/calibrated_ddqn.npz')
         x, mask = encode([Station(True, 3., 15., 1.)]*4)
         action, q = net.choose(x, mask)
