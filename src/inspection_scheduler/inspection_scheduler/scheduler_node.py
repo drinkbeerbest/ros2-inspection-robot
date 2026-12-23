@@ -242,7 +242,7 @@ class InspectionScheduler(Node):
         self.cancelling = False
         self.finished = False
         self.start_time = None
-        self.run_start = self.now_seconds()
+        self.run_start = None
         self.travel_distance = 0.0
         self.last_odom_xy = None
         self.switch_count = 0
@@ -829,10 +829,13 @@ class InspectionScheduler(Node):
             return
         now = self.now_seconds()
         if not self.started:
+            if not getattr(self.get_clock(), 'ros_time_is_active', False):
+                return
+            if self.run_start is None:
+                self.run_start = now
+                return
             if now - self.run_start < self.start_delay:
                 return
-            if not self.action_client.server_is_ready():
-                self.action_client.wait_for_server(timeout_sec=0.3)
             if not self.action_client.server_is_ready():
                 return
             self.started = True
