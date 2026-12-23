@@ -55,8 +55,8 @@ def summarize(folder, scene):
         if event == 'decision':
             data = json.loads(e['note'])
             action = data['action']
-            detail = json.dumps({k: data[k] for k in ('state', 'mask', 'q', 'inference_ms')},
-                                separators=(',', ':'))
+            fields = ('state', 'mask', 'q', 'inference_ms', 'bypass', 'shared_routes')
+            detail = json.dumps({k: data[k] for k in fields if k in data}, separators=(',', ':'))
             if e['task_id'] != '-':
                 requests.append(action)
                 if active:
@@ -68,7 +68,7 @@ def summarize(folder, scene):
             detail = f"{check['expected_asset_id']} / {check['observed_asset_id']}"
             if event == 'inspection_verified':
                 order.append(e['task_id'])
-        elif event in ('suspend', 'retry', 'dqn_fallback'):
+        elif event in ('suspend', 'retry', 'dqn_fallback', 'nav_recovery'):
             detail = e['note']
         if event not in ('run_start', 'select', 'run_end'):
             timeline.append([e['sim_time'], e['task_id'], event, action, '+'.join(sorted(active)), detail])

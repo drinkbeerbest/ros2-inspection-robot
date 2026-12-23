@@ -16,7 +16,13 @@ from tf2_ros import Buffer, TransformException, TransformListener
 from visualization_msgs.msg import Marker, MarkerArray
 
 from .dqn_policy import ACTIONS, DETOUR, STATIONS, WAIT, WAIT_SECONDS, Encounter, Policy, Station, encode
-from .obstacle_tracker import Tracker, bypass_extra
+from .obstacle_tracker import Tracker, assess_bypass, route_blocked
+
+
+# The active controller can travel 0.20 m/s, and committing to a detour
+# postpones the next decision for three seconds.
+NOMINAL_SPEED = .20
+DETOUR_COMMIT = 3.
 
 
 class DqnRuntime:
@@ -55,6 +61,11 @@ class DqnRuntime:
         self.lock_until = self.next_decision = 0.
         self.history.clear()
         self.blocked = False
+        self.recovery_logged = False
+        self.crossing_key = None
+        self.crossing_until = -math.inf
+        self.bypass_status = 'inactive'
+        self.shared_routes = []
 
     def start(self, task, resume):
         if not resume:
@@ -142,7 +153,10 @@ class DqnRuntime:
         for t in self.tasks:
             distance, _, cost, _, _ = node.evaluation_for(t)
             stations.append(Station(t in candidates, distance, cost, t.priority, t.attempts))
-        x, mask = encode(stations, event)
+        # Pending work remains observable even when a shared obstruction
+        # temporarily prevents switching to it. Apply that constraint only
+        # to the action mask, before the wait-limit check.
+        x, mask = encode(stations, event, self.shared_routes if event else ())
         start = time.perf_counter()
         action, q = self.policy.choose(x, mask)
         elapsed = (time.perf_counter()-start)*1000
@@ -151,6 +165,8 @@ class DqnRuntime:
                     inference_ms=round(elapsed, 4), state=x.tolist(),
                     current=node.active_task.task_id if node.active_task else None,
                     sim_time=round(node.now_seconds(), 2))
+        if event is not None:
+            data.update(bypass=self.bypass_status, shared_routes=self.shared_routes)
         self.counts[name] += 1
         payload = json.dumps(data, allow_nan=False)
         self.pub.publish(String(data=payload))
@@ -257,11 +273,16 @@ class DqnRuntime:
             self.reference = node.geometry.plan(self.pose, task.position)
         block = self.tracker.obstruction(self.reference, self.pose, now)
         state = node.latest_state
-        # The intentional stop can keep the progress alarm high even after
-        # clearance. Require a fresh physical track to prolong a pause.
-        sustained = (not self.paused and state is not None
-                     and now-node.latest_state_time < 1.5 and state.sustained_block)
-        if not block and not sustained:
+        # Progress alone does not identify an obstacle. Cancelling on every
+        # progress alarm restarts Nav2 before its own recovery can run.
+        sustained = (state is not None and now-node.latest_state_time < 1.5
+                     and state.sustained_block)
+        if not sustained or block:
+            self.recovery_logged = False
+        if not block:
+            if sustained and not self.paused and not self.recovery_logged:
+                node.log_event(task, 'nav_recovery', 'no track, keep active goal')
+                self.recovery_logged = True
             self.blocked = False
             self.waited = 0.
             if self.paused:
@@ -277,27 +298,46 @@ class DqnRuntime:
         if not self.blocked:
             node.blocked_events += 1
             self.blocked = True
-        distance, lateral, width, speed, confidence = 1., 0., .5, 0., 0.
-        if block:
-            track, distance, lateral = block
-            width, speed, confidence = track.width, track.speed, min(1., track.hits/6)
-        extra = None
-        if block and now-self.plan_time < 1.8:
-            extra = bypass_extra(self.plan, self.pose, task.position,
-                                 self.tracker.tracks, self.reference)
+        track, distance, lateral = block
+        width, speed, confidence = track.width, track.speed, min(1., track.hits/6)
+        extra, self.bypass_status = None, 'stale_plan'
+        if 0. <= now-self.plan_time < 1.8:
+            extra, self.bypass_status = assess_bypass(
+                self.plan, self.pose, task.position, self.tracker.tracks, self.reference)
+        # A snapshot around a crossing obstacle is not a stable detour.
+        # Remember lateral motion through brief stops, bounded by approach
+        # time plus the action commitment. Clearance always resumes Nav2.
+        if lateral >= .10 and track.hits >= 4:
+            self.crossing_key = track.key
+            self.crossing_until = now + min(10., distance/NOMINAL_SPEED + DETOUR_COMMIT)
+        if (extra is not None and now < self.crossing_until
+                and self.crossing_key == track.key):
+            extra, self.bypass_status = None, 'crossing_motion'
         then, old = self.history[0]
         progress = (node.travel_distance-old)/max(.1, now-then)
         if self.action == DETOUR and not self.paused and extra is not None and progress > .04:
             return
-        candidates = [t for t in self.tasks if t.state in ('pending', 'deferred')
-                      and t.attempts <= node.max_attempts and now >= t.defer_until]
+        # Re-evaluate from the current pose. Switching goals cannot help if
+        # the same track also obstructs the route to the other station.
+        candidates = []
+        self.shared_routes = []
+        for other in self.tasks:
+            if (other is task or other.state not in ('pending', 'deferred')
+                    or other.attempts > node.max_attempts or now < other.defer_until):
+                continue
+            route = node.geometry.plan(self.pose, other.position)
+            if route is None:
+                continue
+            if len(route) > 1 and route_blocked(route, track, margin=.33):
+                self.shared_routes.append(other.task_id)
+            candidates.append(other)
         obs = Encounter(self.tasks.index(task), distance, width, speed, lateral,
                         confidence, self.waited, extra, progress, node.switch_count)
         action = self.decide(candidates, obs)
         self.action = action
         if action == DETOUR:
             # NavigateToPose already tracks this fresh Nav2 plan. Never command cmd_vel.
-            self.lock_until = now + 3.
+            self.lock_until = now + DETOUR_COMMIT
             if self.paused:
                 node.send_goal(task, resume=True)
         elif self.paused:

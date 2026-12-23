@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / 'src/inspection_scheduler'))
 from inspection_scheduler.dqn_policy import (
     DIM, Encounter, Policy, Station, WAIT, DETOUR, encode)
-from inspection_scheduler.obstacle_tracker import Tracker, bypass_extra
+from inspection_scheduler.obstacle_tracker import Tracker, assess_bypass, bypass_extra, route_blocked
 
 WEIGHTS = ROOT / 'src/inspection_scheduler/models/dueling_ddqn.npz'
 
@@ -39,6 +39,18 @@ class PolicyTests(unittest.TestCase):
             net.choose(x, np.zeros(6, dtype=bool))
         x, mask = encode(tasks, encounter(21., 1.))
         self.assertEqual(net.choose(x, mask)[0], DETOUR)
+
+    def test_shared_route_does_not_erase_pending_work(self):
+        tasks = [Station(i == 3, 2., 15., 1.) for i in range(4)]
+        event = Encounter(0, 1., 1.2, 0., 0., 1., 22., None, 0., 0)
+        x, mask = encode(tasks, event)
+        self.assertEqual(mask.tolist(), [False]*5+[True])
+        constrained, legal = encode(tasks, event, ['D'])
+        np.testing.assert_array_equal(x, constrained)
+        self.assertEqual(legal.tolist(), [True]+[False]*5)
+        event = Encounter(0, 1., 1.2, 0., 0., 1., 22., 1., 0., 0)
+        _, legal = encode(tasks, event, ['D'])
+        self.assertEqual(legal.tolist(), [False, True]+[False]*4)
 
     def test_corrupt_weights(self):
         with TemporaryDirectory() as d, np.load(WEIGHTS, allow_pickle=False) as data:
@@ -84,6 +96,23 @@ class TrackingTests(unittest.TestCase):
         self.assertIsNone(self.tracker.obstruction(self.path, (0., 0.), .51))
         crossing = np.column_stack((np.ones(41), np.linspace(0., 2., 41)))
         self.assertIsNotNone(self.tracker.obstruction(crossing, (1., 0.), .51))
+
+    def test_bypass_uses_measured_edge_and_respects_clearance(self):
+        points = np.column_stack((np.linspace(.34, 1.66, 21), np.full(21, .6)))
+        t = SimpleNamespace(xy=np.array([1., .6]), width=1.32, surface=points)
+        path = np.array([[0., 0.], [2., 0.]])
+        self.assertEqual(assess_bypass(path, path[0], path[-1], [t], path),
+                         (0., 'available'))
+        self.assertTrue(route_blocked(path+[0., .31], t))
+        self.assertTrue(route_blocked(np.array([[1., 0.], [1., 2.]]), t))
+        t.surface = None
+        self.assertTrue(route_blocked(path, t))
+
+    def test_bypass_diagnostics(self):
+        start, end = self.path[0], self.path[-1]
+        for plan, reason in [(None, 'missing_path'), (self.path[10:], 'off_path'),
+                             (self.path[:-10], 'wrong_goal'), (self.path*np.nan, 'invalid_path')]:
+            self.assertEqual(assess_bypass(plan, start, end, [], self.path), (None, reason))
 
     def test_walls(self):
         self.grid.clearance[:] = .05

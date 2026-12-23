@@ -35,7 +35,7 @@ class Encounter:
     switches: int
 
 
-def encode(stations, event=None):
+def encode(stations, event=None, blocked_routes=()):
     """No future clearance times, simulator state, scenario names or object IDs."""
     if len(stations) != 4:
         raise ValueError('expected A through D')
@@ -51,6 +51,8 @@ def encode(stations, event=None):
         if not 0 <= active < 4:
             raise ValueError('unknown current station')
         mask[DETOUR] = event.detour is not None and math.isfinite(event.detour)
+        for station in blocked_routes:
+            mask[STATIONS.index(station)+2] = False
         # With no executable alternative, stop and recheck even after the wait limit.
         mask[WAIT] = event.waited < MAX_WAIT or not mask[1:].any()
         values[:12] = (1., event.distance / 2.5, event.width / 1.5,

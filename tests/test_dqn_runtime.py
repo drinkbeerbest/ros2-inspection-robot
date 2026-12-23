@@ -30,12 +30,12 @@ class RuntimeTest(unittest.TestCase):
                                        latest_state=None, goal_timeout=150., goal_pending=False,
                                        blocked_events=0, switch_count=0)
         d.node.now_seconds.return_value = 1.
-        d.history = []
+        d.history = deque()
         d.reset()
         d.pose, d.scan_time = (0., 0.), 1.
         d.reference = np.array([(0., 0.), (3., 0.)])
         d.tracker = MagicMock()
-        d.tracker.obstruction.return_value = (SimpleNamespace(width=.45, speed=.2, hits=5), 1., .2)
+        d.tracker.obstruction.return_value = (SimpleNamespace(key=1, width=.45, speed=0., hits=5), 1., 0.)
         d.decide = MagicMock(return_value=WAIT)
         d.planner = MagicMock()
         d.planner.server_is_ready.return_value = False
@@ -78,6 +78,38 @@ class RuntimeTest(unittest.TestCase):
         d.node.send_goal.assert_called_once_with(self.task, resume=True)
         d.node.suspend_task.assert_not_called()
 
+    def test_stall_without_track_keeps_nav2_goal(self):
+        d = self.runtime
+        d.tracker.obstruction.return_value = None
+        d.node.latest_state = SimpleNamespace(sustained_block=True)
+        for now in (1., 3., 16., 24.):
+            d.scan_time = d.node.latest_state_time = now
+            d.tick(self.task, now)
+        d.node.log_event.assert_called_once_with(
+            self.task, 'nav_recovery', 'no track, keep active goal')
+        d.decide.assert_not_called()
+        d.node.goal_handle.cancel_goal_async.assert_not_called()
+        d.node.send_goal.assert_not_called()
+        d.tick(self.task, 151.)
+        d.node.fail_or_retry.assert_called_once_with(self.task, 'goal timeout')
+
+    def test_shared_route_mask_is_recomputed_on_each_observation(self):
+        d = self.runtime
+        blocker = SimpleNamespace(xy=np.array([1., 0.]), surface=None, width=.4,
+                                  speed=0., hits=5)
+        d.tracker.obstruction.return_value = blocker, 1., 0.
+        shared = d.reference
+        free = np.array([(0., 0.), (0., 2.)])
+        d.node.geometry.plan.side_effect = [shared, free, None, free, shared, None]
+        d.tick(self.task, 1.)
+        self.assertEqual(d.shared_routes, ['B'])
+        self.assertEqual(d.decide.call_args.args[0], d.tasks[1:3])
+        d.result(self.task, self.status.STATUS_CANCELED)
+        d.scan_time = 3.
+        d.tick(self.task, 3.)
+        self.assertEqual(d.shared_routes, ['C'])
+        self.assertEqual(d.decide.call_args.args[0], d.tasks[1:3])
+
     def test_missing_cancel_reply(self):
         d = self.runtime
         d.tick(self.task, 1.)
@@ -103,6 +135,25 @@ class RuntimeTest(unittest.TestCase):
         self.assertFalse(d.paused)
         self.assertIsNone(d.cancel_intent)
         d.node.suspend_task.assert_not_called()
+
+    def test_crossing_motion_memory_is_bounded_and_track_specific(self):
+        d = self.runtime
+        d.plan = np.array([(0., 0.), (1., 1.), (3., 0.)])
+        d.tracker.tracks = []
+        d.plan_time = 1.
+        moving = SimpleNamespace(key=7, width=.45, speed=.16, hits=6)
+        d.tracker.obstruction.return_value = moving, 1., .15
+        d.tick(self.task, 1.)
+        self.assertEqual(d.bypass_status, 'crossing_motion')
+        self.assertIsNone(d.decide.call_args.args[1].detour)
+        d.result(self.task, self.status.STATUS_CANCELED)
+        for now, key, expected in [(3., 7, 'crossing_motion'), (5., 8, 'available'),
+                                   (7., 7, 'crossing_motion'), (10., 7, 'available')]:
+            d.scan_time = d.plan_time = now
+            track = SimpleNamespace(key=key, width=.45, speed=0., hits=7)
+            d.tracker.obstruction.return_value = track, 1., 0.
+            d.tick(self.task, now)
+            self.assertEqual(d.bypass_status, expected)
 
     def test_detour_keeps_nav2_goal(self):
         d = self.runtime

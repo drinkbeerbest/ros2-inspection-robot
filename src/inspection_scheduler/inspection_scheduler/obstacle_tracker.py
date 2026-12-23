@@ -126,24 +126,46 @@ class Tracker:
         return best
 
 
-def bypass_extra(path, position, goal, tracks, reference):
-    """Validate a current Nav2 route. A path through a tracked obstacle is not a detour."""
-    if path is None or len(path) < 2 or reference is None:
-        return None
+def route_blocked(path, track, margin=.30):
+    """Test each route segment against the observed surface, including sparse paths."""
+    if path is None or len(path) < 2:
+        return True
+    surface = getattr(track, 'surface', None)
+    if surface is None or not len(surface):
+        surface = np.asarray([track.xy])
+        margin += .5*track.width
+    else:
+        # Allow for gaps between consecutive lidar rays. At .15 m spacing the
+        # extra radius is under 1 cm. Never reduce the requested clearance.
+        gaps = np.linalg.norm(np.diff(surface, axis=0), axis=1)
+        margin = math.hypot(margin, .5*float(gaps.max(initial=0.)))
+    delta = np.diff(path, axis=0)
+    rel = surface[:, None, :] - path[None, :-1, :]
+    u = (rel*delta).sum(axis=2)/np.maximum((delta*delta).sum(axis=1), 1e-8)
+    offset = rel - delta*np.clip(u, 0, 1)[:, :, None]
+    return bool(np.any((offset*offset).sum(axis=2) <= margin*margin))
+
+
+def assess_bypass(path, position, goal, tracks, reference):
+    """Check Nav2's proposed path, returning the added distance and diagnostic."""
+    if path is None or len(path) < 2 or reference is None or len(reference) < 2:
+        return None, 'missing_path'
+    if not np.isfinite(path).all() or not np.isfinite(reference).all():
+        return None, 'invalid_path'
     if math.dist(path[-1], goal) > .35:
-        return None
+        return None, 'wrong_goal'
     nearest = int(np.argmin(np.linalg.norm(path-position, axis=1)))
     tail = path[nearest:]
     if len(tail) < 2 or math.dist(tail[0], position) > .35:
-        return None
-    delta = np.diff(tail, axis=0)
-    lengths = np.linalg.norm(delta, axis=1)
+        return None, 'off_path'
     for track in tracks:
-        rel = track.xy - tail[:-1]
-        u = (rel*delta).sum(axis=1)/np.maximum(lengths**2, 1e-8)
-        dist = np.linalg.norm(rel-delta*np.clip(u[:, None], 0, 1), axis=1)
-        if dist.min() < .30 + .5*track.width:
-            return None
+        if route_blocked(tail, track):
+            return None, 'insufficient_clearance'
+    lengths = np.linalg.norm(np.diff(tail, axis=0), axis=1)
     k = int(np.argmin(np.linalg.norm(reference-position, axis=1)))
     original = np.linalg.norm(np.diff(reference[k:], axis=0), axis=1).sum()
-    return float(max(0., lengths.sum()-original))
+    return float(max(0., lengths.sum()-original)), 'available'
+
+
+def bypass_extra(path, position, goal, tracks, reference):
+    return assess_bypass(path, position, goal, tracks, reference)[0]
