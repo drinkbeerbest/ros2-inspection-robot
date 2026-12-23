@@ -9,7 +9,7 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src/inspection_scheduler'))
-from inspection_scheduler.dqn_policy import ACTIONS, DIM, Policy
+from inspection_scheduler.dqn_policy import ACTIONS, DETOUR, DIM, Policy, STATIONS
 
 
 def verify(rows, policy, other=None):
@@ -22,6 +22,12 @@ def verify(rows, policy, other=None):
         mask = np.asarray(data['mask'], dtype=bool)
         if x.shape != (DIM,) or mask.shape != (len(ACTIONS),):
             raise ValueError('incorrect dimensions')
+        if 'bypass' in data:
+            if mask[DETOUR] != (data['bypass'] == 'available'):
+                raise ValueError('detour mask conflicts with route check')
+            for station in data['shared_routes']:
+                if station not in STATIONS or mask[ACTIONS.index(station)]:
+                    raise ValueError('shared route was not masked')
         action, scores = policy.choose(x, mask)
         # The node writes scores rounded to 4 decimal places.
         if ACTIONS[action] != row['action'] or not np.allclose(scores, data['q'], rtol=0., atol=.00006):

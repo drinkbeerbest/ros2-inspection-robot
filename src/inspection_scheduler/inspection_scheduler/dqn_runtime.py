@@ -62,6 +62,7 @@ class DqnRuntime:
         self.history.clear()
         self.blocked = False
         self.recovery_logged = False
+        self.motion_candidate = None
         self.crossing_key = None
         self.crossing_until = -math.inf
         self.bypass_status = 'inactive'
@@ -280,6 +281,7 @@ class DqnRuntime:
         if not sustained or block:
             self.recovery_logged = False
         if not block:
+            self.motion_candidate = None
             if sustained and not self.paused and not self.recovery_logged:
                 node.log_event(task, 'nav_recovery', 'no track, keep active goal')
                 self.recovery_logged = True
@@ -304,18 +306,26 @@ class DqnRuntime:
         if 0. <= now-self.plan_time < 1.8:
             extra, self.bypass_status = assess_bypass(
                 self.plan, self.pose, task.position, self.tracker.tracks, self.reference)
+        then, old = self.history[0]
+        progress = (node.travel_distance-old)/max(.1, now-then)
+        following = (self.action == DETOUR and not self.paused
+                     and extra is not None and progress > .04)
+        # A changing viewpoint can briefly shift the centroid of a static
+        # box. Only on a clear, progressing detour require two observations.
+        # A path failing clearance loses DETOUR immediately.
+        moving = lateral >= .10 and track.hits >= 4
+        confirmed = moving and (not following or self.motion_candidate == track.key)
+        self.motion_candidate = track.key if moving else None
         # A snapshot around a crossing obstacle is not a stable detour.
         # Remember lateral motion through brief stops, bounded by approach
         # time plus the action commitment. Clearance always resumes Nav2.
-        if lateral >= .10 and track.hits >= 4:
+        if confirmed:
             self.crossing_key = track.key
             self.crossing_until = now + min(10., distance/NOMINAL_SPEED + DETOUR_COMMIT)
         if (extra is not None and now < self.crossing_until
                 and self.crossing_key == track.key):
             extra, self.bypass_status = None, 'crossing_motion'
-        then, old = self.history[0]
-        progress = (node.travel_distance-old)/max(.1, now-then)
-        if self.action == DETOUR and not self.paused and extra is not None and progress > .04:
+        if following and extra is not None:
             return
         # Re-evaluate from the current pose. Switching goals cannot help if
         # the same track also obstructs the route to the other station.

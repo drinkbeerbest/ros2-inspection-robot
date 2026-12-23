@@ -77,6 +77,16 @@ class TrialTests(unittest.TestCase):
             self.assertEqual(data['status'], 'no_summary+incomplete')
             self.assertEqual(data['duration'], '')
 
+    def test_replay_rejects_mask_conflicting_with_route_diagnostics(self):
+        net = Policy(ROOT/'src/inspection_scheduler/models/calibrated_ddqn.npz')
+        data = dict(state=[0.]*36, mask=[True, False, False, False, False, True],
+                    bypass='available', shared_routes=[])
+        with self.assertRaisesRegex(ValueError, 'detour mask'):
+            verify([dict(event='decision', detail=json.dumps(data))], net)
+        data.update(bypass='stale_plan', shared_routes=['D'])
+        with self.assertRaisesRegex(ValueError, 'shared route'):
+            verify([dict(event='decision', detail=json.dumps(data))], net)
+
     def test_published_gazebo_results(self):
         folder = ROOT/'results/gazebo'
         baseline = read(folder/'rule/runs.csv')

@@ -155,6 +155,25 @@ class RuntimeTest(unittest.TestCase):
             d.tick(self.task, now)
             self.assertEqual(d.bypass_status, expected)
 
+    def test_one_velocity_spike_does_not_interrupt_clear_detour(self):
+        d = self.runtime
+        d.action = DETOUR
+        d.plan = np.array([(0., 0.), (1., 1.), (3., 0.)])
+        d.tracker.tracks = []
+        d.history.append((0., 0.))
+        track = SimpleNamespace(key=4, width=.65, speed=.15, hits=7)
+        for now, lateral in [(1., .14), (1.5, .01), (2., .15)]:
+            d.node.travel_distance = .18*now
+            d.scan_time = d.plan_time = now
+            d.tracker.obstruction.return_value = track, 1., lateral
+            d.tick(self.task, now)
+            d.decide.assert_not_called()
+        d.node.travel_distance = .45
+        d.scan_time = d.plan_time = 2.5
+        d.tick(self.task, 2.5)
+        d.decide.assert_called_once()
+        self.assertEqual(d.bypass_status, 'crossing_motion')
+
     def test_detour_keeps_nav2_goal(self):
         d = self.runtime
         d.decide.return_value = DETOUR
