@@ -141,7 +141,7 @@ class RuntimeTest(unittest.TestCase):
         d.plan = np.array([(0., 0.), (1., 1.), (3., 0.)])
         d.tracker.tracks = []
         d.plan_time = 1.
-        moving = SimpleNamespace(key=7, width=.45, speed=.16, hits=6)
+        moving = SimpleNamespace(key=7, surface=None, width=.45, speed=.16, hits=6)
         d.tracker.obstruction.return_value = moving, 1., .15
         d.tick(self.task, 1.)
         self.assertEqual(d.bypass_status, 'crossing_motion')
@@ -161,7 +161,7 @@ class RuntimeTest(unittest.TestCase):
         d.plan = np.array([(0., 0.), (1., 1.), (3., 0.)])
         d.tracker.tracks = []
         d.history.append((0., 0.))
-        track = SimpleNamespace(key=4, width=.65, speed=.15, hits=7)
+        track = SimpleNamespace(key=4, surface=None, width=.65, speed=.15, hits=7)
         for now, lateral in [(1., .14), (1.5, .01), (2., .15)]:
             d.node.travel_distance = .18*now
             d.scan_time = d.plan_time = now
@@ -172,6 +172,25 @@ class RuntimeTest(unittest.TestCase):
         d.scan_time = d.plan_time = 2.5
         d.tick(self.task, 2.5)
         d.decide.assert_called_once()
+        self.assertEqual(d.bypass_status, 'crossing_motion')
+
+    def test_visible_box_edge_survives_viewpoint_change(self):
+        d = self.runtime
+        d.action = DETOUR
+        d.plan = np.array([(0., 0.), (1., 1.), (3., 0.)])
+        d.tracker.tracks = []
+        d.history.append((0., 0.))
+        edge = np.column_stack((np.ones(20), np.linspace(-.8, 0., 20)))
+        for now, points in [(1., edge[:12]), (1.5, edge), (2., edge[5:]+.01)]:
+            d.node.travel_distance = .18*now
+            d.scan_time = d.plan_time = now
+            track = SimpleNamespace(key=5, surface=points, width=.8, speed=.15, hits=7)
+            d.tracker.obstruction.return_value = track, 1., .12
+            d.tick(self.task, now)
+        d.decide.assert_not_called()
+        track.surface = points+[.2, 0.]
+        d.scan_time = d.plan_time = 2.5
+        d.tick(self.task, 2.5)
         self.assertEqual(d.bypass_status, 'crossing_motion')
 
     def test_detour_keeps_nav2_goal(self):

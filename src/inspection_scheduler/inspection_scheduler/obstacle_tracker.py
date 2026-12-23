@@ -126,6 +126,18 @@ class Tracker:
         return best
 
 
+def surface_overlap(previous, current, tolerance=.04):
+    """Detect a persistent edge even if one scan sees more of a stationary object."""
+    if previous is None or current is None or min(len(previous), len(current)) < 3:
+        return False
+    delta = previous[:, None, :] - current[None, :, :]
+    close = (delta*delta).sum(axis=2) <= tolerance*tolerance
+    # A newly visible face can move the cluster centroid. Look for agreement
+    # over most of the smaller scan, not just one coincident return.
+    smaller_axis = 1 if len(previous) <= len(current) else 0
+    return bool(close.any(axis=smaller_axis).mean() >= .60)
+
+
 def route_blocked(path, track, margin=.30):
     """Test each route segment against the observed surface, including sparse paths."""
     if path is None or len(path) < 2:

@@ -16,7 +16,7 @@ from tf2_ros import Buffer, TransformException, TransformListener
 from visualization_msgs.msg import Marker, MarkerArray
 
 from .dqn_policy import ACTIONS, DETOUR, STATIONS, WAIT, WAIT_SECONDS, Encounter, Policy, Station, encode
-from .obstacle_tracker import Tracker, assess_bypass, route_blocked
+from .obstacle_tracker import Tracker, assess_bypass, route_blocked, surface_overlap
 
 
 # The active controller can travel 0.20 m/s, and committing to a detour
@@ -314,8 +314,12 @@ class DqnRuntime:
         # box. Only on a clear, progressing detour require two observations.
         # A path failing clearance loses DETOUR immediately.
         moving = lateral >= .10 and track.hits >= 4
-        confirmed = moving and (not following or self.motion_candidate == track.key)
-        self.motion_candidate = track.key if moving else None
+        confirmed = moving
+        if moving and following:
+            previous = self.motion_candidate
+            confirmed = (previous is not None and previous[0] == track.key
+                         and not surface_overlap(previous[1], track.surface))
+        self.motion_candidate = (track.key, track.surface) if moving else None
         # A snapshot around a crossing obstacle is not a stable detour.
         # Remember lateral motion through brief stops, bounded by approach
         # time plus the action commitment. Clearance always resumes Nav2.
