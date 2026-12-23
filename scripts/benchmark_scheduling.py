@@ -10,8 +10,8 @@ import signal
 import subprocess
 import time
 
-SCENES = ('clear', 'crossing', 'maintenance', 'partial_block', 'slow_crossing',
-          'long_detour', 'changing', 'mixed')
+from summarize_scheduling import SCENES, summarize
+
 STRATEGIES = ('fixed', 'rule', 'learned', 'dqn')
 
 
@@ -35,18 +35,8 @@ def trial(folder, scene, strategy, timeout):
                     except json.JSONDecodeError:
                         time.sleep(.2)
                         continue
-                    with Path(data['log']).open() as events:
-                        triggers = sum(r['event'] == 'scenario_blocked' for r in csv.DictReader(events))
-                    expected = 0 if scene == 'clear' else 2 if scene == 'mixed' else 1
-                    if data.get('dqn_fallback') is not None:
-                        status = 'fallback'
-                    elif triggers != expected:
-                        status = 'scenario_missed'
-                    elif data['completed'] < data['total']:
-                        status = 'incomplete'
-                    else:
-                        status = 'ok'
-                    return [status, triggers, data['completed'], data['duration'],
+                    audit, _ = summarize(folder, scene)
+                    return [audit['status'], audit['triggers'], data['completed'], data['duration'],
                             data['distance'], data['switches'], data['recovered']]
                 if process.poll() is not None:
                     return ['exited'] + ['']*6

@@ -74,6 +74,17 @@ class TrackingTests(unittest.TestCase):
         self.tracker.scan([np.nan, np.inf], 0., .01, (0., 0., 0.), 1.6)
         self.assertFalse(self.tracker.tracks)
 
+    def test_cart_surface_does_not_close_adjacent_route(self):
+        for k in range(6):
+            self.tracker.scan([1.]*11, -.05, .01, (0., 0., 0.), k*.1)
+        track = self.tracker.tracks[0]
+        track.width = 1.32
+        track.state[:2] = (1., .6)
+        track.surface = np.column_stack((np.linspace(.34, 1.66, 30), np.full(30, .6)))
+        self.assertIsNone(self.tracker.obstruction(self.path, (0., 0.), .51))
+        crossing = np.column_stack((np.ones(41), np.linspace(0., 2., 41)))
+        self.assertIsNotNone(self.tracker.obstruction(crossing, (1., 0.), .51))
+
     def test_walls(self):
         self.grid.clearance[:] = .05
         for k in range(8):

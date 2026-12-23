@@ -1,0 +1,26 @@
+{
+  "seconds_per_metre": 4.7618,
+  "seconds_per_leg": 3.65283,
+  "max_relative_residual": 0.08181,
+  "verification_seconds": 0.2,
+  "map_clearance_m": 0.25,
+  "frames": 1195,
+  "legs": [
+    [
+      4.0127,
+      23.0
+    ],
+    [
+      3.2627,
+      20.4
+    ],
+    [
+      9.2506,
+      47.5
+    ],
+    [
+      2.4349,
+      14.0
+    ]
+  ]
+}

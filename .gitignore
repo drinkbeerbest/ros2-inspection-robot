@@ -12,3 +12,5 @@ src/**/log/
 __pycache__/
 *.pyc
 *.pyo
+results/gazebo/retrained/weights.npz
+*.scan

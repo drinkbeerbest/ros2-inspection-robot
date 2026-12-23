@@ -64,6 +64,8 @@ def start_inspection(context, bringup):
             'params_file': parameters,
             'lab_robot': 'true',
             'strategy': LaunchConfiguration('strategy'),
+            'record_scans': LaunchConfiguration('record_scans'),
+            'dqn_weights': LaunchConfiguration('dqn_weights'),
             'switching': LaunchConfiguration('switching'),
             'selection': LaunchConfiguration('selection'),
             'gui': LaunchConfiguration('gui'),
@@ -86,6 +88,9 @@ def generate_launch_description():
     return LaunchDescription([
         DeclareLaunchArgument('quality', default_value='standard', choices=['lite', 'standard']),
         DeclareLaunchArgument('scenario', default_value='maintenance', choices=list(SCENARIOS)),
+        DeclareLaunchArgument('dqn_weights', default_value=os.path.join(
+            get_package_share_directory('inspection_scheduler'), 'models', 'dueling_ddqn.npz')),
+        DeclareLaunchArgument('record_scans', default_value='false', choices=['true', 'false']),
         DeclareLaunchArgument('strategy', default_value='learned', choices=['fixed', 'rule', 'learned', 'dqn']),
         DeclareLaunchArgument('switching', default_value=''),
         DeclareLaunchArgument('selection', default_value=''),

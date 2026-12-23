@@ -65,6 +65,8 @@ def generate_launch_description():
         output='screen',
         parameters=[{
             'strategy': strategy,
+            'record_scans': LaunchConfiguration('record_scans'),
+            'dqn_weights': LaunchConfiguration('dqn_weights'),
             'switching': switching,
             'selection': selection,
             'task_config': LaunchConfiguration('task_config'),
@@ -101,6 +103,9 @@ def generate_launch_description():
             'use_sim_time': True}])
 
     return LaunchDescription([
+        DeclareLaunchArgument('dqn_weights', default_value=os.path.join(
+            scheduler_dir, 'models', 'dueling_ddqn.npz')),
+        DeclareLaunchArgument('record_scans', default_value='false', choices=['true', 'false']),
         DeclareLaunchArgument('strategy', default_value='learned'),
         DeclareLaunchArgument('switching', default_value=''),
         DeclareLaunchArgument('selection', default_value=''),

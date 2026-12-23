@@ -1,4 +1,5 @@
 """Deterministic action-handshake tests using a fake ROS transport."""
+from collections import deque
 from importlib import import_module
 from pathlib import Path
 import sys
@@ -38,6 +39,26 @@ class RuntimeTest(unittest.TestCase):
         d.decide = MagicMock(return_value=WAIT)
         d.planner = MagicMock()
         d.planner.server_is_ready.return_value = False
+
+    def test_scan_waits_for_its_own_transform(self):
+        d = self.runtime
+        d.scans = deque(maxlen=6)
+        d.tf = MagicMock()
+        d.track_scan = MagicMock()
+        scan = MagicMock()
+        tf = SimpleNamespace(transform=object())
+        d.tf.lookup_transform.side_effect = [LookupError(), tf, tf]
+        times = [SimpleNamespace(nanoseconds=i) for i in (1100000000, 1100000000, 1200000000)]
+        with patch.dict(d.scan.__globals__, {'TransformException': LookupError,
+                                             'Time': MagicMock()}):
+            d.scan.__globals__['Time'].from_msg.side_effect = times
+            d.scan(scan, 1.1)
+            d.track_scan.assert_not_called()
+            d.scan(MagicMock(), 1.2)
+        self.assertEqual(d.track_scan.call_count, 2)
+        self.assertIs(d.track_scan.call_args_list[0].args[0], scan)
+        self.assertAlmostEqual(d.track_scan.call_args_list[0].args[2], 1.1)
+        self.assertIs(d.tf.lookup_transform.call_args_list[1].args[2], times[1])
 
     def test_wait_and_resume(self):
         d = self.runtime

@@ -84,8 +84,8 @@ def train(args):
     target = deepcopy(online)
     opt = torch.optim.Adam(online.parameters(), lr=.0005)
     replay = Replay()
-    env = InspectionEnv()
-    test_env = InspectionEnv()
+    env = InspectionEnv(args.calibration)
+    test_env = InspectionEnv(args.calibration)
     best_score = -np.inf
     t0 = time.monotonic()
     losses, returns = [], []
@@ -152,4 +152,5 @@ if __name__ == '__main__':
     parser.add_argument('--episodes', type=int, default=10000)
     parser.add_argument('--variant', choices=['dueling', 'double', 'vanilla'], default='dueling')
     parser.add_argument('--output', type=Path)
+    parser.add_argument('--calibration', type=Path)
     train(parser.parse_args())

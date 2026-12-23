@@ -1,0 +1,60 @@
+"""Regression checks for reproducible calibration and deployment comparisons."""
+import csv
+import json
+from pathlib import Path
+import sys
+import unittest
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT/'training'))
+sys.path.insert(0, str(ROOT/'scripts'))
+from summarize_scheduling import summarize
+
+
+class CalibrationTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        try:
+            import gymnasium  # noqa: F401
+        except ImportError:
+            raise unittest.SkipTest('optional training dependencies missing')
+        from calibrate import fit
+        folder = ROOT/'results/gazebo/calibration'
+        cls.config = folder/'calibration.json'
+        with (folder/'clear.csv').open() as stream:
+            cls.rows = list(csv.DictReader(stream))
+        cls.residuals = np.loadtxt(folder/'residuals.csv')
+        cls.fit = staticmethod(fit)
+
+    def test_rebuild_and_reject_contamination(self):
+        data = self.fit(self.rows, self.residuals)
+        self.assertEqual(data, json.loads(self.config.read_text()))
+        with self.assertRaises(ValueError):
+            self.fit(self.rows + [dict(event='scenario_blocked')], self.residuals)
+
+    def test_event_does_not_double_charge_leg(self):
+        from inspection_env import InspectionEnv
+        a, b = [InspectionEnv(self.config) for _ in range(2)]
+        for env in (a, b):
+            env.reset(seed=412)
+        a.travel(5., 30.)
+        b.travel(2., 12.)
+        b.travel(3., 18., continuing=True)
+        self.assertAlmostEqual(a.elapsed, b.elapsed)
+        self.assertAlmostEqual(a.distance, b.distance)
+
+
+class TrialTests(unittest.TestCase):
+    def test_qr_trigger_and_fallback_audit(self):
+        from tempfile import TemporaryDirectory
+        with TemporaryDirectory() as tmp:
+            d = Path(tmp)
+            (d/'run.csv').write_text('event,sim_time,task_id,note\n')
+            info = dict(strategy='dqn', log='run.csv', completed=4, duration=100.,
+                        distance=10., switches=0, recovered=0, dqn_fallback='invalid')
+            (d/'run_summary.json').write_text(json.dumps(info))
+            metrics, _ = summarize(d, 'maintenance')
+            self.assertEqual(metrics['status'], 'fallback+scenario_missed+incomplete')
+            self.assertEqual(metrics['verified'], 0)

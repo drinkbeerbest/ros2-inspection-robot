@@ -38,8 +38,8 @@ def baseline(env, strategy, mask):
     return int(max(ids, key=score))+2
 
 
-def evaluate(net, count, output):
-    env = InspectionEnv()
+def evaluate(net, count, output, calibration=None):
+    env = InspectionEnv(calibration)
     times = []
     with output.open('w', newline='') as handle:
         w = csv.writer(handle, lineterminator='\n')
@@ -76,6 +76,7 @@ if __name__ == '__main__':
     parser.add_argument('--count', type=int, default=50)
     parser.add_argument('--model', type=Path, default=MODEL)
     parser.add_argument('--output', type=Path, default=ROOT/'results/dqn/compare.csv')
+    parser.add_argument('--calibration', type=Path)
     args = parser.parse_args()
     args.output.parent.mkdir(parents=True, exist_ok=True)
-    evaluate(Policy(args.model), args.count, args.output)
+    evaluate(Policy(args.model), args.count, args.output, args.calibration)

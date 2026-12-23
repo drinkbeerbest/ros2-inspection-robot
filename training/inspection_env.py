@@ -1,6 +1,7 @@
 """Event-driven four-stop Gymnasium surrogate. No ROS/Gazebo dependency."""
 from functools import lru_cache
 import math
+import json
 from pathlib import Path
 import sys
 
@@ -43,8 +44,9 @@ class InspectionEnv(gym.Env):
     Legs follow the lab grid. Blocked-leg bypass length and clearance times are
     sampled, not simulated by a physics engine. Only observations reach the policy.
     """
-    def __init__(self):
+    def __init__(self, calibration=None):
         super().__init__()
+        self.calibration = json.loads(Path(calibration).read_text()) if calibration else None
         self.points, self.paths, self.priorities = routes()
         self.action_space = gym.spaces.Discrete(6)
         self.observation_space = gym.spaces.Box(-1., 1., (DIM,), dtype=np.float32)
@@ -61,7 +63,12 @@ class InspectionEnv(gym.Env):
         self.priority = list(self.priorities)
         if train and rng.random() < .45:
             rng.shuffle(self.priority)
-        self.speed = rng.uniform(.155, .20)
+        if self.calibration:
+            spread = self.calibration['max_relative_residual']
+            self.speed = 1. / (self.calibration['seconds_per_metre'] *
+                               rng.uniform(1.-spread, 1.+spread))
+        else:
+            self.speed = rng.uniform(.155, .20)
         self.node = 4
         self.xy = self.points[4]
         self.active = -1
@@ -140,9 +147,15 @@ class InspectionEnv(gym.Env):
             self.mask[:] = False
         return x, {'mask': self.mask.copy()}
 
-    def travel(self, length, cost):
+    def travel(self, length, cost, continuing=False):
         self.distance += length
-        self.elapsed += max(length/self.speed, .82*cost) + 1.
+        if self.calibration:
+            # Charge turning/settling once, including when an event splits a leg.
+            self.elapsed += length/self.speed
+            if not continuing:
+                self.elapsed += self.calibration['seconds_per_leg']
+        else:
+            self.elapsed += max(length/self.speed, .82*cost) + 1.
 
     def arrive(self, i):
         self.done_tasks.add(i)
@@ -150,7 +163,7 @@ class InspectionEnv(gym.Env):
         self.xy = self.points[i]
         self.node, self.active = i, -1
         self.waited = 0.
-        self.elapsed += 1.5
+        self.elapsed += self.calibration['verification_seconds'] if self.calibration else 1.5
         if len(self.done_tasks) < 4:
             earliest = min(self.cooldown[j] for j in range(4) if j not in self.done_tasks)
             self.elapsed = max(self.elapsed, earliest)
@@ -170,12 +183,12 @@ class InspectionEnv(gym.Env):
             self.wait_total += dt
             self.waited += dt
             if self.elapsed >= self.until[a] - 1e-6:
-                self.travel(*self.leg(a))
+                self.travel(*self.leg(a), continuing=True)
                 self.arrive(a)
         elif action == DETOUR:
             self.detours += 1
             rem, cost = self.leg(a)
-            self.travel(rem + self.events[a][3], cost)
+            self.travel(rem + self.events[a][3], cost, continuing=True)
             self.elapsed += 2.
             self.arrive(a)
         else:
@@ -196,7 +209,7 @@ class InspectionEnv(gym.Env):
                     self.xy = path[int(fraction*(len(path)-1))]
                     self.active = target
                 else:
-                    self.travel(length*(1.-fraction), cost*(1.-fraction))
+                    self.travel(length*(1.-fraction), cost*(1.-fraction), continuing=True)
                     self.arrive(target)
             else:
                 self.travel(length, cost)

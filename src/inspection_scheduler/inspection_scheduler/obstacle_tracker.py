@@ -13,6 +13,7 @@ class Track:
     width: float
     stamp: float
     hits: int = 1
+    surface: np.ndarray | None = None
 
     def predict(self, now):
         dt = now - self.stamp
@@ -47,16 +48,11 @@ class Tracker:
     def scan(self, ranges, first, increment, pose, now, minimum=.24, maximum=3.0):
         """Pose must be the laser's map-frame transform at the scan timestamp."""
         self.tracks = [t for t in self.tracks if 0 <= now-t.stamp < .55]
-        rr = np.asarray(ranges)
-        ids = np.flatnonzero(np.isfinite(rr) & (rr >= minimum) & (rr <= maximum))
-        theta = pose[2] + first + ids * increment
-        points = np.column_stack((np.cos(theta), np.sin(theta)))*rr[ids, None] + pose[:2]
-        g = self.grid
-        cols = np.floor((points[:, 0]-g.origin_x)/g.resolution).astype(int)
-        rows = g.height - 1 - np.floor((points[:, 1]-g.origin_y)/g.resolution).astype(int)
-        valid = (cols >= 0) & (rows >= 0) & (cols < g.width) & (rows < g.height)
+        ids, points = self.project(ranges, first, increment, pose, minimum, maximum)
+        valid, clearance = self.map_clearance(self.grid, points)
         ids, points = ids[valid], points[valid]
-        free = g.clearance[rows[valid], cols[valid]] > .15
+        # 99th percentile of the third largest residual on the clear Gazebo route.
+        free = clearance > .25
         ids, points = ids[free], points[free]
         jumps = np.flatnonzero((np.diff(ids) > 2) |
                                (np.linalg.norm(np.diff(points, axis=0), axis=1) > .15))
@@ -74,11 +70,27 @@ class Tracker:
                     error, best = distance, t
             if best is not None:
                 best.update(center, width, now)
+                best.surface = cluster.copy()
                 del unused[best.key]
             else:
                 self.serial += 1
                 self.tracks.append(Track(self.serial, np.r_[center, 0., 0.],
-                                         np.diag([.01, .01, .5, .5]), width, now))
+                                         np.diag([.01, .01, .5, .5]), width, now, surface=cluster.copy()))
+
+    @staticmethod
+    def project(ranges, first, increment, pose, minimum, maximum):
+        rr = np.asarray(ranges)
+        ids = np.flatnonzero(np.isfinite(rr) & (rr >= minimum) & (rr <= maximum))
+        theta = pose[2] + first + ids * increment
+        points = np.column_stack((np.cos(theta), np.sin(theta)))*rr[ids, None] + pose[:2]
+        return ids, points
+
+    @staticmethod
+    def map_clearance(g, points):
+        cols = np.floor((points[:, 0]-g.origin_x)/g.resolution).astype(int)
+        rows = g.height - 1 - np.floor((points[:, 1]-g.origin_y)/g.resolution).astype(int)
+        valid = (cols >= 0) & (rows >= 0) & (cols < g.width) & (rows < g.height)
+        return valid, g.clearance[rows[valid], cols[valid]]
 
     def obstruction(self, path, position, now):
         """Return the closest track intersecting the next 2.5 m of the reference route."""
@@ -89,13 +101,20 @@ class Tracker:
         if len(section) < 2:
             return None
         arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(section, axis=0), axis=1))]
+        section = section[arc <= 2.5]
         best, closest = None, 2.5
         for t in self.tracks:
             if not 0 <= now-t.stamp < .4 or t.hits < 3:
                 continue
-            d = np.linalg.norm(section-t.xy, axis=1)
+            # Preserve the actual front edge of a long cart. Using half its
+            # width as a radius can mark a parallel corridor as blocked too.
+            if t.surface is None:
+                d = np.linalg.norm(section-t.xy, axis=1) - t.width/2.
+            else:
+                delta = section[:, None, :] - t.surface
+                d = np.sqrt(np.min(np.sum(delta**2, axis=2), axis=1))
             k = int(d.argmin())
-            if arc[k] > closest or d[k] > .33 + t.width/2:
+            if arc[k] > closest or d[k] > .33:
                 continue
             v = section[min(k+3, len(section)-1)] - section[max(0, k-3)]
             v = v / max(np.linalg.norm(v), 1e-6)

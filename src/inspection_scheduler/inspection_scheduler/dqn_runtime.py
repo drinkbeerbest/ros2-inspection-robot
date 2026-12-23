@@ -2,6 +2,7 @@
 from collections import deque
 import json
 import math
+from pathlib import Path
 import time
 
 import numpy as np
@@ -22,6 +23,9 @@ class DqnRuntime:
     def __init__(self, node, weights):
         self.node = node
         self.policy = Policy(weights)
+        self.trace = None
+        if node.declare_parameter('record_scans', False).value:
+            self.trace = Path(node.log_path).with_suffix('.scan')
         self.tasks = [next(t for t in node.tasks if t.task_id == key) for key in STATIONS]
         if len(node.tasks) != 4 or node.geometry is None or node.model is None:
             raise ValueError('DQN requires the four lab stations, map and CART model')
@@ -34,6 +38,7 @@ class DqnRuntime:
         self.next_target = None
         self.pose = None
         self.scan_time = -math.inf
+        self.scans = deque(maxlen=6)
         self.history = deque(maxlen=16)
         self.counts = dict.fromkeys(ACTIONS, 0)
         self.reset()
@@ -62,22 +67,35 @@ class DqnRuntime:
             self.reference = self.node.geometry.plan(pos[:2], task.position)
 
     def scan(self, scan, now):
-        try:
-            tf = self.tf.lookup_transform('map', scan.header.frame_id,
-                                          Time.from_msg(scan.header.stamp)).transform
-        except TransformException:
-            # The map transform can lag /scan by one odometry sample.
+        # Transform each scan at acquisition time. Pairing an old scan with
+        # the latest yaw turns static walls into moving objects during turns.
+        self.scans.append(scan)
+        while self.scans:
+            msg = self.scans[0]
+            stamp = Time.from_msg(msg.header.stamp)
+            seconds = stamp.nanoseconds * 1e-9
+            if now-seconds > .45 or seconds < self.scan_time:
+                self.scans.popleft()
+                continue
             try:
-                latest = self.tf.lookup_transform('map', scan.header.frame_id, Time())
+                transform = self.tf.lookup_transform('map', msg.header.frame_id, stamp)
             except TransformException:
+                # Let the single-threaded executor consume the next odometry update.
                 return
-            if abs(now-Time.from_msg(latest.header.stamp).nanoseconds/1e9) > .35:
-                return
-            tf = latest.transform
+            self.scans.popleft()
+            self.track_scan(msg, transform.transform, seconds)
+
+    def track_scan(self, scan, tf, now):
         q = tf.rotation
         yaw = math.atan2(2*(q.w*q.z+q.x*q.y), 1-2*(q.y*q.y+q.z*q.z))
         self.pose = (tf.translation.x, tf.translation.y)
         self.scan_time = now
+        if self.trace is not None:
+            # Opt-in sensor capture. No images or camera stream are recorded.
+            with self.trace.open('ab') as out:
+                np.asarray([now, *self.pose, yaw, scan.angle_min, scan.angle_increment,
+                            scan.range_min, scan.range_max, len(scan.ranges)], dtype='<f8').tofile(out)
+                np.asarray(scan.ranges, dtype='<f4').tofile(out)
         self.tracker.scan(scan.ranges, scan.angle_min, scan.angle_increment,
                           (*self.pose, yaw), now, scan.range_min, min(3., scan.range_max))
 
